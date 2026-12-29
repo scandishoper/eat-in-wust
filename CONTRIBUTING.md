@@ -6,11 +6,34 @@
 
 ## 一次 PR 怎么做
 
-1. 修错字、改文档、补用例可以直接提 PR。涉及新功能、接口、权限、数据库或大幅重构时，先在 Issue 里说明场景和可验证的结果。安全问题请走[私密报告](SECURITY.md)。
-2. Fork 后克隆自己的副本，从最新的 `main` 新建短分支。例如 `git switch -c test/search-scope`。
-3. 按 [README](README.md) 准备环境。只改相关文件，使用 [db/demo.sql](db/demo.sql) 的虚构数据。一个 PR 解决一个问题，目录搬迁和业务改动分开提交。
-4. 运行 `npm run check` 和 `git diff --check`。改动接口、会话、数据库或跨端行为时运行 `npm run check:full`。没有 Linux 环境时，可在 PR 中注明本地已验证的部分，并查看 CI 结果。
-5. 提交前检查 `git diff --cached`。推送自己的分支到 Fork，向上游 `main` 提 PR。写清复现步骤、改动效果、验证结果和未验证的部分。收到反馈后继续推送同一个分支。
+修错字、改文档、补用例可以直接提 PR。涉及新功能、接口、权限、数据库或大幅重构时，先在 [Issue](https://github.com/scandishoper/eat-in-wust/issues/new/choose) 里说明场景和可验证的结果。安全问题请走[私密报告](SECURITY.md)。
+
+**1. 从最新的主分支开始。** [Fork 仓库](https://github.com/scandishoper/eat-in-wust/fork)，将下方的 `YOUR-USERNAME` 换成你的 GitHub 用户名。以补充搜索测试为例，前 3 行只需在首次克隆时执行。
+
+```sh
+git clone https://github.com/YOUR-USERNAME/eat-in-wust.git
+cd eat-in-wust
+git remote add upstream https://github.com/scandishoper/eat-in-wust.git
+git fetch upstream
+git switch --no-track -c test/search-scope upstream/main
+npm run setup
+```
+
+**2. 改动并验证。** 一个 PR 解决一个问题。只改相关文件，使用 [db/demo.sql](db/demo.sql) 的虚构数据。运行 `npm run check` 和 `git diff --check`。改动接口、会话、数据库或跨端行为时，按 [README](README.md) 准备本机工具后运行 `npm run check:full`。没有 Linux 环境时，可在 PR 中注明本地已验证的部分，并查看 CI 结果。
+
+**3. 检查并推送到自己的 Fork。** 将示例中的文件、提交说明和分支换成自己的。提交前先检查暂存差异，确认只包含本次改动。
+
+```sh
+git add -- tests/client/filter-pages-client.test.ts
+git diff --cached --check
+git diff --cached
+git commit -m "test: cover clearing the canteen filter after an empty search"
+git push -u origin test/search-scope
+```
+
+**4. 创建 PR。** 在自己的 Fork 点击 **Compare & pull request**，目标选 `scandishoper/eat-in-wust` 的 `main`。按模板写清复现步骤、改动效果、验证结果和未验证的部分。首次贡献可能需要维护者批准运行检查。收到反馈后继续推送同一分支即可。
+
+合并前需通过 `Client, Go and PostgreSQL` 检查并解决评审讨论。维护者使用 Squash 合并。合并不会部署服务或发布微信小程序。
 
 ## 评审时会看什么
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密报告安全或隐私问题
+    url: https://github.com/scandishoper/eat-in-wust/security/policy
+    about: 如涉及凭据、私人照片、饭迹或越权访问，请通过安全页面联系维护者，勿在公开 Issue 中描述细节。

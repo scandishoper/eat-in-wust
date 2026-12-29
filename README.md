@@ -8,9 +8,11 @@
 
 ## 第一次运行
 
-开发使用 Node.js 24 和 npm。只改小程序或文档时，安装依赖后即可在 Windows、macOS 或 Linux 运行快速检查。
+准备 Git、Node.js 24 和 npm。只想体验或阅读代码，可以直接克隆下方仓库。打算提交修改，请先[创建自己的 Fork](CONTRIBUTING.md#一次-pr-怎么做)。在 Windows、macOS 或 Linux 上都能运行快速检查。
 
 ```sh
+git clone https://github.com/scandishoper/eat-in-wust.git
+cd eat-in-wust
 npm run setup
 npm run check
 ```

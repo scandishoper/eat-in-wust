@@ -1,6 +1,6 @@
 # 私密报告安全问题
 
-发现未授权访问、登录态泄露、他人可读取私人饭迹或照片、仓库中出现真实凭据等问题时，请私下联系维护者。如果仓库已开启私密报告，请从 **Security → Report a vulnerability** 提交。
+发现未授权访问、登录态泄露、他人可读取私人饭迹或照片、仓库中出现真实凭据等问题时，请在[上游仓库的安全页面](https://github.com/scandishoper/eat-in-wust/security)选择 **Report a vulnerability**，向维护者提交私密报告。
 
 如果没有这个入口，可以开一个仅询问私密联系渠道的 Issue，勿附问题细节、截图或链接。
 
