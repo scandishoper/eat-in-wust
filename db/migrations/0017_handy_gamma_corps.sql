@@ -1,0 +1,1 @@
+CREATE INDEX "comments_public_feed_created_at_idx" ON "comments" USING btree ("created_at" DESC NULLS LAST,"id" DESC NULLS LAST) WHERE "comments"."status" = 'PUBLISHED' AND "comments"."deleted_at" IS NULL;

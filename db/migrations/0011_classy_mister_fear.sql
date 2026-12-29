@@ -1,0 +1,2 @@
+ALTER TABLE "comment_moderation_jobs" DROP CONSTRAINT "comment_moderation_jobs_decision_check";--> statement-breakpoint
+ALTER TABLE "comment_moderation_jobs" ADD CONSTRAINT "comment_moderation_jobs_decision_check" CHECK ("comment_moderation_jobs"."decision" IS NULL OR "comment_moderation_jobs"."decision" IN ('PASS', 'RESTRICT', 'REVIEW', 'REJECT'));

@@ -1,0 +1,41 @@
+# Private settings and credentials
+.env
+.env.*
+!.env.example
+project.private.config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*.kubeconfig
+.npmrc
+.netrc
+
+# Local state, user data and build outputs
+.local-data/
+node_modules/
+miniprogram_npm/
+dist/
+coverage/
+backend-go/api
+backend-go/local
+backend-go/public/
+*.test
+*.exe
+*.log
+*.dump
+*.bak
+*.sql.gz
+*.sqlite*
+*.tgz
+*.tar
+*.zip
+*.bundle
+
+# Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
