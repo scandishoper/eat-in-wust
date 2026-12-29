@@ -14,7 +14,7 @@ if ! command -v gcc >/dev/null || ! command -v tar >/dev/null; then
   echo '请先安装 GCC、libc 开发头文件和 tar，例如 Ubuntu 的 build-essential 和 tar。' >&2
   exit 1
 fi
-if [[ $1 == install ]]; then
+if [[ $1 == install || $1 == install-cached ]]; then
   if [[ $(uname -m) != x86_64 ]]; then
     echo '自动安装仅适用于 Linux x86_64，其他架构请使用本机 Go 和 PostgreSQL 17。' >&2
     exit 1
@@ -53,15 +53,21 @@ fi
 unset DATABASE_URL GO_TEST_DATABASE_URL SESSION_SECRET WECHAT_APP_ID WECHAT_APP_SECRET \
   DIRECTUS_INTERNAL_URL DIRECTUS_BACKOFFICE_SHARED_SECRET AI_MODERATION_URL
 for key in ${!PG@}; do unset "$key"; done
-if [[ $1 == install && -d .local-data/goproxy ]]; then
+if [[ $1 == install-cached ]]; then
   export GOPROXY="file://$PWD/.local-data/goproxy"
 fi
 cd backend-go
 case $1 in
-  install)
+  install|install-cached)
     # Install only modules used by the default build and tests.
-    go list -deps -test ./... >/dev/null
-    go mod verify
+    for attempt in 1 2 3; do
+      if go list -deps -test ./... >/dev/null && go mod verify; then exit 0; fi
+      if [[ $attempt == 3 || ${GOPROXY:-} == file:* ]]; then
+        echo 'Go 依赖准备失败，请检查网络和模块校验信息后重试 npm run setup:local。' >&2
+        exit 1
+      fi
+      echo "模块下载未完成，重试 $attempt/2" >&2
+    done
     ;;
   check|serve)
     if [[ $1 == check ]]; then

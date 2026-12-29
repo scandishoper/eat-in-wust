@@ -87,7 +87,7 @@ it('私人饭迹重试只写一次，匿名不可读，也不会进入公开评�
   expect(storage.has('eat-in-wust-local-demo-session-v1')).toBe(false)
 })
 
-it('不接受真实微信凭据，不开放密码或点餐入口', async () => {
+it('拒绝非演示登录码，不开放密码或点餐入口', async () => {
   const result = await fetch(local + '/api/v1/auth/wechat', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code: 'invalid-demo-code' }), redirect: 'error',

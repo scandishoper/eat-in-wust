@@ -1,7 +1,21 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { once } from 'node:events'
+import { setTimeout as delay } from 'node:timers/promises'
 import { runLinux } from './host.mjs'
+
+async function downloadBytes(url) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(180_000) })
+      if (!response.ok) throw new Error('HTTP ' + response.status)
+      return Buffer.from(await response.arrayBuffer())
+    } catch (err) {
+      if (attempt === 3) throw new Error('下载失败，请检查网络后重试 ' + url, { cause: err })
+      await delay(1000 * attempt)
+    }
+  }
+}
 
 // Verified, per-user toolchain. No system services, global packages or sudo.
 const packages = [
@@ -19,15 +33,19 @@ for (const [file, url, expected] of packages) {
   })
   if (cached && verified(cached)) continue
   console.info('下载并校验', file)
-  const response = await fetch(url, { signal: AbortSignal.timeout(180_000) })
-  if (!response.ok) throw new Error(file + ' HTTP ' + response.status)
-  const data = Buffer.from(await response.arrayBuffer())
+  const data = await downloadBytes(url)
   if (!verified(data)) throw new Error(file + ' SHA-256 不匹配，已停止')
   await writeFile(path, data)
 }
 // WSL may have no direct connection to the Go proxy even when Windows does.
 // Cache the public modules on the host. Go authenticates them against go.sum.
 async function cacheModules() {
+  const proxy = new URL(process.env.GOPROXY || 'https://proxy.golang.org')
+  if (proxy.protocol !== 'https:' || proxy.username || proxy.password || proxy.search || proxy.hash ||
+      /[,|]/.test(proxy.href)) {
+    throw new Error('Windows 准备模块时请使用单个无账号信息的 HTTPS GOPROXY 地址。')
+  }
+  const origin = proxy.href.replace(/\/$/, '')
   const mod = await readFile('backend-go/go.mod', 'utf8')
   const sums = await readFile('backend-go/go.sum', 'utf8')
   const jobs = []
@@ -47,23 +65,15 @@ async function cacheModules() {
       const file = jobs.pop()
       const path = '.local-data/goproxy/' + file
       if (await stat(path).catch(() => null)) continue
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        try {
-          const res = await fetch('https://proxy.golang.org/' + file, { signal: AbortSignal.timeout(60_000) })
-          if (!res.ok) throw new Error(file + ' HTTP ' + res.status)
-          await writeFile(path, Buffer.from(await res.arrayBuffer()))
-          break
-        } catch (err) {
-          if (attempt === 3) throw err
-        }
-      }
+      await writeFile(path, await downloadBytes(origin + '/' + file))
     }
   }
   await Promise.all(Array.from({ length: 4 }, download))
 }
-if (process.platform === 'win32') await cacheModules()
+const fromHost = process.platform === 'win32'
+if (fromHost) await cacheModules()
 
-const child = runLinux('install')
+const child = runLinux(fromHost ? 'install-cached' : 'install')
 child.stdout.pipe(process.stdout)
 child.stdin.end()
 const [code] = await once(child, 'close')
