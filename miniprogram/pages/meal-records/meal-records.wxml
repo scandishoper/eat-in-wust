@@ -1,0 +1,79 @@
+<view class="meal-page journal-page">
+  <view class="journal-header">
+    <view>
+      <text class="journal-heading">饭迹</text>
+      <view class="journal-privacy"><image class="journal-lock" src="/images/icons/meal-lock.svg"/><text>仅自己可见</text></view>
+    </view>
+    <button wx:if="{{status !== 'empty'}}" class="meal-button meal-record-button" hover-class="journal-pressed" bindtap="record">＋ 记一顿</button>
+  </view>
+
+  <view class="journal-monthbar">
+    <picker class="journal-month-picker" mode="date" fields="month" start="2000-01" end="{{currentMonth}}" value="{{month}}" bindchange="chooseMonth">
+      <view class="journal-month-label"><text>{{monthLabel}}</text><view class="journal-chevron journal-chevron--down"/></view>
+    </picker>
+    <view class="journal-month-controls">
+      <button class="journal-icon-button" disabled="{{month <= '2000-01'}}" aria-label="上个月" data-step="-1" bindtap="changeMonth"><view class="journal-chevron journal-chevron--left"/></button>
+      <button class="journal-icon-button" disabled="{{month >= currentMonth}}" aria-label="下个月" data-step="1" bindtap="changeMonth"><view class="journal-chevron"/></button>
+      <button class="journal-icon-button" aria-label="更多饭迹功能" bindtap="more"><text class="journal-dots">···</text></button>
+    </view>
+  </view>
+
+  <view wx:if="{{status === 'loading'}}" class="journal-state" role="status"><text class="meal-subtle">正在翻开饭迹</text></view>
+  <view wx:elif="{{status === 'error'}}" class="journal-state">
+    <text class="journal-state-title">饭迹暂时无法打开</text>
+    <button class="meal-button" bindtap="load">重新加载</button>
+  </view>
+  <view wx:elif="{{status === 'empty'}}" class="journal-empty">
+    <image class="journal-illustration" src="/images/meal-journal-empty.svg" mode="aspectFit"/>
+    <text class="journal-state-title">{{month === currentMonth ? '从这一顿开始' : '这个月还没有饭迹'}}</text>
+    <text class="meal-subtle">有照片，没照片，都可以记。</text>
+    <button class="meal-button" hover-class="journal-pressed" bindtap="record">记下一顿</button>
+    <button class="journal-text-button journal-discover" bindtap="discover">先去找点吃的<view class="journal-chevron"/></button>
+    <view class="journal-folio"><view class="journal-folio-rule"/><text>{{monthFolio}}</text></view>
+  </view>
+  <block wx:else>
+    <view wx:if="{{gallery}}" class="journal-gallery">
+      <view class="journal-overview"><text class="journal-section-title">本月饭图</text><button class="journal-text-button" bindtap="closePhotos">返回手账<view class="journal-chevron"/></button></view>
+      <view class="meal-grid">
+        <view wx:for="{{photos}}" wx:key="id" class="meal-grid__cell" data-id="{{item.mealRecordId}}" bindtap="open"><private-meal-image src="{{item.thumbnailUrl}}" mode="aspectFill"/></view>
+      </view>
+      <text wx:if="{{!photoLoading && !photoError && !photos.length}}" class="journal-ending">这个月还没有饭图</text>
+      <text wx:if="{{photoLoading}}" class="journal-ending">正在加载饭图</text>
+      <button wx:if="{{photoError}}" class="journal-text-button journal-retry" bindtap="retryPhotos">加载失败，点此重试</button>
+      <button wx:elif="{{photoCursor && !photoLoading}}" class="journal-text-button journal-retry" bindtap="morePhotos">继续看饭图</button>
+    </view>
+    <block wx:else>
+      <view class="journal-overview">
+        <text class="journal-count">记下 <text class="journal-count-number">{{summary.total}}</text> 顿</text>
+        <button wx:if="{{!coverPhotos.length}}" class="journal-text-button" bindtap="review">月度回顾<view class="journal-chevron"/></button>
+        <button wx:else class="journal-text-button" bindtap="openPhotos">本月饭图<view class="journal-chevron"/></button>
+      </view>
+
+      <view wx:if="{{coverPhotos.length}}" class="journal-cover" hover-class="journal-pressed" bindtap="review" role="button" aria-label="查看月度回顾">
+        <view class="journal-cover-copy"><text class="journal-edition">{{editionLabel}}</text><view class="journal-cover-link"><text>月度回顾</text><view class="journal-chevron"/></view></view>
+        <view class="journal-cover-photos"><view wx:for="{{coverPhotos}}" wx:key="id" class="journal-cover-photo"><private-meal-image src="{{item.thumbnailUrl}}" mode="aspectFill"/></view></view>
+      </view>
+
+      <view class="journal-timeline">
+        <view wx:for="{{groups}}" wx:key="date" wx:for-item="group" class="journal-day">
+          <view class="journal-date"><text class="journal-day-number">{{group.day}}</text><text class="journal-weekday">{{group.weekday}}</text></view>
+          <view class="journal-day-entries">
+            <view wx:for="{{group.items}}" wx:key="id" class="journal-entry" data-id="{{item.id}}" bindtap="open" hover-class="journal-pressed" role="button" aria-label="查看{{item.dishName}}的饭迹">
+              <view class="journal-dot"/>
+              <view class="journal-entry-top"><text class="journal-time">{{item.timeLabel}}</text><button class="journal-icon-button journal-entry-more" aria-label="更多记录操作" data-id="{{item.id}}" catchtap="actions"><text class="journal-dots">···</text></button></view>
+              <view wx:if="{{item.photos.length}}" class="journal-photos journal-photos--{{item.photos.length}}">
+                <view wx:for="{{item.photos}}" wx:for-item="photo" wx:key="id" class="journal-photo"><private-meal-image src="{{item.photos.length === 1 ? photo.mediumUrl : photo.thumbnailUrl}}" mode="aspectFill"/></view>
+              </view>
+              <view class="journal-entry-title"><text class="journal-dish-name">{{item.dishName}}</text><text wx:if="{{item.verdictLabel}}" class="journal-verdict journal-verdict--{{item.verdict}}">{{item.verdictLabel}}</text></view>
+              <text wx:if="{{item.locationText}}" class="journal-location">{{item.locationText}}</text>
+              <text wx:if="{{item.note}}" class="journal-note">{{item.note}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <text wx:if="{{loadingMore}}" class="journal-ending">正在翻到下一页</text>
+      <button wx:elif="{{nextCursor}}" class="journal-text-button journal-retry" bindtap="onReachBottom">继续往前翻<view class="journal-chevron journal-chevron--down"/></button>
+      <text wx:else class="journal-ending">{{monthFolio}} · 记下的，留在这里</text>
+    </block>
+  </block>
+</view>

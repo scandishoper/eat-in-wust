@@ -1,0 +1,52 @@
+<view class="meal-page">
+  <view wx:if="{{status === 'loading'}}" class="meal-state"><text class="meal-subtle">正在打开饭迹</text></view>
+  <view wx:elif="{{status === 'error'}}" class="meal-state"><text class="meal-title">{{errorMessage}}</text><button class="meal-button" bindtap="load">重试</button></view>
+  <block wx:elif="{{!dishId && !custom}}">
+    <text class="meal-heading">这次吃了什么</text>
+    <view wx:if="{{openEnabled}}" class="meal-row"><text class="meal-subtle">不在菜单里也能记</text><text class="meal-action" bindtap="customEntry">自己填写 ›</text></view>
+    <view class="meal-search"><input value="{{keyword}}" placeholder="搜索菜品" maxlength="60" confirm-type="search" bindinput="onSearch" bindconfirm="loadChoices"/></view>
+    <view wx:if="{{!keyword}}" class="meal-choices"><view class="meal-choice {{choiceTab === 'recent' ? 'meal-choice--active' : ''}}" data-tab="recent" bindtap="choiceTab">最近记录</view><view class="meal-choice {{choiceTab === 'favorites' ? 'meal-choice--active' : ''}}" data-tab="favorites" bindtap="choiceTab">我的收藏</view></view>
+    <view wx:if="{{choiceStatus === 'loading'}}" class="meal-state meal-state--compact"><text class="meal-subtle">正在查找菜品</text></view>
+    <view wx:elif="{{choiceStatus === 'error'}}" class="meal-state meal-state--compact"><text class="meal-action" bindtap="loadChoices">加载失败，点此重试</text></view>
+    <view wx:elif="{{choiceStatus === 'empty'}}" class="meal-state meal-state--compact"><text class="meal-subtle">{{keyword ? '没有找到，换个菜名试试' : choiceTab === 'favorites' ? '还没有收藏，可以直接搜索菜品' : '从搜索菜品开始，记下第一条饭迹'}}</text></view>
+    <view wx:else><view wx:for="{{choices}}" wx:key="index" class="meal-entry meal-row" data-id="{{item.dishId}}" data-record="{{item.recordId}}" bindtap="selectDish"><view class="meal-entry__copy"><text class="meal-title">{{item.dishName}}</text><text class="meal-subtle">{{item.locationText}}</text></view><text class="meal-action">选择 ›</text></view></view>
+  </block>
+  <block wx:else>
+    <view class="meal-row"><text class="meal-heading">{{id ? '编辑这顿' : '记一顿'}}</text><text class="meal-subtle">仅自己可见</text></view>
+    <view wx:if="{{restored}}" class="meal-row meal-draft"><text class="meal-subtle">已恢复未保存的草稿</text><text class="meal-action" bindtap="discardDraft">放弃</text></view>
+    <view wx:if="{{!custom}}" class="meal-selected"><text class="meal-title">{{dishName}}</text><text class="meal-subtle">{{locationText}}</text></view>
+    <view wx:else class="meal-custom">
+      <input value="{{foodName}}" maxlength="160" disabled="{{saving || savedId}}" placeholder="这顿吃了什么（必填）" data-field="foodName" bindinput="onCustomField"/>
+      <view wx:if="{{stallId}}" class="meal-row"><text class="meal-title">{{shopName}}</text><text class="meal-action" bindtap="clearStall">更换</text></view>
+      <block wx:else>
+        <input value="{{shopName}}" maxlength="160" disabled="{{saving || savedId}}" placeholder="店名（选填）" data-field="shopName" bindinput="onCustomField"/>
+        <input value="{{customLocation}}" maxlength="240" disabled="{{saving || savedId}}" placeholder="大致位置（选填）" data-field="customLocation" bindinput="onCustomField"/>
+        <input value="{{stallKeyword}}" disabled="{{saving || savedId}}" placeholder="或搜索已收录的窗口" bindinput="onStallSearch"/>
+        <text wx:if="{{stallKeyword && stallStatus === 'loading'}}" class="meal-subtle">正在查找</text>
+        <text wx:if="{{stallKeyword && stallStatus === 'empty'}}" class="meal-subtle">未找到，可直接填写店名</text>
+        <text wx:if="{{stallStatus === 'error'}}" class="meal-subtle">暂时未能搜索，请重新输入</text>
+        <view wx:for="{{stalls}}" wx:key="id" class="meal-row" data-id="{{item.id}}" bindtap="selectStall"><text>{{item.name}}</text><text class="meal-subtle">{{item.locationText}}</text></view>
+      </block>
+    </view>
+    <text wx:if="{{!linkedCommentId && !savedId}}" class="meal-action" bindtap="changeFood">重新选择菜品</text>
+    <block wx:if="{{!savedId}}">
+    <view class="meal-row meal-time"><text class="meal-subtle">{{date}} · {{time}}{{periodLabel ? ' · ' + periodLabel : ''}}</text><text class="meal-action" bindtap="toggleTime">{{timeExpanded ? '收起' : '修改'}}</text></view>
+    <view wx:if="{{timeExpanded}}"><view class="meal-row"><picker mode="date" value="{{date}}" end="{{today}}" disabled="{{saving}}" bindchange="onDate"><text class="meal-action">{{date}} ›</text></picker><picker mode="time" value="{{time}}" disabled="{{saving}}" bindchange="onTime"><text class="meal-action">{{time}} ›</text></picker></view><view class="meal-choices"><view wx:for="{{['BREAKFAST','LUNCH','DINNER','SNACK']}}" wx:key="*this" class="meal-choice {{mealPeriod === item ? 'meal-choice--active' : ''}}" data-value="{{item}}" bindtap="onPeriod">{{item === 'BREAKFAST' ? '早餐' : item === 'LUNCH' ? '午餐' : item === 'DINNER' ? '晚餐' : '加餐'}}</view></view></view>
+    <view class="meal-section"><text class="meal-section-title">这次吃得怎么样</text><view class="meal-choices"><view wx:for="{{['GOOD','NORMAL','BAD']}}" wx:key="*this" data-value="{{item}}" bindtap="onVerdict" class="meal-choice {{verdict === item ? 'meal-choice--active' : ''}}">{{item === 'GOOD' ? '好吃' : item === 'NORMAL' ? '一般' : '踩雷'}}</view></view></view>
+    <view class="meal-row meal-extras"><text class="meal-action" bindtap="choosePhotos">{{photos.length ? '添加饭图 ' + photos.length + '/3' : '添加饭图'}}</text><text wx:if="{{!noteExpanded}}" class="meal-action" bindtap="addNote">写两句</text></view>
+    <view wx:if="{{photos.length}}" class="meal-grid"><view wx:for="{{photos}}" wx:key="localPath" class="meal-grid__cell meal-edit-photo"><view class="meal-photo-content" data-path="{{item.localPath}}" bindtap="preview"><private-meal-image wx:if="{{item.remoteUrl}}" src="{{item.remoteUrl}}"/><image wx:else src="{{item.localPath}}" mode="aspectFill"/></view><view class="meal-photo-remove" data-path="{{item.localPath}}" catchtap="remove">×</view><view wx:if="{{item.state !== 'success'}}" class="meal-upload-state" data-path="{{item.localPath}}" catchtap="retry">{{item.state === 'failed' ? '失败 · 重试' : '上传中'}}</view></view></view>
+    <view wx:if="{{noteExpanded}}" class="meal-paper"><textarea class="meal-editor" value="{{note}}" disabled="{{saving}}" maxlength="1000" placeholder="记下这次的感受" bindinput="onNote"/><text class="meal-subtle">{{noteLength}} / 500</text></view>
+    </block>
+    <view wx:if="{{dishId && !linkedCommentId}}" class="meal-section">
+      <view class="meal-row"><text class="meal-title">同时分享菜品评价</text><switch color="#2F8A62" checked="{{share}}" disabled="{{saving || savedId}}" bindchange="toggleShare"/></view>
+      <block wx:if="{{share}}">
+        <half-rating value="{{score}}" disabled="{{saving}}" bindchange="onScore"/>
+        <view class="meal-row"><text class="meal-subtle">星级独立于这顿感受</text><text wx:if="{{note}}" class="meal-action" bindtap="useNote">使用随记文字</text></view>
+        <textarea class="meal-editor" value="{{publicText}}" disabled="{{saving}}" maxlength="240" placeholder="公开评价（选填，可仅评分）" bindinput="onPublicText"/>
+        <view wx:if="{{photos.length}}"><text class="meal-subtle">选择要公开的饭图，默认不分享</text><view class="meal-share-photos"><view wx:for="{{photos}}" wx:key="localPath" class="meal-share-photo {{item.share ? 'meal-share-photo--selected' : ''}}" data-path="{{item.localPath}}" bindtap="togglePhotoShare"><private-meal-image wx:if="{{item.remoteUrl}}" src="{{item.remoteUrl}}"/><image wx:else src="{{item.localPath}}" mode="aspectFill"/><text>{{item.share ? '已选' : '选择'}}</text></view></view></view>
+      </block>
+    </view>
+    <view wx:if="{{shareFailed}}" class="meal-paper"><text class="meal-title">饭迹已保存，评价还未完成</text><text class="meal-subtle">重试只继续评价，不会新增饭迹。</text><text class="meal-action" bindtap="finish">先保留饭迹，稍后再说</text></view>
+    <button class="meal-button" disabled="{{saving}}" loading="{{saving}}" bindtap="save">{{shareFailed ? '重试分享评价' : '保存饭迹'}}</button>
+  </block>
+</view>

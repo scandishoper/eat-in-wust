@@ -1,0 +1,13 @@
+<view class="browse-categories">
+  <button wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="changeCategory" class="browse-category {{category === item.id ? 'browse-category--active' : ''}}">{{item.label}}</button>
+</view>
+<view wx:if="{{status === 'loading'}}" class="browse-state">正在找好吃的</view>
+<view wx:elif="{{status === 'error'}}" class="browse-state"><text>菜品暂时没加载出来</text><button class="browse-more" bindtap="reload">重新加载</button></view>
+<view wx:elif="{{status === 'empty'}}" class="browse-state">暂无符合条件的菜品</view>
+<block wx:else>
+  <view class="browse-grid"><dish-card wx:for="{{items}}" wx:key="id" dish="{{item}}" bind:tap="open" bind:favorite="favorite" /></view>
+  <view wx:if="{{loadingMore}}" class="browse-state">正在加载更多</view>
+  <button wx:elif="{{moreError}}" class="browse-more" bindtap="more">加载失败，点此重试</button>
+  <button wx:elif="{{hasMore && cursor}}" class="browse-more" bindtap="more">继续逛逛</button>
+  <button wx:elif="{{hasMore}}" class="browse-more" bindtap="search">搜索更多菜品 ›</button>
+</block>

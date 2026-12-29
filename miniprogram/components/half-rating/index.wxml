@@ -1,0 +1,10 @@
+<view class="stars">
+  <view wx:for="{{stars}}" wx:key="*this" class="star">
+    <text class="star__base">★</text>
+    <view class="star__fill" style="width: {{value >= item ? 100 : value >= item - 0.5 ? 50 : 0}}%;"><text>★</text></view>
+    <view class="star__hit star__hit--left" data-value="{{item === 1 ? 1 : item - 0.5}}" bindtap="onSelect" aria-role="button" aria-label="选择 {{item === 1 ? 1 : item - 0.5}} 分" hover-class="star__pressed"></view>
+    <view class="star__hit star__hit--right" data-value="{{item}}" bindtap="onSelect" aria-role="button" aria-label="选择 {{item}} 分" hover-class="star__pressed"></view>
+  </view>
+</view>
+<text class="hint">{{value ? '已选择 ' + value + ' 分' : '请选择 1 到 5 分'}}</text>
+<text class="help">点击星星左半边可选半分</text>

@@ -1,0 +1,72 @@
+<view class="page random-page">
+  <view class="random-page__header">
+    <text class="random-page__title">这一顿，吃什么</text>
+  </view>
+
+  <view wx:if="{{status === 'loading'}}" class="random-state">
+    <view class="random-state__loading-line"></view>
+    <text class="random-state__title">正在整理今天能吃什么</text>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="random-state">
+    <text class="random-state__title">这次没有选出来</text>
+    <text class="random-state__hint">{{errorMessage}}</text>
+    <view class="text-button random-state__action" bindtap="onRetry">重新试试</view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="random-state">
+    <text class="random-state__title">暂时没有可推荐的菜品</text>
+    <text class="random-state__hint">{{errorMessage}}</text>
+    <view class="text-button random-state__action" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{status === 'normal'}}">
+    <multi-filter class="multi-filter-entry" value="{{multiFilter}}" summary="{{filterSummary}}" mode="random" bind:change="onApplyMultiFilter" />
+
+    <view wx:if="{{currentDish}}" class="random-decision-stage">
+      <view class="random-decision-stage__backdrop"></view>
+      <view class="random-decision-card {{cardMotionClass}}" bindtap="onTapDish">
+        <view class="random-decision-card__media">
+          <cached-image wx:if="{{currentDish.image}}" class="random-decision-card__image" image-class="random-decision-card__image" src="{{currentDish.image}}" mode="aspectFill" lazy-load="{{false}}" />
+          <view wx:else class="random-decision-card__image-empty">
+            <text class="random-decision-card__category-mark">{{currentDish.category}}</text>
+          </view>
+          <view class="random-decision-card__badge">随机推荐</view>
+        </view>
+
+        <view class="random-decision-card__body">
+          <view class="random-decision-card__name-row">
+            <text class="random-decision-card__name">{{currentDish.name}}</text>
+            <text class="random-decision-card__price">¥{{currentDish.price}}</text>
+          </view>
+          <text class="random-decision-card__unit">/{{currentDish.unit}}</text>
+          <view wx:if="{{currentDish.displayTags.length}}" class="random-decision-card__tags">
+            <text wx:for="{{currentDish.displayTags}}" wx:key="*this" class="chip">{{item}}</text>
+          </view>
+          <text class="random-decision-card__location">{{currentDish.locationText}}</text>
+          <text wx:if="{{currentDish.ratingLabel}}" class="random-decision-card__rating">窗口评分 {{currentDish.ratingLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{isSwapping}}" class="random-filter-empty">
+      <text class="random-filter-empty__title">正在按条件查找菜品</text>
+    </view>
+    <view wx:elif="{{suggestionError}}" class="random-filter-empty">
+      <text class="random-filter-empty__title">{{suggestionError}}</text>
+      <view class="text-button" bindtap="onRetrySuggestion">重新加载</view>
+      <multi-filter value="{{multiFilter}}" mode="random" layout="recovery" bind:change="onApplyMultiFilter" />
+    </view>
+    <view wx:else class="random-filter-empty">
+      <text class="random-filter-empty__title">这个条件暂时没有菜品</text>
+      <multi-filter value="{{multiFilter}}" mode="random" layout="recovery" bind:change="onApplyMultiFilter" />
+    </view>
+
+    <view wx:if="{{currentDish}}" class="random-actions">
+      <view class="button button--secondary random-actions__button" bindtap="onTapRandom" hover-class="random-actions__button--pressed" hover-stay-time="80">换一个</view>
+      <view class="button button--primary random-actions__button" bindtap="onTapDish" hover-class="random-actions__button--pressed" hover-stay-time="80">就吃它</view>
+    </view>
+  </block>
+</view>
+
+<multi-filter-sheet id="multi-filter-sheet" />

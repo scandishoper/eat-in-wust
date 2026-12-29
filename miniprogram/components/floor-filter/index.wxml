@@ -1,0 +1,17 @@
+<view wx:if="{{canteenId}}" class="floor-filter {{compact ? 'floor-filter--compact' : ''}}">
+  <text wx:if="{{status === 'loading'}}" class="floor-filter__hint">加载楼层…</text>
+  <view wx:elif="{{status === 'error'}}" class="floor-filter__retry" bindtap="loadFloors">楼层加载失败，重试</view>
+  <block wx:elif="{{floors.length > 1}}">
+    <picker wx:if="{{compact}}" mode="selector" range="{{options}}" range-key="name" value="{{selectedIndex}}" bindchange="onPickFloor">
+      <view class="floor-filter__picker" hover-class="floor-filter__pressed">{{selectedName}}<text class="floor-filter__arrow">⌄</text></view>
+    </picker>
+    <view wx:else class="floor-filter__row">
+      <text class="floor-filter__label">楼层</text>
+      <scroll-view class="floor-filter__scroll" scroll-x="true" show-scrollbar="false">
+        <view class="floor-filter__items">
+          <view wx:for="{{options}}" wx:key="id" data-floor-id="{{item.id}}" bindtap="onTapFloor" class="floor-filter__chip {{selectedId === item.id ? 'floor-filter__chip--selected' : ''}}" hover-class="floor-filter__pressed" hover-stay-time="80" aria-label="{{item.name}}{{selectedId === item.id ? '，已选中' : ''}}">{{item.name}}</view>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+</view>

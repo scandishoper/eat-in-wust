@@ -1,0 +1,11 @@
+.floor-filter__row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8) 0; }
+.floor-filter__label { flex-shrink: 0; font-size: var(--font-secondary); color: var(--color-text-secondary); }
+.floor-filter__scroll { flex: 1; min-width: 0; white-space: nowrap; }
+.floor-filter__items { display: inline-flex; gap: var(--space-8); }
+.floor-filter__chip, .floor-filter__picker { display: flex; align-items: center; justify-content: center; min-height: 64rpx; padding: 0 var(--space-12); border: 1rpx solid var(--color-divider); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text-secondary); font-size: var(--font-secondary); box-sizing: border-box; }
+.floor-filter__chip--selected { border-color: var(--color-primary-green); background: var(--color-light-green); color: var(--color-deep-green); font-weight: 700; }
+.floor-filter__picker { border: 0; color: var(--color-deep-green); }
+.floor-filter__arrow { margin-left: var(--space-8); }
+.floor-filter__hint, .floor-filter__retry { display: block; min-height: 64rpx; line-height: 64rpx; font-size: var(--font-secondary); color: var(--color-text-secondary); }
+.floor-filter__retry { color: var(--color-deep-green); }
+.floor-filter__pressed { opacity: 0.72; }

@@ -1,0 +1,3 @@
+<discussion-panel wx:if="{{commentId}}" id="discussion-panel" standalone="true" thread-id="{{commentId}}" initial-compose="{{compose}}" initial-reply-id="{{replyId}}" />
+<view wx:else class="page thread-invalid">原评论已不可见</view>
+<comment-action-sheet id="comment-action-sheet" />

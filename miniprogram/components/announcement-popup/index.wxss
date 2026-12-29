@@ -1,0 +1,182 @@
+.announcement-popup {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  background: rgba(29, 37, 32, 0.48);
+  box-sizing: border-box;
+}
+
+.announcement-popup__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 620rpx;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  box-sizing: border-box;
+}
+
+.announcement-popup__close {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-12);
+  right: var(--space-12);
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-page);
+}
+
+.announcement-popup__close--pressed,
+.announcement-popup__button--pressed,
+.announcement-popup__preference--pressed {
+  opacity: 0.7;
+}
+
+.announcement-popup__close-icon {
+  position: relative;
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.announcement-popup__close-icon::before,
+.announcement-popup__close-icon::after {
+  position: absolute;
+  top: 11rpx;
+  left: 1rpx;
+  width: 22rpx;
+  height: 3rpx;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-secondary);
+  content: "";
+}
+
+.announcement-popup__close-icon::before {
+  transform: rotate(45deg);
+}
+
+.announcement-popup__close-icon::after {
+  transform: rotate(-45deg);
+}
+
+.announcement-popup__eyebrow {
+  display: inline-flex;
+  min-height: 44rpx;
+  align-items: center;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-size: var(--font-tag);
+  font-weight: 700;
+}
+
+.announcement-popup__title {
+  display: block;
+  max-width: 480rpx;
+  margin-top: var(--space-12);
+  color: var(--color-text);
+  font-size: var(--font-section-title);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.announcement-popup__image {
+  display: block;
+  width: 152rpx;
+  height: 152rpx;
+  margin-top: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-light-green);
+}
+
+.announcement-popup__summary {
+  display: block;
+  max-height: 218rpx;
+  overflow: hidden;
+  margin-top: var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+  line-height: 1.65;
+}
+
+.announcement-popup__preference {
+  display: flex;
+  min-height: 72rpx;
+  align-items: center;
+  margin-top: var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+}
+
+.announcement-popup__checkbox {
+  position: relative;
+  display: flex;
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-8);
+  border: 2rpx solid var(--color-divider);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface);
+  box-sizing: border-box;
+}
+
+.announcement-popup__checkbox--checked {
+  border-color: var(--color-primary-green);
+  background: var(--color-primary-green);
+}
+
+.announcement-popup__checkmark {
+  width: 15rpx;
+  height: 8rpx;
+  margin-top: -3rpx;
+  border-left: 3rpx solid var(--color-on-primary);
+  border-bottom: 3rpx solid var(--color-on-primary);
+  transform: rotate(-45deg);
+}
+
+.announcement-popup__actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.announcement-popup__button {
+  display: flex;
+  min-height: 84rpx;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: var(--font-body);
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+.announcement-popup__button--secondary {
+  background: var(--color-surface);
+  color: var(--color-deep-green);
+}
+
+.announcement-popup__button--primary {
+  border-color: var(--color-primary-green);
+  background: var(--color-primary-green);
+  color: var(--color-on-primary);
+}

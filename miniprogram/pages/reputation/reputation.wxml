@@ -1,0 +1,108 @@
+<view class="page reputation-page">
+  <view class="reputation-periods">
+    <view class="reputation-periods__switch" aria-label="榜单时间范围">
+      <view class="reputation-period {{selectedPeriod === 'recent' ? 'reputation-period--active' : ''}}" role="button" aria-label="近30天榜" data-period="recent" bindtap="onChangePeriod">近30天</view>
+      <view class="reputation-period {{selectedPeriod === 'all' ? 'reputation-period--active' : ''}}" role="button" aria-label="总榜" data-period="all" bindtap="onChangePeriod">总榜</view>
+    </view>
+    <view class="reputation-periods__rules" role="button" bindtap="onRankingRules">榜单规则 ⓘ</view>
+  </view>
+
+  <multi-filter value="{{multiFilter}}" mode="reputation" bind:change="onApplyMultiFilter" />
+
+  <view wx:if="{{status === 'loading'}}" class="reputation-state">
+    <view class="reputation-skeleton reputation-skeleton--filters">
+      <view class="reputation-skeleton__line reputation-skeleton__line--short"></view>
+      <view class="reputation-skeleton__chips">
+        <view class="reputation-skeleton__chip"></view>
+        <view class="reputation-skeleton__chip"></view>
+        <view class="reputation-skeleton__chip"></view>
+      </view>
+      <view class="reputation-skeleton__line reputation-skeleton__line--short"></view>
+      <view class="reputation-skeleton__chips">
+        <view class="reputation-skeleton__chip"></view>
+        <view class="reputation-skeleton__chip"></view>
+        <view class="reputation-skeleton__chip"></view>
+      </view>
+    </view>
+    <view class="reputation-skeleton reputation-skeleton--list">
+      <view class="reputation-skeleton__row"></view>
+      <view class="reputation-skeleton__row"></view>
+      <view class="reputation-skeleton__row"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="reputation-state reputation-state--feedback">
+    <text class="reputation-state__title">口碑榜暂时没加载出来</text>
+    <text class="reputation-state__hint">{{errorMessage}}</text>
+    <view class="text-button reputation-state__retry" bindtap="onRetry">重新加载</view>
+    <view wx:if="{{selectedPeriod === 'recent'}}" class="text-button reputation-state__retry" bindtap="onViewAll">查看总榜</view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="reputation-state reputation-state--empty surface surface--flat">
+    <view class="reputation-state__mark">评</view>
+    <text class="reputation-state__title">{{selectedPeriod === 'recent' ? '近30天还没有评分' : '口碑榜正在积累'}}</text>
+    <text class="reputation-state__hint">{{selectedPeriod === 'recent' ? '先看看大家长期喜欢的菜' : '有了真实评分后，大家喜欢的菜会出现在这里'}}</text>
+    <view wx:if="{{selectedPeriod === 'recent'}}" class="text-button reputation-state__retry" bindtap="onViewAll">查看总榜</view>
+  </view>
+
+  <block wx:else>
+    <view class="section-header reputation-list__header">
+      <view class="section-header__copy">
+        <text class="section-title">{{selectedPeriod === 'recent' ? '近期好口碑' : '校园总榜'}}</text>
+        <text class="reputation-list__hint">{{selectedPeriod === 'recent' ? '近30天评分 · 满3人参与排名' : '累计评分 · 综合分与人数排序'}}</text>
+      </view>
+      <text class="reputation-list__count">共 {{visibleDishes.length}} 道菜</text>
+    </view>
+
+    <view wx:if="{{visibleDishes.length}}" class="reputation-list" aria-label="菜品口碑排行榜">
+      <block wx:for="{{visibleDishes}}" wx:key="id">
+      <view wx:if="{{item.provisionalStart}}" class="reputation-provisional">
+        <text class="reputation-provisional__title">样本积累中</text>
+        <text>不足3人 · 暂不排名</text>
+      </view>
+      <view
+        class="reputation-row"
+        data-id="{{item.id}}"
+        bindtap="onTapDish"
+        hover-class="reputation-row--pressed"
+        hover-stay-time="80"
+        aria-label="查看{{item.name}}详情"
+      >
+        <view class="reputation-row__rank-cell">
+          <text class="reputation-row__rank {{item.rank === 1 ? 'reputation-row__rank--first' : item.rank === 2 ? 'reputation-row__rank--second' : item.rank === 3 ? 'reputation-row__rank--third' : ''}}">{{item.rank || '·'}}</text>
+        </view>
+        <view class="reputation-row__media">
+          <cached-image wx:if="{{item.image}}" class="reputation-row__image" image-class="reputation-row__image" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+          <view wx:else class="reputation-row__media-placeholder">
+            <view class="reputation-row__media-placeholder-dot"></view>
+          </view>
+        </view>
+        <view class="reputation-row__body">
+          <view class="reputation-row__title-line">
+            <text class="reputation-row__name">{{item.name}}</text>
+            <view class="reputation-row__action">
+              <text class="reputation-row__price">¥{{item.price}}</text>
+              <text class="reputation-row__chevron">›</text>
+            </view>
+          </view>
+          <view class="reputation-row__meta-line">
+            <text class="reputation-row__category">{{item.categoryLabel}}</text>
+            <view class="reputation-row__rating-wrap">
+              <text class="reputation-row__star">★</text>
+              <text class="reputation-row__rating">{{item.ratingLabel}}</text>
+              <text class="reputation-row__review-count">{{selectedPeriod === 'recent' ? '近期 ' : ''}}{{item.ratingCount}} 人评分</text>
+              <text wx:if="{{selectedPeriod === 'all' && item.commentCount}}" class="reputation-row__review-count"> · {{item.commentCount}} 条评论</text>
+            </view>
+          </view>
+          <text class="reputation-row__location">{{item.locationText}}</text>
+        </view>
+      </view>
+      </block>
+    </view>
+
+    <view wx:else class="reputation-filter-empty">
+      <text class="reputation-filter-empty__title">暂无符合条件的菜品</text>
+      <multi-filter value="{{multiFilter}}" mode="reputation" layout="recovery" bind:change="onApplyMultiFilter" />
+    </view>
+  </block>
+</view>

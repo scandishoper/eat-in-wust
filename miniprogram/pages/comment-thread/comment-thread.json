@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "评论讨论",
+  "usingComponents": {
+    "cached-image": "/components/cached-image/index",
+    "comment-actions": "/components/comment-actions/index",
+    "comment-action-sheet": "/components/comment-action-sheet/index",
+    "discussion-panel": "/components/discussion-panel/index"
+  }
+}

@@ -1,0 +1,6 @@
+@import "../../../pages/home/home.wxss";
+
+.tab-page-scroll {
+  height: 100%;
+  background: var(--color-page);
+}

@@ -1,0 +1,58 @@
+/* 吃在武科 V2 design tokens. 页面不得另起颜色、间距、圆角或阴影体系。 */
+page {
+  --color-primary-green: #2f8a62;
+  --color-deep-green: #176345;
+  --color-light-green: #eaf5ef;
+  --color-campus-blue: #6ca6dd;
+  --color-warm-orange: #f4a340;
+  --color-soft-rose: #f5a2ad;
+  --color-soft-purple: #9695dd;
+  --color-page: #f8f9f6;
+  --color-surface: #ffffff;
+  --color-text: #1d2520;
+  --color-text-secondary: #737a75;
+  --color-text-weak: #a5aaa6;
+  --color-divider: #e6e9e5;
+  --color-rating: #f4b33a;
+  --color-campus-blue-soft: rgba(108, 166, 221, 0.16);
+  --color-warm-orange-soft: rgba(244, 163, 64, 0.16);
+  --color-on-primary: #ffffff;
+
+  /* Compatibility aliases for existing shared classes. */
+  --color-brand: var(--color-primary-green);
+  --color-brand-deep: var(--color-deep-green);
+  --color-brand-soft: var(--color-light-green);
+  --color-warning: var(--color-warm-orange);
+  --color-success: var(--color-primary-green);
+  --color-success-soft: var(--color-light-green);
+  --color-warning-soft: var(--color-warm-orange-soft);
+  --color-on-brand: var(--color-on-primary);
+  --color-loading: #eef1ed;
+
+  --font-page-title: 48rpx;
+  --font-section-title: 34rpx;
+  --font-body: 28rpx;
+  --font-secondary: 24rpx;
+  --font-tag: 22rpx;
+  --font-price: 34rpx;
+  --font-rating: 22rpx;
+
+  /* Logical px scale: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40. */
+  --space-4: 8rpx;
+  --space-8: 16rpx;
+  --space-12: 24rpx;
+  --space-16: 32rpx;
+  --space-20: 40rpx;
+  --space-24: 48rpx;
+  --space-32: 64rpx;
+  --space-40: 80rpx;
+
+  --radius-xs: 12rpx;
+  --radius-sm: 20rpx;
+  --radius-md: 32rpx;
+  --radius-lg: 40rpx;
+  --radius-pill: 999rpx;
+
+  --shadow-card: 0 8rpx 24rpx rgba(23, 99, 69, 0.06);
+  --shadow-floating: 0 12rpx 32rpx rgba(23, 99, 69, 0.08);
+}

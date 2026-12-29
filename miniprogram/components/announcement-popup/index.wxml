@@ -1,0 +1,60 @@
+<view
+  wx:if="{{visible && announcement}}"
+  class="announcement-popup"
+  catchtouchmove="onPreventTouchMove"
+>
+  <view class="announcement-popup__dialog" aria-role="dialog" aria-label="{{announcement.title}}">
+    <view
+      class="announcement-popup__close"
+      bindtap="onClose"
+      hover-class="announcement-popup__close--pressed"
+      hover-stay-time="80"
+      aria-label="关闭通知"
+    >
+      <view class="announcement-popup__close-icon"></view>
+    </view>
+
+    <view class="announcement-popup__eyebrow">项目通知</view>
+    <text class="announcement-popup__title">{{announcement.title}}</text>
+
+    <image
+      wx:if="{{imageSrc && !imageHidden}}"
+      class="announcement-popup__image"
+      src="{{imageSrc}}"
+      mode="aspectFill"
+      webp="{{true}}"
+      binderror="onImageError"
+    />
+
+    <text class="announcement-popup__summary">{{announcement.summary}}</text>
+    <view
+      class="announcement-popup__preference"
+      bindtap="onToggleNeverRemind"
+      hover-class="announcement-popup__preference--pressed"
+      hover-stay-time="80"
+      aria-role="checkbox"
+      aria-checked="{{neverRemind}}"
+      aria-label="不再提醒此通知"
+    >
+      <view class="announcement-popup__checkbox {{neverRemind ? 'announcement-popup__checkbox--checked' : ''}}">
+        <view wx:if="{{neverRemind}}" class="announcement-popup__checkmark"></view>
+      </view>
+      <text>不再提醒此通知</text>
+    </view>
+
+    <view class="announcement-popup__actions">
+      <view
+        class="announcement-popup__button announcement-popup__button--secondary"
+        bindtap="onClose"
+        hover-class="announcement-popup__button--pressed"
+        hover-stay-time="80"
+      >知道了</view>
+      <view
+        class="announcement-popup__button announcement-popup__button--primary"
+        bindtap="onViewDetail"
+        hover-class="announcement-popup__button--pressed"
+        hover-stay-time="80"
+      >查看详情</view>
+    </view>
+  </view>
+</view>

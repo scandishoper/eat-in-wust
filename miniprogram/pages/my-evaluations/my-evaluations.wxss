@@ -1,0 +1,268 @@
+.my-evaluations-page {
+  min-height: 100vh;
+  padding-top: var(--space-24);
+  padding-bottom: calc(var(--space-40) + 48rpx);
+  background: var(--color-page);
+  box-sizing: border-box;
+}
+
+.my-evaluations__summary {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.my-evaluations__state {
+  margin-top: var(--space-32);
+}
+
+.my-evaluations__tabs {
+  display: flex;
+  min-height: 84rpx;
+  align-items: stretch;
+  margin-top: var(--space-24);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.my-evaluations__tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+}
+
+.my-evaluations__tab--active {
+  color: var(--color-deep-green);
+}
+
+.my-evaluations__tab--active::after {
+  position: absolute;
+  right: 28rpx;
+  bottom: 0;
+  left: 28rpx;
+  height: 5rpx;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-green);
+  content: "";
+}
+
+.my-evaluations__tab--pressed {
+  background: var(--color-light-green);
+}
+
+.my-evaluations__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.evaluation-card {
+  padding: var(--space-16);
+}
+
+.evaluation-card--pressed {
+  background: var(--color-light-green);
+}
+
+.evaluation-card__head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.evaluation-card__dish-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.evaluation-card__dish-name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 800;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evaluation-card__location {
+  display: block;
+  overflow: hidden;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evaluation-card__chevron {
+  margin-left: var(--space-8);
+  color: var(--color-text-weak);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.evaluation-card__rating {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.evaluation-card__eyebrow,
+.evaluation-card__no-rating,
+.evaluation-card__no-comment {
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.45;
+}
+
+.evaluation-card__stars,
+.evaluation-comment__stars {
+  color: var(--color-rating);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.evaluation-card__no-rating {
+  margin-top: var(--space-16);
+}
+
+.evaluation-card__comment-summary,
+.evaluation-card__no-comment {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.evaluation-card__comment-count {
+  color: var(--color-text);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.evaluation-card__latest-label {
+  margin-top: var(--space-8);
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+  line-height: 1.35;
+}
+
+.evaluation-card__latest-content {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.evaluation-card__status,
+.evaluation-comment__status {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: var(--space-8);
+  padding: 2rpx var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-warm-orange-soft);
+  color: var(--color-warm-orange);
+  font-size: var(--font-tag);
+  line-height: 1.4;
+}
+
+.evaluation-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.evaluation-card__action {
+  color: var(--color-deep-green);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.evaluation-card__action--last {
+  margin-left: auto;
+}
+
+.evaluation-card__comments {
+  margin-top: var(--space-16);
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.evaluation-comment {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-12) 0;
+}
+
+.evaluation-comment + .evaluation-comment {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.evaluation-comment__head,
+.evaluation-comment__footer {
+  display: flex;
+  align-items: center;
+}
+
+.evaluation-comment__time {
+  margin-left: var(--space-8);
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+}
+
+.evaluation-comment__status {
+  margin: 0 0 0 var(--space-8);
+}
+
+.evaluation-comment__content {
+  margin-top: var(--space-8);
+  color: var(--color-text);
+  font-size: var(--font-secondary);
+  line-height: 1.6;
+}
+
+.evaluation-comment__footer {
+  justify-content: space-between;
+  margin-top: var(--space-8);
+}
+
+.evaluation-comment__meta {
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+}
+
+.evaluation-comment__delete {
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+}
+
+.my-evaluations__filtered-empty {
+  min-height: 280rpx;
+  margin-top: var(--space-16);
+  box-shadow: none;
+}

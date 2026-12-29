@@ -1,0 +1,12 @@
+:host { display: block; }
+.stars { display: flex; justify-content: space-between; max-width: 560rpx; margin: 20rpx 0 12rpx; }
+.star { position: relative; width: 88rpx; height: 88rpx; line-height: 88rpx; font-size: 64rpx; text-align: center; }
+.star__base { color: var(--color-muted, #A5AAA6); opacity: 0.3; }
+.star__fill { position: absolute; top: 0; left: 0; overflow: hidden; color: var(--color-rating, #F4B33A); pointer-events: none; }
+.star__fill text { display: block; width: 88rpx; }
+.star__hit { position: absolute; top: 0; bottom: 0; width: 50%; }
+.star__hit--left { left: 0; }
+.star__hit--right { right: 0; }
+.star__pressed { background: rgba(244, 179, 58, 0.1); border-radius: 12rpx; }
+.hint, .help { display: block; font-size: 24rpx; color: var(--color-text-secondary, #737A75); }
+.help { margin-top: 6rpx; font-size: 22rpx; }

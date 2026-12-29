@@ -1,0 +1,12 @@
+.discussion-entry { margin-top: 4rpx; font-size: 24rpx; color: var(--color-text-secondary); }
+.discussion-entry__actions { display: flex; gap: 32rpx; }
+.discussion-entry__action { min-height: 72rpx; display: flex; align-items: center; color: var(--color-deep-green); }
+.discussion-entry__action--muted { color: var(--color-text-secondary); }
+.discussion-entry__previews { margin-left: 16rpx; padding-left: 16rpx; border-left: 3rpx solid var(--color-divider); }
+.discussion-entry__reply { display: flex; align-items: center; gap: 12rpx; }
+.discussion-entry__text { flex: 1; min-width: 0; display: block; line-height: 1.5; word-break: break-all; white-space: pre-wrap; }
+.discussion-entry__text--clamped { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.discussion-entry__name { color: var(--color-text); font-weight: 600; }
+.discussion-entry__recipient { color: var(--color-deep-green); }
+.discussion-entry__reply-action { display: flex; flex-shrink: 0; justify-content: flex-end; align-items: center; min-width: 72rpx; min-height: 72rpx; color: var(--color-deep-green); }
+.discussion-entry__state { padding: 16rpx 0; font-size: 24rpx; }

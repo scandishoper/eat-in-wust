@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/main-tabs/main-tabs",
+    "pages/main-tabs/reputation-entry",
+    "pages/main-tabs/reviews-entry",
+    "pages/main-tabs/meal-entry",
+    "pages/main-tabs/profile-entry",
+    "pages/stalls/stalls",
+    "pages/stall-detail/stall-detail",
+    "pages/dish-detail/dish-detail",
+    "pages/meal-record-edit/meal-record-edit",
+    "pages/meal-records/meal-records",
+    "pages/meal-record-detail/meal-record-detail",
+    "pages/meal-review/meal-review",
+    "pages/catalog-leads/catalog-leads",
+    "pages/comment-thread/comment-thread",
+    "pages/reply-notifications/reply-notifications",
+    "pages/search/search",
+    "pages/random/random",
+    "pages/my-evaluations/my-evaluations",
+    "pages/settings/settings",
+    "pages/favorites/favorites",
+    "pages/recent/recent",
+    "pages/catalog-contribute/catalog-contribute",
+    "pages/announcements/announcements",
+    "pages/announcement-detail/announcement-detail",
+    "pages/feedback/feedback",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundColor": "#F4F7F4",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true,
+    "navigationBarBackgroundColor": "#F4F7F4",
+    "navigationBarTitleText": "吃在武科",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A958E",
+    "selectedColor": "#1D5B46",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/main-tabs/main-tabs",
+        "text": "吃什么"
+      },
+      {
+        "pagePath": "pages/main-tabs/reputation-entry",
+        "text": "口碑"
+      },
+      {
+        "pagePath": "pages/main-tabs/meal-entry",
+        "text": "饭迹"
+      },
+      {
+        "pagePath": "pages/main-tabs/profile-entry",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

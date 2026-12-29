@@ -1,0 +1,13 @@
+.comment-sheet { position: fixed; inset: 0; z-index: 10000; }
+.comment-sheet__mask { position: absolute; inset: 0; background: rgba(29,37,32,.32); animation: sheet-fade-in 180ms ease-out; }
+.comment-sheet__panel { position: absolute; bottom: 0; left: 0; right: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--color-page); border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; animation: sheet-slide-in 220ms cubic-bezier(.2,.7,.2,1); }
+.comment-sheet__handle { width: 64rpx; height: 6rpx; margin: var(--space-12) auto var(--space-16); background: var(--color-divider); border-radius: var(--radius-pill); }
+.comment-sheet__title { display: block; padding-bottom: var(--space-16); text-align: center; color: var(--color-text-secondary); font-size: var(--font-secondary); }
+.comment-sheet__action, .comment-sheet__cancel { display: flex; align-items: center; justify-content: center; min-height: 104rpx; background: var(--color-surface); color: var(--color-text); font-size: var(--font-body); }
+.comment-sheet__action + .comment-sheet__action { border-top: 1rpx solid var(--color-divider); }
+.comment-sheet__copy { color: var(--color-deep-green); font-weight: 600; }
+.comment-sheet__danger { color: #b34b48; }
+.comment-sheet__cancel { margin-top: var(--space-8); }
+.comment-sheet__pressed { background: var(--color-light-green); }
+@keyframes sheet-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-slide-in { from { transform: translateY(100%); } to { transform: translateY(0); } }

@@ -1,0 +1,40 @@
+<view class="main-tabs">
+  <view class="main-tabs__content">
+    <view class="main-tabs__item" hidden="{{currentTab !== 0}}">
+      <home-tab wx:if="{{homeReady}}" id="main-tab-home"></home-tab>
+    </view>
+    <view class="main-tabs__item reputation-hub" hidden="{{currentTab !== 1}}">
+      <view class="reputation-hub__header">
+        <text class="reputation-hub__title">口碑</text>
+        <view class="reputation-hub__switch" role="tablist">
+          <button class="reputation-hub__tab {{reputationSection === 'ranking' ? 'reputation-hub__tab--active' : ''}}" data-section="ranking" bindtap="onReputationSection" aria-selected="{{reputationSection === 'ranking'}}">榜单</button>
+          <button class="reputation-hub__tab {{reputationSection === 'reviews' ? 'reputation-hub__tab--active' : ''}}" data-section="reviews" bindtap="onReputationSection" aria-selected="{{reputationSection === 'reviews'}}">最新评价</button>
+        </view>
+      </view>
+      <view class="reputation-hub__body" hidden="{{reputationSection !== 'ranking'}}">
+        <reputation-tab wx:if="{{reputationReady}}" id="main-tab-reputation"></reputation-tab>
+      </view>
+      <view class="reputation-hub__body" hidden="{{reputationSection !== 'reviews'}}">
+        <reviews-tab wx:if="{{reviewsReady}}" active="{{currentTab === 1 && reputationSection === 'reviews'}}" id="main-tab-reviews"></reviews-tab>
+      </view>
+    </view>
+    <view class="main-tabs__item" hidden="{{currentTab !== 2}}">
+      <meal-tab wx:if="{{mealReady}}" id="main-tab-meal"></meal-tab>
+    </view>
+    <view class="main-tabs__item" hidden="{{currentTab !== 3}}">
+      <profile-tab wx:if="{{profileReady}}" id="main-tab-profile"></profile-tab>
+    </view>
+  </view>
+
+  <announcement-popup
+    visible="{{showAnnouncementPopup}}"
+    announcement="{{activeAnnouncement}}"
+    bind:close="onCloseAnnouncement"
+    bind:viewdetail="onViewAnnouncementDetail"
+  ></announcement-popup>
+</view>
+
+<comment-action-sheet id="comment-action-sheet" />
+
+<multi-filter-sheet id="multi-filter-sheet" />
+<discussion-panel id="discussion-panel" />

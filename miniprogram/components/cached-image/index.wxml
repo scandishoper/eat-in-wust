@@ -1,0 +1,10 @@
+<!-- 组件自己的 IntersectionObserver 已经负责延迟下载；避免 native lazy-load 再额外延迟本地缓存路径的渲染。 -->
+<image
+  id="cached-image"
+  class="cached-image__image {{imageClass}}"
+  src="{{displaySrc}}"
+  mode="{{mode}}"
+  lazy-load="{{false}}"
+  style="{{imageStyle}}"
+  binderror="onImageError"
+/>

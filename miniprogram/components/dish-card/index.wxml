@@ -1,0 +1,33 @@
+<view class="dish-card {{isCompact ? 'dish-card--compact' : ''}}" bindtap="onTapCard" hover-class="dish-card--pressed" hover-stay-time="80">
+  <view class="dish-card__media">
+    <cached-image
+      wx:if="{{hasImage}}"
+      class="dish-card__image"
+      image-class="dish-card__image"
+      src="{{dish.image}}"
+      mode="aspectFill"
+      lazy-load="true"
+    />
+    <view wx:else class="dish-card__image-empty">
+      <text>暂无图片</text>
+    </view>
+
+    <view
+      class="dish-card__favorite {{isFavorite ? 'dish-card__favorite--active' : ''}}"
+      catchtap="onTapFavorite"
+      hover-class="dish-card__favorite--pressed"
+      hover-stay-time="80"
+    >
+      <text class="dish-card__heart">{{isFavorite ? '♥' : '♡'}}</text>
+    </view>
+  </view>
+
+  <view class="dish-card__body">
+    <view class="dish-card__title-row">
+      <text class="dish-card__name">{{nameLabel}}</text>
+      <text class="dish-card__price">{{priceLabel}}</text>
+    </view>
+    <text wx:if="{{!isCompact}}" class="dish-card__location">{{locationLabel}}</text>
+    <text class="dish-card__rating {{hasRating ? 'dish-card__rating--available' : ''}}">{{ratingLabel}}</text>
+  </view>
+</view>

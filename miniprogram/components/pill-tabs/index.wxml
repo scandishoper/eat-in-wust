@@ -1,0 +1,24 @@
+<scroll-view
+  class="pill-tabs"
+  scroll-x="true"
+  scroll-into-view="{{scrollIntoView}}"
+  scroll-with-animation="true"
+  show-scrollbar="false"
+  catchtouchmove="onLockTabSwipeMove"
+>
+  <view class="pill-tabs__inner">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      id="{{item.anchorId}}"
+      class="pill-tabs__item {{item.isSelected ? 'pill-tabs__item--selected' : ''}}"
+      data-tab-id="{{item.id}}"
+      bindtap="onTapTab"
+      hover-class="pill-tabs__item--pressed"
+      hover-stay-time="80"
+    >
+      <text>{{item.label}}</text>
+    </view>
+    <view class="pill-tabs__indicator" style="{{indicatorStyle}}"></view>
+  </view>
+</scroll-view>

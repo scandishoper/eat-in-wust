@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "吃在武科",
+  "usingComponents": {
+    "floor-filter": "/components/floor-filter/index",
+    "today-recommendation-stack": "/components/today-recommendation-stack/index",
+    "pill-tabs": "/components/pill-tabs/index",
+    "stall-card": "/components/stall-card/index",
+    "multi-filter": "/components/multi-filter/index"
+  }
+}

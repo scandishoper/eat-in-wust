@@ -1,0 +1,91 @@
+.about-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 112rpx;
+  background: var(--color-page);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.about-brand-mark {
+  display: flex;
+  width: 112rpx;
+  height: 112rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.about-title {
+  margin-top: var(--space-20);
+}
+
+.about-subtitle {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.about-copy {
+  margin-top: var(--space-32);
+  padding: var(--space-20);
+  text-align: left;
+}
+
+.about-copy__title {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.about-copy__body {
+  display: block;
+  margin-top: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.7;
+}
+
+.about-facts {
+  margin-top: var(--space-20);
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.about-fact {
+  display: flex;
+  min-height: 96rpx;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.about-fact + .about-fact {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.about-fact__label {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+}
+
+.about-fact__value {
+  color: var(--color-text);
+  font-size: var(--font-secondary);
+  line-height: 1.55;
+  text-align: right;
+}
+
+.about-version {
+  margin-top: var(--space-24);
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+}

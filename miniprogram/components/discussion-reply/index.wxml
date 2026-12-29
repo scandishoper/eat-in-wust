@@ -1,0 +1,9 @@
+<view wx:if="{{item}}" class="reply">
+  <view class="reply__avatar"><cached-image wx:if="{{item.authorAvatarFileId}}" class="reply__image" image-class="reply__image" src="{{item.authorAvatarFileId}}" mode="aspectFill" /><text wx:else>{{item.authorLabel[0]}}</text></view>
+  <view class="reply__body">
+    <view class="reply__head"><text class="reply__author">{{item.isMine ? '我' : item.authorLabel}}</text><text wx:if="{{item.isRootAuthor}}" class="reply__badge">作者</text><comment-actions class="reply__menu" content="{{item.content}}" can-delete="{{item.isMine}}" can-report="{{!item.isMine}}" bind:remove="onRemove" bind:report="onReport" /></view>
+    <text wx:if="{{item.replyToReplyId}}" class="reply__recipient">回复 {{item.replyToLabel}}</text>
+    <text class="reply__content" selectable="true">{{item.content}}</text>
+    <view class="reply__foot"><text class="reply__time">{{item.timeLabel}}</text><discussion-actions class="reply__actions" kind="reply" target-id="{{item.id}}" like-count="{{item.likeCount || 0}}" liked-by-me="{{item.likedByMe}}" bind:reply="onReply" /></view>
+  </view>
+</view>

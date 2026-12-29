@@ -1,0 +1,36 @@
+@import "./styles/design-system.wxss";
+
+page {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--font-body);
+}
+
+view,
+text,
+button,
+input {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: normal;
+}
+
+button::after {
+  border: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}

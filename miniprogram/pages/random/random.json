@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "今天吃什么",
+  "usingComponents": {
+    "floor-filter": "/components/floor-filter/index",
+    "cached-image": "/components/cached-image/index",
+    "multi-filter": "/components/multi-filter/index",
+    "multi-filter-sheet": "/components/multi-filter-sheet/index"
+  }
+}

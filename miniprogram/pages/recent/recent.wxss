@@ -1,0 +1,47 @@
+.personal-list-page {
+  min-height: 100vh;
+  padding-top: var(--space-24);
+  padding-bottom: calc(var(--space-40) + 48rpx);
+  background: var(--color-page);
+  box-sizing: border-box;
+}
+
+.personal-list-heading--with-action {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.personal-list-heading__hint {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.personal-list-clear {
+  min-height: 64rpx;
+  padding: 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 64rpx;
+}
+
+.personal-list-clear--pressed {
+  color: var(--color-deep-green);
+}
+
+.dish-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+
+.personal-list-empty {
+  min-height: 320rpx;
+  margin-top: var(--space-24);
+  box-shadow: none;
+}

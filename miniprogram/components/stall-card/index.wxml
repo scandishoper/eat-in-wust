@@ -1,0 +1,27 @@
+<view class="stall-card" bindtap="onTapCard" hover-class="stall-card--pressed" hover-stay-time="80">
+  <view class="stall-card__media">
+    <cached-image
+      wx:if="{{hasImage}}"
+      class="stall-card__image"
+      image-class="stall-card__image"
+      src="{{stall.image}}"
+      mode="aspectFill"
+      lazy-load="true"
+    />
+    <view wx:else class="stall-card__image-empty">
+      <text>窗口</text>
+    </view>
+  </view>
+
+  <view class="stall-card__body">
+    <text class="stall-card__name">{{nameLabel}}</text>
+    <text class="stall-card__rating {{hasRating ? 'stall-card__rating--available' : ''}}">★ {{ratingLabel}}</text>
+    <view class="stall-card__meta-row">
+      <text>主营：{{categoryLabel}}</text>
+      <text>{{floorLabel}}</text>
+    </view>
+    <view wx:if="{{tags.length}}" class="stall-card__tags">
+      <text wx:for="{{tags}}" wx:key="*this" class="stall-card__tag">{{item}}</text>
+    </view>
+  </view>
+</view>

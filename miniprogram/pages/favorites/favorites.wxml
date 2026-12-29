@@ -1,0 +1,23 @@
+<view class="page personal-list-page">
+  <view class="personal-list-heading">
+    <text class="page-title">我的收藏</text>
+    <text class="personal-list-heading__hint">想再吃的时候，回来看看</text>
+  </view>
+
+  <view wx:if="{{favorites.length}}" class="dish-card-grid">
+    <dish-card
+      wx:for="{{favorites}}"
+      wx:key="dishId"
+      dish="{{item}}"
+      bind:tap="onOpenDish"
+      bind:favorite="onRemoveFavorite"
+    />
+  </view>
+
+  <view wx:else class="empty-state personal-list-empty">
+    <view class="empty-state__inner">
+      <text class="empty-state__title">还没有收藏的菜</text>
+      <text class="empty-state__hint">在菜品详情点亮心形标记，喜欢的菜会留在这里。</text>
+    </view>
+  </view>
+</view>

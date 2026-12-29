@@ -1,0 +1,51 @@
+.pill-tabs {
+  box-sizing: border-box;
+}
+
+.pill-tabs {
+  width: 100%;
+  height: 64rpx;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+.pill-tabs__inner {
+  position: relative;
+  display: flex;
+  min-width: 100%;
+  min-height: 64rpx;
+  padding: 0 16rpx;
+}
+
+.pill-tabs__item {
+  display: flex;
+  width: 112rpx;
+  min-height: 64rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pill-tabs__item--selected {
+  color: var(--color-primary-green);
+}
+
+.pill-tabs__item--pressed {
+  color: var(--color-deep-green);
+}
+
+.pill-tabs__indicator {
+  position: absolute;
+  bottom: 4rpx;
+  width: 44rpx;
+  height: 6rpx;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-green);
+  transition: left 180ms ease;
+}

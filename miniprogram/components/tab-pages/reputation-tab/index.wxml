@@ -1,0 +1,13 @@
+<scroll-view
+  class="tab-page-scroll"
+  scroll-y="true"
+  enhanced="true"
+  show-scrollbar="false"
+  refresher-enabled="true"
+  refresher-default-style="black"
+  refresher-background="#F4F7F4"
+  refresher-triggered="{{isPullRefreshing}}"
+  bindrefresherrefresh="onPullDownRefresh"
+>
+  <include src="../../../pages/reputation/reputation.wxml" />
+</scroll-view>

@@ -1,0 +1,179 @@
+<view class="page search-page">
+
+  <view class="search-page__field">
+    <view class="search-page__field-icon" aria-label="搜索"></view>
+    <input
+      class="search-page__input"
+      value="{{query}}"
+      focus="{{inputFocused}}"
+      placeholder="{{searchPlaceholder}}"
+      placeholder-class="search-page__placeholder"
+      confirm-type="search"
+      maxlength="32"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <view wx:if="{{query}}" class="search-page__clear" bindtap="onClearSearch" aria-label="清空搜索">×</view>
+    <view class="search-page__submit" bindtap="onTapSearch" hover-class="search-page__submit--pressed" hover-stay-time="80">搜索</view>
+  </view>
+
+  <multi-filter class="multi-filter-entry" value="{{multiFilter}}" summary="{{filterSummary}}" mode="search" bind:open="onFilterOpen" bind:change="onApplyMultiFilter" />
+
+  <block wx:if="{{status === 'initial'}}">
+    <view wx:if="{{searchHistory.length}}" class="search-history">
+      <view class="search-history__header">
+        <text class="search-history__title">最近搜索</text>
+        <view
+          class="search-history__clear"
+          bindtap="onClearSearchHistory"
+          hover-class="search-history__clear--pressed"
+          hover-stay-time="80"
+        >清空</view>
+      </view>
+      <view class="search-history__list">
+        <view
+          wx:for="{{searchHistory}}"
+          wx:key="*this"
+          class="search-history__item"
+          data-keyword="{{item}}"
+          bindtap="onTapSearchHistory"
+          hover-class="search-history__item--pressed"
+          hover-stay-time="80"
+        >
+          <text class="search-history__item-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="search-state search-state--initial">
+      <text class="search-state__title">搜一搜，看看有什么好吃的</text>
+      <text class="search-state__hint">搜菜名、窗口，也可以组合关键词</text>
+    </view>
+  </block>
+
+  <view wx:elif="{{status === 'typing'}}" class="search-typing" aria-label="等待输入完成" />
+
+  <view wx:elif="{{status === 'loading'}}" class="search-state search-state--loading">
+    <view class="search-state__loading-line"></view>
+    <text class="search-state__title">正在找菜品和窗口</text>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="search-state search-state--error">
+    <text class="search-state__title">这次没有搜出来</text>
+    <text class="search-state__hint">{{errorMessage}}</text>
+    <view class="text-button search-state__retry" bindtap="onRetry">重新搜索</view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="search-state search-state--empty">
+    <text class="search-state__title">{{emptyTitle}}</text>
+    <text class="search-state__hint">{{emptyHint}}</text>
+    <multi-filter value="{{multiFilter}}" mode="search" layout="recovery" bind:change="onApplyMultiFilter" />
+    <view class="search-contribute__actions search-contribute__actions--center">
+      <view
+        class="search-contribute__action"
+        data-type="DISH"
+        bindtap="onTapCatalogContribute"
+        hover-class="search-contribute__action--pressed"
+      >补充菜品</view>
+      <view
+        class="search-contribute__action"
+        data-type="STALL"
+        bindtap="onTapCatalogContribute"
+        hover-class="search-contribute__action--pressed"
+      >补充窗口</view>
+    </view>
+    <text class="search-contribute__note">核对通过后会加入正式目录</text>
+  </view>
+
+  <block wx:elif="{{status === 'normal'}}">
+    <view class="search-page__summary">
+      <text>{{exactTotals ? '找到' : '已显示'}} {{totalCount}} 条相关内容</text>
+      <text class="search-page__summary-detail">菜品 {{dishCount}} · 窗口 {{stallCount}}</text>
+    </view>
+
+    <view class="search-page__tabs tab-swipe-lock" data-tab-swipe-lock="true">
+      <pill-tabs tabs="{{resultFilters}}" selected-id="{{selectedFilterId}}" bind:change="onChangeResultFilter"></pill-tabs>
+    </view>
+
+    <view wx:if="{{visibleDishResults.length}}" class="search-result-section">
+      <view class="section-header search-result-section__header">
+        <text class="section-title">菜品</text>
+        <text class="search-result-section__count">{{dishCount}} 道</text>
+      </view>
+      <view class="search-dish-grid">
+        <view
+          wx:for="{{visibleDishResults}}"
+          wx:key="id"
+          class="search-dish-grid__item search-result-enter"
+          style="{{item.animationStyle}}"
+        >
+          <dish-card dish="{{item}}" bind:tap="onTapDishCard" bind:favorite="onToggleDishFavorite"></dish-card>
+        </view>
+      </view>
+      <view wx:if="{{nextDishOffset !== null}}" class="search-page-more" bindtap="onLoadMoreDishes" aria-role="button" aria-label="加载更多菜品">
+        {{loadingMoreDishes ? '正在加载' : dishPageError || '加载更多菜品'}}
+      </view>
+    </view>
+
+    <view wx:if="{{visibleStallResults.length}}" class="search-result-section search-result-section--stalls">
+      <view class="section-header search-result-section__header">
+        <text class="section-title">窗口</text>
+        <text class="search-result-section__count">{{stallCount}} 个</text>
+      </view>
+      <view class="search-stall-list">
+        <view
+          wx:for="{{visibleStallResults}}"
+          wx:key="id"
+          class="search-stall-row search-result-enter"
+          style="{{item.animationStyle}}"
+          data-stall-id="{{item.id}}"
+          bindtap="onTapStallResult"
+          hover-class="search-stall-row--pressed"
+          hover-stay-time="80"
+        >
+          <view class="search-stall-row__mark">窗</view>
+          <view class="search-stall-row__body">
+            <text class="search-stall-row__name">{{item.name}}</text>
+            <text wx:if="{{item.description}}" class="search-stall-row__description">{{item.description}}</text>
+            <text class="search-stall-row__location">{{item.locationText}}</text>
+          </view>
+          <view class="search-stall-row__arrow" aria-hidden="true"></view>
+        </view>
+      </view>
+      <view wx:if="{{nextStallOffset !== null}}" class="search-page-more" bindtap="onLoadMoreStalls" aria-role="button" aria-label="加载更多窗口">
+        {{loadingMoreStalls ? '正在加载' : stallPageError || '加载更多窗口'}}
+      </view>
+    </view>
+
+    <view wx:if="{{!visibleTotalCount}}" class="search-inline-empty">
+      <text class="search-inline-empty__title">这个分类暂时没有结果</text>
+      <view
+        class="search-contribute__action search-inline-empty__action"
+        data-type="{{selectedFilterId === 'stalls' ? 'STALL' : 'DISH'}}"
+        bindtap="onTapCatalogContribute"
+        hover-class="search-contribute__action--pressed"
+      >{{selectedFilterId === 'stalls' ? '补充窗口' : '补充菜品'}}</view>
+    </view>
+
+    <view wx:else class="search-contribute">
+      <text class="search-contribute__title">还是没找到想要的？</text>
+      <text class="search-contribute__hint">如果这是新菜品或新窗口，可以提交给我们核对。</text>
+      <view class="search-contribute__actions">
+        <view
+          class="search-contribute__action"
+          data-type="DISH"
+          bindtap="onTapCatalogContribute"
+          hover-class="search-contribute__action--pressed"
+        >补充菜品</view>
+        <view
+          class="search-contribute__action"
+          data-type="STALL"
+          bindtap="onTapCatalogContribute"
+          hover-class="search-contribute__action--pressed"
+        >补充窗口</view>
+      </view>
+      <text class="search-contribute__note">核对通过后会加入正式目录</text>
+    </view>
+  </block>
+</view>
+
+<multi-filter-sheet id="multi-filter-sheet" />

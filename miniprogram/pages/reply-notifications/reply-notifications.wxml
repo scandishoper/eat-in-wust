@@ -1,0 +1,13 @@
+<view class="page notifications-page">
+  <view class="notifications-heading"><text>回复我的</text><view wx:if="{{items.length}}" class="notifications-read" bindtap="onReadAll">全部已读</view></view>
+  <view wx:if="{{status === 'loading'}}" class="notifications-state">正在加载</view>
+  <view wx:elif="{{status === 'error'}}" class="notifications-state"><text>暂时没有加载出来</text><button bindtap="load">重试</button></view>
+  <view wx:elif="{{status === 'empty'}}" class="notifications-state">还没有收到回复</view>
+  <block wx:else>
+    <view wx:for="{{items}}" wx:key="id" class="notification" data-id="{{item.id}}" bindtap="onOpen">
+      <view class="notification__head"><text class="notification__author">{{item.authorLabel}}</text><view wx:if="{{item.unread}}" class="notification__dot"></view></view>
+      <text class="notification__content">{{item.content}}</text><text class="notification__context">{{item.dishName}} · {{item.stallName}} ›</text>
+    </view>
+    <button wx:if="{{nextCursor}}" class="notifications-more" loading="{{loadingMore}}" bindtap="loadMore">加载更多</button>
+  </block>
+</view>

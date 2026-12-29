@@ -1,0 +1,11 @@
+<view wx:if="{{visible}}" class="comment-sheet" catchtouchmove="onStopBubble">
+  <view class="comment-sheet__mask" catchtap="close" aria-label="关闭评论操作" aria-role="button"></view>
+  <view class="comment-sheet__panel" catchtap="onStopBubble">
+    <view class="comment-sheet__handle"></view>
+    <text class="comment-sheet__title">评论操作</text>
+    <view wx:if="{{hasContent}}" class="comment-sheet__action comment-sheet__copy" catchtap="onCopy" hover-class="comment-sheet__pressed" aria-role="button">复制全文</view>
+    <view wx:if="{{canReport}}" class="comment-sheet__action" catchtap="onReport" hover-class="comment-sheet__pressed" aria-role="button">举报</view>
+    <view wx:if="{{canDelete}}" class="comment-sheet__action comment-sheet__danger" catchtap="onRemove" hover-class="comment-sheet__pressed" aria-role="button">删除</view>
+    <view class="comment-sheet__cancel" catchtap="close" hover-class="comment-sheet__pressed" aria-role="button">取消</view>
+  </view>
+</view>

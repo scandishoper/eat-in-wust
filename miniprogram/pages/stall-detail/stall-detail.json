@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "窗口详情",
+  "usingComponents": {
+    "comment-content": "/components/comment-content/index",
+    "comment-replies": "/components/comment-replies/index",
+    "dish-card": "/components/dish-card/index",
+    "cached-image": "/components/cached-image/index",
+    "comment-actions": "/components/comment-actions/index",
+    "comment-action-sheet": "/components/comment-action-sheet/index",
+    "discussion-panel": "/components/discussion-panel/index"
+  }
+}

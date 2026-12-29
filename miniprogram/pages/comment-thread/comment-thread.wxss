@@ -1,0 +1,1 @@
+.thread-invalid { color: var(--color-text-secondary); padding-top: 80rpx; text-align: center; }

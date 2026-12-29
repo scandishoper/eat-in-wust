@@ -1,0 +1,12 @@
+<view class="discussion-entry">
+  <discussion-actions wx:if="{{!unavailable}}" target-id="{{commentId}}" like-count="{{likeCount}}" liked-by-me="{{likedByMe}}" reply-count="{{liveCount}}" share="{{true}}" bind:reply="onReply" />
+  <view wx:if="{{status === 'loading'}}" class="discussion-entry__state">正在加载回复…</view>
+  <view wx:elif="{{status === 'error'}}" class="discussion-entry__state">{{unavailable ? '原评论已不可见' : '回复暂时没加载出来'}}<view wx:if="{{!unavailable}}" class="discussion-entry__action" catchtap="onExpand">重试</view></view>
+  <view wx:elif="{{visibleReplies.length || liveCount}}" class="discussion-entry__previews">
+    <view wx:for="{{visibleReplies}}" wx:key="id" class="discussion-entry__reply">
+      <text class="discussion-entry__text {{!expanded ? 'discussion-entry__text--clamped' : ''}}" selectable="{{expanded}}"><text class="discussion-entry__name">{{item.authorLabel}}</text><text wx:if="{{item.replyToReplyId}}" class="discussion-entry__recipient"> 回复 {{item.replyToLabel}}</text>：{{item.content}}</text>
+      <view class="discussion-entry__reply-action" data-id="{{item.id}}" catchtap="onReplyTarget">回复</view>
+    </view>
+    <view wx:if="{{liveCount}}" class="discussion-entry__action" catchtap="onOpen">查看全部 {{liveCount}} 条回复 ›</view>
+  </view>
+</view>

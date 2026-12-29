@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "评价",
+  "usingComponents": {
+    "cached-image": "/components/cached-image/index",
+    "comment-replies": "/components/comment-replies/index",
+    "comment-actions": "/components/comment-actions/index",
+    "multi-filter": "/components/multi-filter/index",
+    "comment-content": "/components/comment-content/index"
+  }
+}

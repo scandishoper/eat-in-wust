@@ -1,0 +1,2 @@
+@import '../../styles/meal-records.wxss';
+.meal-hero {height:480rpx;}

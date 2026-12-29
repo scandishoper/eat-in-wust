@@ -1,0 +1,140 @@
+<view class="page stall-detail-page">
+  <block wx:if="{{status === 'loading'}}">
+    <view class="state-card">
+      <view class="state-card__inner">
+        <text class="state-card__title">正在打开窗口</text>
+        <text class="state-card__hint">菜品和评价信息正在整理</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{status === 'error'}}">
+    <view class="state-card">
+      <view class="state-card__inner">
+        <text class="state-card__title">{{isStallMissing ? '未找到这个窗口' : '窗口打开失败'}}</text>
+        <text class="state-card__hint">{{errorMessage}}</text>
+        <view class="text-button" bindtap="onRetry">重新加载</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{status === 'normal' && stall}}">
+    <view class="stall-hero surface">
+      <view class="stall-hero__media">
+        <cached-image wx:if="{{stall.image}}" class="stall-hero__image" image-class="stall-hero__image" src="{{stall.image}}" mode="aspectFill" lazy-load="{{false}}" />
+        <view wx:else class="stall-hero__placeholder"><text>{{stallInitial}}</text></view>
+      </view>
+      <view class="stall-hero__content">
+        <view class="stall-hero__title-row">
+          <text class="stall-hero__title" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{stall.name}}</text>
+          <view class="stall-hero__favorite" bindtap="onTapStallFavorite" hover-class="stall-hero__favorite--pressed" hover-stay-time="80">
+            <text class="stall-hero__favorite-icon">♡</text>
+            <text>收藏</text>
+          </view>
+        </view>
+        <view class="stall-hero__rating-row">
+          <text class="stall-hero__star">★</text>
+          <text class="stall-hero__rating" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{ratingAverageLabel || '暂无'}}</text>
+          <text class="stall-hero__review-count">{{ratingSummary.ratingCount}} 人评分</text>
+        </view>
+        <view class="stall-hero__chips">
+          <text class="chip">主营：{{categoryLabel}}</text>
+          <text class="chip chip--orange">{{priceRangeLabel}}</text>
+        </view>
+        <text class="stall-hero__status" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{openStatusLabel}}</text>
+        <text class="stall-hero__location" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{locationText}}</text>
+        <view class="text-button" bindtap="onCopyLocation">复制位置</view>
+      </view>
+    </view>
+
+    <view class="stall-tabs">
+      <view class="stall-tabs__item {{activeTab === 'dishes' ? 'stall-tabs__item--active' : ''}}" data-tab="dishes" bindtap="onChangeTab"><text>菜单</text></view>
+      <view class="stall-tabs__item {{activeTab === 'reviews' ? 'stall-tabs__item--active' : ''}}" data-tab="reviews" bindtap="onChangeTab"><text>评价</text></view>
+      <view class="stall-tabs__indicator {{activeTab === 'reviews' ? 'stall-tabs__indicator--right' : ''}}"></view>
+    </view>
+
+    <block wx:if="{{activeTab === 'dishes'}}">
+      <view class="section-head stall-detail-page__section-head">
+        <text class="section-title">这家吃什么</text>
+        <text class="muted">按好评排序</text>
+      </view>
+      <block wx:if="{{dishCards.length}}">
+        <view class="stall-dish-grid">
+          <dish-card wx:for="{{dishCards}}" wx:key="id" dish="{{item}}" variant="stall" bind:tap="onTapDish" bind:favorite="onTapDishFavorite" />
+        </view>
+      </block>
+      <view wx:else class="state-card stall-detail-page__inline-state">
+        <view class="state-card__inner">
+          <text class="state-card__title">该窗口暂无菜品信息</text>
+          <text class="state-card__hint">菜品资料正在补充中</text>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <block wx:if="{{reviewsStatus === 'loading'}}">
+        <view class="state-card stall-detail-page__inline-state">
+          <view class="state-card__inner">
+            <text class="state-card__title">正在加载窗口口碑</text>
+            <text class="state-card__hint">评分与已审核评论正在整理</text>
+          </view>
+        </view>
+      </block>
+      <block wx:elif="{{reviewsStatus === 'error'}}">
+        <view class="state-card stall-detail-page__inline-state">
+          <view class="state-card__inner">
+            <text class="state-card__title">评分评论加载失败</text>
+            <text class="state-card__hint">{{reviewsErrorMessage}}</text>
+            <view class="text-button" bindtap="onRetryReviews">重新加载</view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="rating-summary surface">
+          <view class="rating-summary__main">
+            <text class="rating-summary__eyebrow">窗口口碑</text>
+            <text class="rating-summary__score">{{ratingAverageLabel || '暂无'}}</text>
+            <text class="rating-summary__stars">{{ratingStarsLabel}}</text>
+            <text class="rating-summary__description">{{ratingDescription}}</text>
+            <text class="rating-summary__count">{{ratingSummary.ratingCount}} 人评分 · {{commentCount}} 条评论</text>
+          </view>
+          <view class="rating-summary__breakdown">
+            <view wx:for="{{displayRatingBreakdown}}" wx:key="rating" class="rating-summary__row">
+              <text class="rating-summary__level">{{item.label}}</text>
+              <view class="rating-summary__bar"><view class="rating-summary__bar-fill" style="width: {{item.percentage}}%;"></view></view>
+              <text class="rating-summary__percentage">{{item.percentage}}%</text>
+            </view>
+          </view>
+        </view>
+
+        <block wx:if="{{reviewsStatus === 'empty'}}">
+          <view class="state-card stall-detail-page__inline-state">
+            <view class="state-card__inner">
+              <text class="state-card__title">还没有评价</text>
+              <text class="state-card__hint">本窗口暂时还没有已审核评论</text>
+              <view class="text-button" bindtap="onWriteReview">写评价</view>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="section-head stall-detail-page__section-head">
+            <text class="section-title">同学们怎么说</text>
+            <text class="muted">最新优先</text>
+          </view>
+          <view class="review-list">
+            <view wx:for="{{reviewItems}}" wx:key="id" class="review-item">
+              <view class="review-item__body">
+                <comment-content comment="{{item}}" can-report="{{item.canReport}}" data-comment-id="{{item.id}}" bind:report="onReportComment" />
+                <view class="review-item__dish-tag" catchtap="onTapReviewDish" data-dish-id="{{item.dishId}}"><text>{{item.dishName}}</text></view>
+                <comment-replies wx:if="{{item.status === 'approved'}}" comment-id="{{item.id}}" count="{{item.replyCount || 0}}" previews="{{item.replyPreview || []}}" like-count="{{item.likeCount || 0}}" liked-by-me="{{item.likedByMe}}" />
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+    </block>
+  </block>
+</view>
+
+<comment-action-sheet id="comment-action-sheet" />
+<discussion-panel id="discussion-panel" />

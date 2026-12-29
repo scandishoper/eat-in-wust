@@ -1,0 +1,19 @@
+<view class="meal-page">
+  <view class="meal-row"><text class="meal-heading">收录建议</text><text wx:if="{{enabled && !editing}}" class="meal-action" bindtap="newSuggestion">建议新店</text></view>
+  <view wx:if="{{status === 'loading'}}" class="meal-state">正在打开建议</view>
+  <view wx:elif="{{status === 'error'}}" class="meal-state"><text class="meal-title">暂时无法打开</text><button class="meal-button" bindtap="load">重试</button></view>
+  <block wx:else>
+    <view wx:if="{{editing && enabled}}" class="meal-section">
+      <text class="meal-title">{{type === 'DISH' ? '建议收录这道菜' : '建议收录这家店'}}</text>
+      <text wx:if="{{type === 'DISH'}}" class="meal-subtle">{{stallName}}</text>
+      <input value="{{name}}" placeholder="{{type === 'DISH' ? '菜品名称' : '店铺名称'}}" maxlength="160" data-field="name" bindinput="field" disabled="{{busy}}"/>
+      <block wx:if="{{type === 'STALL'}}"><input value="{{locationText}}" placeholder="大致位置，如黄家湖校区北门附近" maxlength="240" data-field="locationText" bindinput="field" disabled="{{busy}}"/><input value="{{foodName}}" placeholder="推荐的食物（选填）" maxlength="160" data-field="foodName" bindinput="field" disabled="{{busy}}"/></block>
+      <checkbox-group bindchange="consent"><label class="lead-consent"><checkbox value="agree" checked="{{consent}}" color="#2F8A62" disabled="{{busy}}"/><text>仅将以上名称和位置信息发送给团队。不会分享饭迹、照片、私人感受或吃饭时间。</text></label></checkbox-group>
+      <button class="meal-button" bindtap="submit" disabled="{{busy || !consent}}" loading="{{busy}}">提交收录建议</button><text class="meal-action" bindtap="cancel">暂不提交</text>
+    </view>
+    <view class="meal-section"><text class="meal-section-title">我的建议</text><text wx:if="{{loadingMore}}" class="meal-subtle">正在加载</text><text wx:if="{{listError}}" class="meal-action" bindtap="retryList">加载失败，点此重试</text><text wx:if="{{!items.length && !loadingMore && !listError}}" class="meal-subtle">还没有提交过建议</text>
+      <view wx:for="{{items}}" wx:key="id" class="lead-item"><view class="meal-row"><text class="meal-title">{{item.name}}</text><text class="meal-subtle">{{item.statusLabel}}</text></view><text class="meal-subtle">{{item.locationText}}</text><text wx:if="{{item.reviewNote}}" class="meal-note">{{item.reviewNote}}</text><view class="meal-row"><text wx:if="{{item.status === 'INCLUDED' && (item.publishedDishId || item.publishedStallId)}}" class="meal-action" data-dish="{{item.publishedDishId}}" data-stall="{{item.publishedStallId}}" bindtap="openTarget">查看已收录内容 ›</text><text wx:if="{{item.status !== 'WITHDRAWN'}}" class="meal-action" data-id="{{item.id}}" bindtap="withdraw">撤回建议</text></view></view>
+      <text wx:if="{{nextOffset !== null}}" class="meal-action" bindtap="more">查看更多</text>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,385 @@
+/* V2 common primitives. Prefer these classes before adding page-local styles. */
+
+/* Typography */
+.ds-page-title,
+.page-title {
+  color: var(--color-text);
+  font-size: var(--font-page-title);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+.ds-section-title,
+.section-title {
+  color: var(--color-text);
+  font-size: var(--font-section-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ds-body {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  line-height: 1.55;
+}
+
+.ds-secondary,
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.ds-weak {
+  color: var(--color-text-weak);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.ds-price {
+  color: var(--color-warm-orange);
+  font-size: var(--font-price);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ds-rating {
+  color: var(--color-rating);
+  font-size: var(--font-rating);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Layout */
+.page {
+  min-height: 100vh;
+  padding: var(--space-16) var(--space-16) var(--space-40);
+}
+
+.section-head,
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin: var(--space-24) 0 var(--space-12);
+}
+
+.section-header__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.section-header__meta {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+}
+
+.list,
+.list-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.list > view + view,
+.list-group > view + view {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+/* Surfaces and media */
+.surface,
+.card,
+.ds-card {
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.surface--flat {
+  box-shadow: none;
+}
+
+.ds-floating {
+  box-shadow: var(--shadow-floating);
+}
+
+.media-restaurant,
+.media-food {
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-light-green);
+}
+
+/* Restaurant and food imagery use one 4:3 crop. */
+.media-restaurant {
+  width: 192rpx;
+  height: 144rpx;
+}
+
+.media-food {
+  width: 176rpx;
+  height: 132rpx;
+}
+
+.media-restaurant image,
+.media-food image {
+  width: 100%;
+  height: 100%;
+}
+
+.restaurant-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.restaurant-card__body,
+.food-card__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.restaurant-card__title,
+.food-card__title {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restaurant-card__meta,
+.food-card__meta {
+  display: block;
+  overflow: hidden;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Food rows intentionally use dividers instead of repeated cards. */
+.food-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 176rpx;
+  padding: var(--space-12) 0;
+  background: var(--color-surface);
+}
+
+.food-card + .food-card {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.food-card__price {
+  flex-shrink: 0;
+  color: var(--color-warm-orange);
+  font-size: var(--font-price);
+  font-weight: 700;
+}
+
+.food-card__unit {
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  font-weight: 400;
+}
+
+.filter--pressed,
+.food-card--pressed {
+  background: var(--color-light-green);
+}
+
+/* Chips are the only pill-shaped control. */
+.tag,
+.chip {
+  display: inline-block;
+  margin-right: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-size: var(--font-tag);
+  line-height: 1.45;
+}
+
+.chip--blue {
+  background: var(--color-campus-blue-soft);
+  color: var(--color-campus-blue);
+}
+
+.chip--orange {
+  background: var(--color-warm-orange-soft);
+  color: var(--color-warm-orange);
+}
+
+.filter {
+  display: inline-flex;
+  min-height: 88rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-12);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+}
+
+.filter--active {
+  border-color: var(--color-primary-green);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-weight: 700;
+}
+
+.status--success {
+  color: var(--color-primary-green);
+}
+
+.status--warning {
+  color: var(--color-warm-orange);
+}
+
+/* Search and buttons */
+.search-bar {
+  display: flex;
+  min-height: 88rpx;
+  align-items: center;
+  padding: 0 var(--space-12);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.search-bar__input {
+  min-width: 0;
+  flex: 1;
+  color: var(--color-text);
+  font-size: var(--font-body);
+}
+
+.search-bar__placeholder {
+  color: var(--color-text-weak);
+}
+
+.button,
+.primary-button {
+  display: flex;
+  min-height: 88rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-16);
+  border: 1rpx solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.button--primary,
+.primary-button {
+  background: var(--color-primary-green);
+  color: var(--color-on-primary);
+}
+
+.button--secondary {
+  border-color: var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-deep-green);
+  box-shadow: var(--shadow-card);
+}
+
+.button--text,
+.text-button {
+  display: inline-flex;
+  min-height: 88rpx;
+  align-items: center;
+  padding: 0;
+  color: var(--color-deep-green);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+}
+
+/* States */
+.state-card,
+.empty-state,
+.loading-state {
+  display: flex;
+  min-height: 280rpx;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.state-card__inner,
+.empty-state__inner,
+.loading-state__inner {
+  display: flex;
+  max-width: 460rpx;
+  align-items: center;
+  flex-direction: column;
+  padding: var(--space-20);
+}
+
+.state-card__icon {
+  display: none;
+}
+
+.state-card__title,
+.empty-state__title,
+.loading-state__title {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.state-card__hint,
+.empty-state__hint,
+.loading-state__hint {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.55;
+}
+
+.state-card .text-button,
+.state-card__action {
+  margin-top: var(--space-12);
+}
+
+.loading-line {
+  height: 24rpx;
+  border-radius: var(--radius-xs);
+  background: var(--color-loading);
+}
+
+.loading-line--title {
+  width: 220rpx;
+}
+
+.loading-line--body {
+  width: 360rpx;
+  margin-top: var(--space-8);
+}

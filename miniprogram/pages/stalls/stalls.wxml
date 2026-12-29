@@ -1,0 +1,90 @@
+<view class="page canteen-menu-page">
+  <view wx:if="{{status === 'loading'}}" class="state-card">
+    <view class="state-card__inner">
+      <text class="state-card__title">正在整理食堂菜单</text>
+      <text class="state-card__hint">马上就能看到有什么值得吃</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="state-card">
+    <view class="state-card__inner">
+      <text class="state-card__title">食堂菜单暂时没加载出来</text>
+      <text class="state-card__hint">{{errorMessage}}</text>
+      <view class="button button--secondary state-card__action" bindtap="onRetry">重新加载</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="canteen-menu-heading">
+      <view class="canteen-menu-heading__main">
+        <text class="page-title">{{canteen.name}}</text>
+        <text class="canteen-menu-heading__description">{{canteen.description}}</text>
+      </view>
+      <text class="canteen-menu-heading__location">{{canteen.location}}</text>
+    </view>
+
+    <view wx:if="{{status === 'normal'}}">
+      <view class="section-header canteen-menu-section-header">
+        <view>
+          <text class="section-title">这家有什么好吃的</text>
+          <text class="canteen-menu-section-header__hint">{{dishCount}} 道菜</text>
+        </view>
+      </view>
+
+      <scroll-view class="canteen-menu-filter-switcher" scroll-x="true" show-scrollbar="false">
+        <view class="canteen-menu-filter-switcher__inner">
+          <view
+            wx:for="{{dishFilters}}"
+            wx:key="id"
+            class="filter canteen-menu-filter {{item.isSelected ? 'filter--active' : ''}}"
+            data-filter-id="{{item.id}}"
+            bindtap="onTapDishFilter"
+            hover-class="filter--pressed"
+            hover-stay-time="80"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view wx:if="{{dishes.length}}" class="canteen-menu-food-list">
+        <view
+          wx:for="{{dishes}}"
+          wx:key="id"
+          class="food-card canteen-menu-food-card"
+          data-dish-id="{{item.id}}"
+          bindtap="onTapDish"
+          hover-class="food-card--pressed"
+          hover-stay-time="80"
+        >
+          <view class="food-card__body">
+            <view class="canteen-menu-food-card__topline">
+              <text class="food-card__title">{{item.name}}</text>
+              <text class="food-card__price">¥{{item.price}}<text class="food-card__unit">/{{item.unit}}</text></text>
+            </view>
+            <text wx:if="{{item.reasonText}}" class="canteen-menu-food-card__reason">{{item.reasonText}}</text>
+            <text class="food-card__meta">{{item.stallName}} · {{item.category}}</text>
+            <view class="food-card__tags">
+              <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text>
+            </view>
+            <text class="canteen-menu-food-card__description">{{item.description}}</text>
+            <text class="canteen-menu-food-card__location">位置 · {{item.locationText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="canteen-menu-empty-filter">
+        <text class="canteen-menu-empty-filter__title">暂时没有符合条件的菜品</text>
+        <text class="canteen-menu-empty-filter__hint">换一个条件看看</text>
+      </view>
+    </view>
+
+    <view wx:else class="state-card">
+      <view class="state-card__inner">
+        <text class="state-card__title">这个食堂的菜单还在整理中</text>
+        <text class="state-card__hint">{{errorMessage}}</text>
+        <view class="button button--secondary state-card__action" bindtap="onRetry">重新加载</view>
+      </view>
+    </view>
+  </block>
+</view>

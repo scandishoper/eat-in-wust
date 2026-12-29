@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的评价",
+  "usingComponents": {
+    "comment-replies": "/components/comment-replies/index",
+    "comment-actions": "/components/comment-actions/index",
+    "comment-action-sheet": "/components/comment-action-sheet/index",
+    "discussion-panel": "/components/discussion-panel/index"
+  }
+}

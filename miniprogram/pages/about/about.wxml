@@ -1,0 +1,27 @@
+<view class="page about-page">
+  <view class="about-brand-mark">吃</view>
+  <text class="page-title about-title" user-select="{{true}}" selectable="{{true}}">吃在武科</text>
+  <text class="about-subtitle" user-select="{{true}}" selectable="{{true}}">校园餐饮信息与评价工具</text>
+
+  <view class="about-copy surface surface--flat">
+    <text class="about-copy__title">关于我们</text>
+    <text class="about-copy__body" user-select="{{true}}" selectable="{{true}}">从食堂开始，看看菜品、评分和位置，帮你在吃饭前多一个轻松的参考。</text>
+
+    <view class="about-facts">
+      <view class="about-fact">
+        <text class="about-fact__label">开发与运营</text>
+        <text class="about-fact__value" user-select="{{true}}" selectable="{{true}}">由学生团队独立开发与运营</text>
+      </view>
+      <view class="about-fact">
+        <text class="about-fact__label">产品声明</text>
+        <text class="about-fact__value" user-select="{{true}}" selectable="{{true}}">非武汉科技大学官方产品</text>
+      </view>
+      <view class="about-fact">
+        <text class="about-fact__label">运营主体</text>
+        <text class="about-fact__value" user-select="{{true}}" selectable="{{true}}">吃在武科学生团队</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="about-version">本地演示版 · 仅含虚构数据</text>
+</view>

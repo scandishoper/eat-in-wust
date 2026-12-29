@@ -1,0 +1,4 @@
+:host { display: inline-block; flex-shrink: 0; }
+.comment-actions { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; gap: 6rpx; border-radius: var(--radius-pill); }
+.comment-actions__dot { width: 6rpx; height: 6rpx; border-radius: 50%; background: var(--color-text-secondary); }
+.comment-actions--pressed { background: var(--color-light-green); }

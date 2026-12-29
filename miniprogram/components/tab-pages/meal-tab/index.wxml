@@ -1,0 +1,3 @@
+<scroll-view class="tab-page-scroll" scroll-y="true" enhanced="true" show-scrollbar="false" refresher-enabled="true" refresher-triggered="{{isPullRefreshing}}" bindrefresherrefresh="onPullDownRefresh" bindscrolltolower="onReachBottom" lower-threshold="240">
+  <include src="../../../pages/meal-records/meal-records.wxml" />
+</scroll-view>

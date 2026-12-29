@@ -1,0 +1,12 @@
+<view class="meal-page"><text class="meal-subtle">{{rangeLabel}}</text><text class="meal-heading">{{monthLabel}}</text>
+  <view wx:if="{{status === 'loading'}}" class="meal-state"><text class="meal-subtle">正在整理这个月</text></view>
+  <view wx:elif="{{status === 'error'}}" class="meal-state"><text class="meal-title">回顾暂时无法打开</text><button class="meal-button" bindtap="load">重试</button></view>
+  <view wx:elif="{{status === 'empty'}}" class="meal-state"><text class="meal-title">这个月还没有饭迹</text><button class="meal-button" bindtap="discover">去找点吃的</button></view>
+  <block wx:else>
+    <view class="meal-stats"><text class="meal-number">{{summary.total}}</text><text class="meal-stat-label">次记录 · {{summary.distinctDishes}} 种食物</text></view><view class="meal-tallies"><text>好吃 {{summary.good}}</text><text>一般 {{summary.normal}}</text><text>踩雷 {{summary.bad}}</text></view>
+    <view wx:if="{{summary.photos.length}}" class="meal-section"><view class="meal-row"><text class="meal-section-title">本月饭图</text><text class="meal-action" bindtap="allPhotos">查看全部 ›</text></view><view class="meal-grid"><view wx:for="{{summary.photos}}" wx:key="id" class="meal-grid__cell" data-id="{{item.mealRecordId}}" bindtap="open"><private-meal-image src="{{item.thumbnailUrl}}"/></view></view></view>
+    <view wx:if="{{summary.canteens.length}}" class="meal-section"><text class="meal-section-title">记录过的食堂</text><view wx:for="{{summary.canteens}}" wx:key="name" class="meal-row meal-quote"><text>{{item.name}}</text><text class="meal-subtle">{{item.count}} 次</text></view></view>
+    <view wx:if="{{summary.frequent.length}}" class="meal-section"><text class="meal-section-title">常吃的菜</text><view wx:for="{{summary.frequent}}" wx:key="name" class="meal-row meal-quote"><text>{{item.name}}</text><text class="meal-subtle">{{item.count}} 次</text></view></view>
+    <view wx:if="{{summary.notes.length}}" class="meal-section"><text class="meal-section-title">那时写下的话</text><view wx:for="{{summary.notes}}" wx:key="id" class="meal-quote" data-id="{{item.id}}" bindtap="open"><text class="meal-note" user-select="{{true}}">{{item.note}}</text></view></view>
+  </block>
+</view>

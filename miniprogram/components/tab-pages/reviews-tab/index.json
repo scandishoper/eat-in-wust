@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "comment-replies": "/components/comment-replies/index",
+    "cached-image": "/components/cached-image/index",
+    "comment-actions": "/components/comment-actions/index",
+    "multi-filter": "/components/multi-filter/index",
+    "comment-content": "/components/comment-content/index"
+  }
+}

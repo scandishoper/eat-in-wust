@@ -1,0 +1,7 @@
+<view class="discussion-actions" catchtap="stop">
+  <button size="mini" class="discussion-action {{liked ? 'discussion-action--liked' : ''}}" disabled="{{busy}}" catchtap="onLike" aria-label="{{liked ? '取消赞' : '赞'}} {{liveLikes}}">
+    <image class="discussion-action__icon" src="{{liked ? '/images/icons/thumb-up-active.svg' : '/images/icons/thumb-up.svg'}}" /><text>{{liveLikes || '赞'}}</text>
+  </button>
+  <button size="mini" class="discussion-action" catchtap="onReply" aria-label="回复 {{replyCount || ''}}"><image class="discussion-action__icon" src="/images/icons/discussion.svg" /><text>{{replyCount || '回复'}}</text></button>
+  <button wx:if="{{share}}" size="mini" class="discussion-action" open-type="share" data-share-comment-id="{{targetId}}" aria-label="分享这条评价"><image class="discussion-action__icon" src="/images/icons/share.svg" /><text>分享</text></button>
+</view>

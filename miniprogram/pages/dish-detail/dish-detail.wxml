@@ -1,0 +1,197 @@
+<view class="page dish-detail-page">
+  <view wx:if="{{status === 'loading'}}" class="dish-detail-state">
+    <view class="dish-detail-state__loading-line"></view>
+    <text class="dish-detail-state__title">正在打开菜品</text>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="dish-detail-state">
+    <text class="dish-detail-state__title">菜品打开失败</text>
+    <text class="dish-detail-state__hint">{{errorMessage}}</text>
+    <view class="text-button dish-detail-state__action" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="dish-detail-state">
+    <text class="dish-detail-state__title">还没有这道菜</text>
+    <text class="dish-detail-state__hint">{{errorMessage}}</text>
+  </view>
+
+  <block wx:elif="{{status === 'normal'}}">
+    <view class="dish-detail-hero">
+      <cached-image wx:if="{{detail.image}}" class="dish-detail-hero__image" image-class="dish-detail-hero__image" src="{{detail.image}}" mode="aspectFill" lazy-load="{{false}}" />
+      <view wx:else class="dish-detail-hero__image-empty"><text>{{detail.category}}</text></view>
+    </view>
+
+    <view class="dish-detail-main">
+      <view class="dish-detail-title-row">
+        <view class="dish-detail-title-row__copy">
+          <text class="dish-detail__name" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{detail.name}}</text>
+          <text class="dish-detail__price" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">¥{{detail.price}}<text class="dish-detail__unit">/{{detail.unit}}</text></text>
+        </view>
+        <view
+          class="dish-favorite {{isFavorite ? 'dish-favorite--active' : ''}}"
+          bindtap="onToggleFavorite"
+          hover-class="dish-favorite--pressed"
+          hover-stay-time="80"
+          aria-label="收藏菜品"
+        >
+          <view class="dish-favorite__mark"></view>
+          <text class="dish-favorite__label">{{isFavorite ? '已收藏' : '收藏'}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{detail.tags.length}}" class="dish-detail-tags">
+        <text wx:for="{{detail.tags}}" wx:key="*this" class="chip">{{item}}</text>
+      </view>
+      <text wx:if="{{detail.description}}" class="dish-detail-description" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}">{{detail.description}}</text>
+    </view>
+
+    <view class="dish-detail-section dish-detail-location">
+      <view wx:if="{{detail.stallId}}" class="dish-detail-location__entry" bindtap="onTapStall" hover-class="dish-detail-location__entry--pressed" hover-stay-time="80">
+        <view class="dish-detail-location__copy">
+          <text class="section-title">位置</text>
+          <text class="dish-detail-location__text" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}" catchtap="onTextInteraction">{{detail.locationText}}</text>
+        </view>
+        <view class="dish-detail-location__action"><text>查看窗口</text><text class="dish-detail-location__arrow">›</text></view>
+      </view>
+      <view wx:else>
+        <text class="section-title">位置</text>
+        <text class="dish-detail-location__text" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}" catchtap="onTextInteraction">{{detail.locationText}}</text>
+      </view>
+      <view class="text-button" bindtap="onCopyLocation">复制位置</view>
+    </view>
+
+    <view id="dish-feedback" class="dish-detail-section dish-feedback">
+      <view class="dish-feedback__summary">
+        <view class="dish-feedback__score">
+          <text class="dish-feedback__score-label">综合评分</text>
+          <view wx:if="{{ratingSummary.ratingAverage !== null}}" class="dish-feedback__score-row">
+            <text class="dish-feedback__star">★</text>
+            <text class="dish-feedback__score-value">{{ratingAverageLabel}}</text>
+          </view>
+          <text wx:else class="dish-feedback__score-empty">暂无评分</text>
+        </view>
+        <view class="dish-feedback__metrics">
+          <text>{{ratingSummary.ratingCount}} 人评分</text>
+          <text class="dish-feedback__metrics-divider">·</text>
+          <text>{{comments.length}} 条评论</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!isCommentComposerOpen}}" class="dish-feedback__rating-action" bindtap="onOpenRatingPanel" hover-class="dish-feedback__rating-action--pressed" hover-stay-time="80">
+        <block wx:if="{{myRating}}">
+          <view class="dish-feedback__my-rating">
+            <text class="dish-feedback__my-rating-label">我的评分</text>
+            <text class="dish-feedback__my-rating-stars">{{myRating.score}} 星</text>
+          </view>
+          <text class="dish-feedback__modify">修改</text>
+        </block>
+        <block wx:else>
+          <text class="dish-feedback__rate-cta">☆ 给这道菜评分</text>
+          <text class="dish-feedback__modify">去评分</text>
+        </block>
+      </view>
+
+      <view wx:if="{{isRatingPanelOpen && !isCommentComposerOpen}}" class="dish-rating-panel">
+        <view class="dish-rating-panel__head">
+          <text class="dish-rating-panel__title">{{myRating ? '修改评分' : '给这道菜评分'}}</text>
+          <text class="dish-rating-panel__close" bindtap="onCloseRatingPanel">收起</text>
+        </view>
+        <half-rating id="standalone-rating" value="{{selectedRating}}" disabled="{{isSavingRating || isSavingComment}}" bindchange="onSelectRating" />
+        <view
+          class="dish-rating-panel__submit {{isSavingRating ? 'dish-rating-panel__submit--disabled' : ''}}"
+          bindtap="onSubmitRating"
+          hover-class="dish-rating-panel__submit--pressed"
+          hover-stay-time="80"
+        >{{isSavingRating ? '正在保存' : (myRating ? '更新评分' : '提交评分')}}</view>
+        <view wx:if="{{myRating}}" class="dish-rating-panel__remove" bindtap="onRemoveRating">取消我的评分</view>
+      </view>
+
+      <text wx:if="{{feedbackErrorMessage}}" class="dish-feedback__error">{{feedbackErrorMessage}}</text>
+      <view wx:if="{{isCommentComposerOpen || pendingMealCommentId || pendingMealRating}}" class="dish-feedback__comments">
+
+        <view wx:if="{{isCommentComposerOpen}}" class="dish-comment-composer">
+          <view class="dish-comment-composer__head">
+            <text class="dish-comment-composer__title">评分与评论</text>
+            <view wx:if="{{myRating && !isRatingPanelOpen}}" class="dish-comment-composer__current-rating">
+              <text class="dish-comment-composer__rating">当前评分 {{myRating.score}} 星</text>
+              <text class="dish-comment-composer__modify" bindtap="onOpenRatingPanel">修改</text>
+            </view>
+            <text wx:elif="{{selectedRating}}" class="dish-comment-composer__rating">已选 {{selectedRating}} 星</text>
+            <text wx:else class="dish-comment-composer__rating">请先选择评分</text>
+          </view>
+          <view wx:if="{{!myRating || isRatingPanelOpen}}" class="dish-comment-composer__rating-editor">
+            <half-rating id="comment-rating" value="{{selectedRating}}" disabled="{{isSavingRating || isSavingComment}}" bindchange="onSelectRating" />
+          </view>
+          <text wx:if="{{mealVerdictLabel}}" class="dish-comment-composer__hint">这顿感受：{{mealVerdictLabel}} · 请独立选择评分</text>
+          <textarea
+            class="dish-comment-composer__input"
+            value="{{commentContent}}"
+            maxlength="120"
+            placeholder="写下你的感受（可选）"
+            placeholder-class="dish-comment-composer__placeholder"
+            auto-height="true"
+            bindinput="onCommentContentInput"
+          />
+          <view class="dish-comment-media">
+            <view wx:for="{{commentMedia}}" wx:key="localPath" class="dish-comment-media__item">
+              <image class="dish-comment-media__image" src="{{item.localPath}}" mode="aspectFill" />
+              <text wx:if="{{item.state === 'uploading'}}" class="dish-comment-media__state">上传中</text>
+              <text wx:elif="{{item.state === 'failed'}}" class="dish-comment-media__state dish-comment-media__state--failed" data-path="{{item.localPath}}" bindtap="onRetryCommentImage">重试</text>
+              <text wx:else class="dish-comment-media__remove" data-path="{{item.localPath}}" bindtap="onRemoveCommentImage">×</text>
+            </view>
+            <view wx:if="{{commentMedia.length < 3}}" class="dish-comment-media__add" bindtap="onChooseCommentImages">+ 图片</view>
+          </view>
+          <view wx:if="{{!mealRecordId}}" class="dish-meal-option">
+            <view class="dish-meal-option__row"><text>同时存入我的饭迹</text><switch color="#2F8A62" checked="{{saveToMeal}}" disabled="{{isSavingComment || isSavingRating || pendingMealCommentId || pendingMealRating}}" bindchange="onSaveToMeal"/></view>
+            <block wx:if="{{saveToMeal}}"><view class="dish-meal-option__row"><picker mode="date" value="{{mealDate}}" end="{{mealToday}}" disabled="{{isSavingComment || isSavingRating}}" bindchange="onMealDate">{{mealDate}} ›</picker><picker mode="time" value="{{mealTime}}" disabled="{{isSavingComment || isSavingRating}}" bindchange="onMealTime">{{mealTime}} ›</picker></view><view class="dish-meal-option__row"><text>私人感受（选填）</text><text wx:for="{{['GOOD','NORMAL','BAD']}}" wx:key="*this" class="dish-meal-verdict {{mealVerdict === item ? 'dish-meal-verdict--active' : ''}}" data-value="{{item}}" bindtap="onMealVerdict">{{item === 'GOOD' ? '好吃' : item === 'NORMAL' ? '一般' : '踩雷'}}</text></view></block>
+          </view>
+          <view class="dish-comment-composer__actions">
+            <view class="dish-comment-composer__cancel" bindtap="onCloseCommentComposer">取消</view>
+            <view
+              class="dish-comment-composer__submit {{isSavingComment || isSavingRating ? 'dish-comment-composer__submit--disabled' : ''}}"
+              bindtap="onSubmitComment"
+              hover-class="dish-comment-composer__submit--pressed"
+              hover-stay-time="80"
+            >{{isSavingComment || isSavingRating ? '正在提交' : '保存评价'}}</view>
+          </view>
+        </view>
+
+        <view wx:if="{{pendingMealCommentId || pendingMealRating}}" class="dish-meal-option"><text>评价已保存，饭迹尚未保存。</text><button loading="{{mealImportBusy}}" disabled="{{mealImportBusy}}" bindtap="retryMealImport">重试存入饭迹</button><text bindtap="dismissMealImport">暂不保存饭迹</text></view>
+
+      </view>
+    </view>
+
+    <view class="dish-detail-section dish-detail-comments">
+      <view class="section-header dish-detail-comments__header">
+        <view class="section-header__copy">
+          <text class="section-title">同学们怎么说</text>
+          <text class="dish-detail-comments__count">{{comments.length}} 条评价</text>
+        </view>
+      </view>
+
+      <view wx:if="{{isFeedbackLoading}}" class="dish-detail-comments__state">
+        <text>正在加载评分和评论</text>
+      </view>
+
+      <view wx:elif="{{comments.length}}" class="dish-detail-comment-list">
+        <view wx:for="{{comments}}" wx:key="id" class="dish-detail-comment dish-comment-enter" style="{{item.animationStyle}}">
+          <comment-content comment="{{item}}" can-delete="{{item.canDelete}}" can-report="{{item.canReport}}" data-comment-id="{{item.id}}" bind:remove="onDeleteComment" bind:report="onReportComment" />
+          <comment-replies wx:if="{{item.status === 'approved'}}" comment-id="{{item.id}}" count="{{item.replyCount || 0}}" previews="{{item.replyPreview || []}}" like-count="{{item.likeCount || 0}}" liked-by-me="{{item.likedByMe}}" />
+        </view>
+      </view>
+
+      <view wx:else class="dish-detail-comments__state">
+        <text class="dish-detail-comments__state-title">还没有评论</text>
+        <text class="dish-detail-comments__state-hint">吃过的话，留下一点感受吧</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view wx:if="{{status === 'normal' && !isCommentComposerOpen && !isRatingPanelOpen}}" class="dish-detail-dock">
+  <button class="dish-detail-dock__journal" bindtap="onRecordMeal">记一顿</button>
+  <button class="dish-detail-dock__review" bindtap="onOpenCommentComposer">写评价</button>
+</view>
+
+<comment-action-sheet id="comment-action-sheet" />
+<discussion-panel id="discussion-panel" />

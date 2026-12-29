@@ -1,0 +1,3 @@
+<view wx:if="{{content || canReport || canDelete}}" class="comment-actions" catchtap="onOpen" aria-role="button" aria-label="评论操作" hover-class="comment-actions--pressed">
+  <view class="comment-actions__dot"></view><view class="comment-actions__dot"></view><view class="comment-actions__dot"></view>
+</view>

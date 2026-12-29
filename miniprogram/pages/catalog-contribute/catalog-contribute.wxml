@@ -1,0 +1,143 @@
+<view class="page contribute-page">
+  <view class="contribute-heading">
+    <text class="page-title">补充窗口或菜品</text>
+    <text class="contribute-heading__hint">把你在现场看到的信息告诉我们，核对通过后会加入正式目录。</text>
+  </view>
+
+  <view wx:if="{{pageStatus === 'loading'}}" class="loading-state contribute-state">
+    <view class="loading-state__inner">
+      <text class="loading-state__title">正在加载食堂信息</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{pageStatus === 'error'}}" class="state-card contribute-state">
+    <view class="state-card__inner">
+      <text class="state-card__title">位置没有加载成功</text>
+      <text class="state-card__hint">请检查网络后重试。</text>
+      <view class="text-button" bindtap="onRetryLoad">重新加载</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="contribute-type" aria-label="选择投稿类型">
+      <view
+        class="contribute-type__item {{submissionType === 'STALL' ? 'contribute-type__item--active' : ''}}"
+        data-type="STALL"
+        bindtap="onSelectType"
+      >新增窗口</view>
+      <view
+        class="contribute-type__item {{submissionType === 'DISH' ? 'contribute-type__item--active' : ''}}"
+        data-type="DISH"
+        bindtap="onSelectType"
+      >新增菜品</view>
+    </view>
+
+    <view class="section-header contribute-section-header">
+      <text class="section-title">所在位置</text>
+    </view>
+    <view class="contribute-form surface surface--flat">
+      <picker mode="selector" range="{{canteens}}" range-key="name" value="{{canteenIndex}}" bindchange="onCanteenChange">
+        <view class="contribute-field contribute-field--picker">
+          <text class="contribute-field__label">食堂或区域</text>
+          <text class="contribute-field__value">{{canteens[canteenIndex].name || '请选择'}}</text>
+          <text class="contribute-field__chevron">›</text>
+        </view>
+      </picker>
+
+      <view wx:if="{{floors.length === 1}}" class="contribute-field">
+        <text class="contribute-field__label">位置</text>
+        <text class="contribute-field__value">{{floors[0].name}}</text>
+        <text class="contribute-field__auto">自动选择</text>
+      </view>
+      <picker wx:elif="{{floors.length > 1}}" mode="selector" range="{{floors}}" range-key="name" value="{{floorIndex}}" bindchange="onFloorChange">
+        <view class="contribute-field contribute-field--picker">
+          <text class="contribute-field__label">楼层</text>
+          <text class="contribute-field__value">{{floors[floorIndex].name || '请选择'}}</text>
+          <text class="contribute-field__chevron">›</text>
+        </view>
+      </picker>
+
+      <picker wx:if="{{submissionType === 'DISH' && stalls.length}}" mode="selector" range="{{stalls}}" range-key="name" value="{{stallIndex}}" bindchange="onStallChange">
+        <view class="contribute-field contribute-field--picker">
+          <text class="contribute-field__label">所属窗口</text>
+          <text class="contribute-field__value">{{stalls[stallIndex].name || '请选择'}}</text>
+          <text class="contribute-field__chevron">›</text>
+        </view>
+      </picker>
+      <view wx:elif="{{submissionType === 'DISH'}}" class="contribute-empty-location">
+        <text>这里还没有可选窗口，请先提交新增窗口。</text>
+        <view class="text-button contribute-empty-location__action" data-type="STALL" bindtap="onSelectType">改为新增窗口</view>
+      </view>
+    </view>
+
+    <view class="section-header contribute-section-header">
+      <text class="section-title">基本信息</text>
+    </view>
+    <view class="contribute-form surface surface--flat">
+      <view class="contribute-input-row">
+        <text class="contribute-input-row__label">{{submissionType === 'STALL' ? '窗口名称' : '菜品名称'}} *</text>
+        <input class="contribute-input" value="{{name}}" maxlength="60" placeholder="请按现场名称填写" bindinput="onNameInput" />
+      </view>
+
+      <picker wx:if="{{submissionType === 'STALL'}}" mode="selector" range="{{categoryOptions}}" range-key="label" value="{{primaryCategoryIndex}}" bindchange="onPrimaryCategoryChange">
+        <view class="contribute-field contribute-field--picker">
+          <text class="contribute-field__label">主营类别</text>
+          <text class="contribute-field__value">{{categoryOptions[primaryCategoryIndex].label}}</text>
+          <text class="contribute-field__chevron">›</text>
+        </view>
+      </picker>
+
+      <view wx:if="{{submissionType === 'STALL'}}" class="contribute-input-row">
+        <text class="contribute-input-row__label">营业时间</text>
+        <input class="contribute-input" value="{{openTime}}" maxlength="120" placeholder="选填，例如 07:00-21:00" bindinput="onOpenTimeInput" />
+      </view>
+
+      <block wx:else>
+        <view class="contribute-input-row">
+          <text class="contribute-input-row__label">价格信息 *</text>
+          <input class="contribute-input" value="{{priceText}}" maxlength="80" placeholder="如 10元、8-10元、1.68元/50g" bindinput="onPriceInput" />
+        </view>
+        <view class="contribute-input-row contribute-input-row--half">
+          <view class="contribute-input-row__half">
+            <text class="contribute-input-row__label">单位</text>
+            <input class="contribute-input" value="{{unit}}" maxlength="20" placeholder="份" bindinput="onUnitInput" />
+          </view>
+          <view class="contribute-input-row__half">
+            <text class="contribute-input-row__label">菜品类别</text>
+            <input class="contribute-input" value="{{dishCategory}}" maxlength="40" placeholder="选填" bindinput="onDishCategoryInput" />
+          </view>
+        </view>
+      </block>
+
+      <view class="contribute-input-row contribute-input-row--textarea">
+        <text class="contribute-input-row__label">补充说明</text>
+        <textarea class="contribute-textarea" value="{{description}}" maxlength="500" placeholder="可以说明位置、口味、套餐或特殊计价方式" bindinput="onDescriptionInput"></textarea>
+        <text class="contribute-input-row__counter">{{description.length}}/500</text>
+      </view>
+    </view>
+
+    <view class="section-header contribute-section-header">
+      <view class="section-header__copy">
+        <text class="section-title">现场照片</text>
+        <text class="contribute-section-hint">至少 1 张，最多 3 张。建议拍摄招牌、菜单或菜品，避免拍到他人正脸。</text>
+      </view>
+    </view>
+    <view class="contribute-media">
+      <view wx:for="{{submissionMedia}}" wx:key="localPath" class="contribute-media__item">
+        <image class="contribute-media__image" src="{{item.localPath}}" mode="aspectFill" data-path="{{item.localPath}}" bindtap="onPreviewImage" />
+        <view wx:if="{{item.state === 'uploading' || item.state === 'pending'}}" class="contribute-media__state">上传中</view>
+        <view wx:elif="{{item.state === 'failed'}}" class="contribute-media__state contribute-media__state--failed" data-path="{{item.localPath}}" bindtap="onRetryImage">重试</view>
+        <view class="contribute-media__remove" data-path="{{item.localPath}}" bindtap="onRemoveImage">×</view>
+      </view>
+      <view wx:if="{{submissionMedia.length < 3}}" class="contribute-media__add" bindtap="onChooseImages">
+        <text class="contribute-media__add-mark">＋</text>
+        <text>添加照片</text>
+      </view>
+    </view>
+
+    <button class="primary-button contribute-submit" loading="{{isSubmitting}}" disabled="{{isSubmitting || locationLoading}}" bindtap="onSubmit">
+      {{isSubmitting ? '正在提交' : '提交审核'}}
+    </button>
+    <text class="contribute-footnote">提交内容不会立即公开，我们会先核对名称、位置和价格。</text>
+  </block>
+</view>

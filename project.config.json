@@ -1,0 +1,19 @@
+{
+  "description": "吃在武科 · 本地演示",
+  "projectname": "eat-in-wust-local",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "useCompilerModule": true,
+    "uploadWithSourceMap": false
+  }
+}

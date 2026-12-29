@@ -1,0 +1,14 @@
+<view class="meal-page">
+  <view wx:if="{{status === 'loading'}}" class="meal-state"><text class="meal-subtle">正在翻开饭迹</text></view>
+  <view wx:elif="{{status === 'error'}}" class="meal-state"><text class="meal-title">这条饭迹暂时无法打开</text><button class="meal-button" bindtap="load">重试</button></view>
+  <block wx:elif="{{meal}}">
+    <swiper wx:if="{{meal.photos.length}}" class="meal-hero" indicator-dots="{{meal.photos.length > 1}}"><swiper-item wx:for="{{meal.photos}}" wx:key="id"><private-meal-image src="{{item.mediumUrl}}" mode="aspectFit" data-index="{{index}}" bindtap="preview"/></swiper-item></swiper>
+    <text class="meal-subtle">{{meal.dateLabel}} · {{meal.timeLabel}}</text><text class="meal-heading">{{meal.dishName}}</text><text class="meal-subtle">{{meal.locationText}}</text>
+    <text wx:if="{{meal.price !== null}}" class="meal-subtle">菜单参考价 ¥{{meal.price}} / {{meal.unit}}</text>
+    <view wx:if="{{meal.verdict}}" class="meal-section"><text class="meal-pill meal-pill--{{meal.verdict}}">{{meal.verdictLabel}}</text></view>
+    <view wx:if="{{meal.note}}" class="meal-section"><text class="meal-note" user-select="{{true}}">{{meal.note}}</text></view>
+    <button class="meal-button meal-button--secondary" bindtap="repeat">再记一次</button>
+    <view class="meal-section meal-row"><text class="meal-subtle">{{meal.linkedCommentId ? '点评 · ' + meal.commentLabel : '仅自己可见'}}</text><text wx:if="{{meal.dishId}}" class="meal-action" bindtap="publish">{{meal.linkedCommentId ? '查看我的点评 ›' : '分享菜品评价 ›'}}</text><text wx:else class="meal-action" bindtap="suggest">建议收录{{meal.stallId ? '这道菜' : '这家店'}} ›</text></view>
+    <view class="meal-section meal-row"><text wx:if="{{meal.dishId}}" class="meal-action" bindtap="openDish">查看菜品 ›</text><text class="meal-action" bindtap="edit">编辑这顿</text><text class="meal-action meal-danger" bindtap="remove">删除</text></view>
+  </block>
+</view>

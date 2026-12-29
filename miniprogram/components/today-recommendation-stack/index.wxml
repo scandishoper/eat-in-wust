@@ -1,0 +1,44 @@
+<view
+  id="todayRecommendationStage"
+  class="today-recommendation-stack"
+  aria-role="group"
+  aria-label="今日推荐卡片轮播"
+>
+  <view wx:if="{{!cards.length}}" class="today-recommendation-stack__empty">
+    <text>今天的推荐正在整理</text>
+  </view>
+
+  <view
+    wx:for="{{cards}}"
+    wx:key="poolIndex"
+    class="today-recommendation-stack__card {{item.canDrag ? 'today-recommendation-stack__card--draggable' : ''}} {{item.isPressed ? 'today-recommendation-stack__card--pressed' : ''}}"
+    style="{{item.cardStyle}}"
+    data-pool-index="{{item.poolIndex}}"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchCancel"
+    bindtap="onTapCard"
+  >
+    <view class="today-recommendation-stack__shell" style="{{item.shellStyle}}">
+      <view class="today-recommendation-stack__media">
+        <cached-image wx:if="{{item.hasImage}}" class="today-recommendation-stack__image" image-class="today-recommendation-stack__image" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+        <view wx:else class="today-recommendation-stack__image-empty"><text>暂无图片</text></view>
+        <text class="today-recommendation-stack__badge">{{item.badgeLabel}}</text>
+      </view>
+
+      <view class="today-recommendation-stack__body">
+        <view class="today-recommendation-stack__title-row">
+          <text class="today-recommendation-stack__name">{{item.name}}</text>
+          <text class="today-recommendation-stack__price">{{item.priceLabel}}</text>
+        </view>
+        <text class="today-recommendation-stack__location">{{item.locationLabel}}</text>
+        <view class="today-recommendation-stack__rating-row">
+          <view class="today-recommendation-stack__rating-mark {{item.hasRating ? 'today-recommendation-stack__rating-mark--available' : ''}}"></view>
+          <text class="today-recommendation-stack__rating">{{item.ratingLabel}}</text>
+          <text class="today-recommendation-stack__reviews">{{item.reviewLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

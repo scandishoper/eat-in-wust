@@ -1,0 +1,24 @@
+.feedback-page { padding-top: var(--space-32); }
+.feedback-intro {
+  display: block;
+  margin-top: var(--space-12);
+  font-size: var(--font-secondary);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+.feedback-section { margin: var(--space-32) 0; }
+.feedback-action {
+  margin: var(--space-16) 0;
+  font-size: var(--font-body);
+  color: var(--color-deep-green);
+  background: var(--color-light-green);
+}
+.feedback-about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 96rpx;
+  border-top: 1rpx solid var(--color-divider);
+  color: var(--color-text);
+}
+.feedback-about--pressed { background: var(--color-light-green); }

@@ -1,0 +1,100 @@
+.announcements-page {
+  padding-top: var(--space-24);
+}
+
+.announcements-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-24);
+}
+
+.announcements-heading__hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.announcements-list {
+  overflow: hidden;
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.announcement-row {
+  display: flex;
+  min-height: 176rpx;
+  align-items: center;
+  padding: var(--space-12);
+}
+
+.announcement-row + .announcement-row {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.announcement-row--pressed {
+  background: var(--color-light-green);
+}
+
+.announcement-row__image {
+  width: 120rpx;
+  height: 120rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-light-green);
+}
+
+.announcement-row__image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-deep-green);
+  font-size: var(--font-body);
+  font-weight: 800;
+}
+
+.announcement-row__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-left: var(--space-12);
+}
+
+.announcement-row__title {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.announcement-row__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.announcement-row__date {
+  margin-top: var(--space-4);
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+}
+
+.announcement-row__chevron {
+  width: 16rpx;
+  height: 16rpx;
+  flex-shrink: 0;
+  margin-left: var(--space-8);
+  border-right: 3rpx solid var(--color-text-weak);
+  border-bottom: 3rpx solid var(--color-text-weak);
+  transform: rotate(-45deg);
+}

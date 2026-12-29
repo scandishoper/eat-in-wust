@@ -1,0 +1,149 @@
+<view class="page my-evaluations-page">
+  <view class="my-evaluations__heading">
+    <text class="page-title">我的评价</text>
+    <text wx:if="{{status === 'normal'}}" class="my-evaluations__summary">评分过 {{ratingCount}} 道菜 · 发表 {{commentCount}} 条评论</text>
+  </view>
+
+  <block wx:if="{{status === 'loading'}}">
+    <view class="loading-state my-evaluations__state">
+      <view class="loading-state__inner">
+        <text class="loading-state__title">正在整理我的评价</text>
+        <text class="loading-state__hint">评分和评论记录马上就好</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{status === 'error'}}">
+    <view class="state-card my-evaluations__state">
+      <view class="state-card__inner">
+        <text class="state-card__title">评价记录加载失败</text>
+        <text class="state-card__hint">{{errorMessage}}</text>
+        <view class="text-button" bindtap="onRetry">重新加载</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{status === 'empty'}}">
+    <view class="empty-state my-evaluations__state">
+      <view class="empty-state__inner">
+        <text class="empty-state__title">你还没有留下任何评分或评论</text>
+        <text class="empty-state__hint">去发现好吃的吧</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="my-evaluations__tabs" role="tablist">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="id"
+        class="my-evaluations__tab {{activeTab === item.id ? 'my-evaluations__tab--active' : ''}}"
+        data-tab="{{item.id}}"
+        bindtap="onChangeTab"
+        hover-class="my-evaluations__tab--pressed"
+        hover-stay-time="80"
+        role="tab"
+        aria-selected="{{activeTab === item.id}}"
+      >{{item.label}}</view>
+    </view>
+
+    <block wx:if="{{visibleGroups.length}}">
+      <view class="my-evaluations__list">
+        <view
+          wx:for="{{visibleGroups}}"
+          wx:key="dishId"
+          class="evaluation-card surface"
+          data-dish-id="{{item.dishId}}"
+          data-is-dish-missing="{{item.isDishMissing}}"
+          bindtap="onOpenDish"
+          hover-class="evaluation-card--pressed"
+          hover-stay-time="80"
+        >
+          <view class="evaluation-card__head">
+            <view class="evaluation-card__dish-copy">
+              <text class="evaluation-card__dish-name">{{item.dishName}}</text>
+              <text class="evaluation-card__location">{{item.locationText}}</text>
+            </view>
+            <text class="evaluation-card__chevron">›</text>
+          </view>
+
+          <view wx:if="{{item.rating}}" class="evaluation-card__rating">
+            <text class="evaluation-card__eyebrow">我的当前评分</text>
+            <text class="evaluation-card__stars">{{item.ratingStars}}</text>
+          </view>
+
+          <view wx:else class="evaluation-card__no-rating">
+            <text>暂无当前评分</text>
+          </view>
+
+          <view wx:if="{{item.commentCount}}" class="evaluation-card__comment-summary">
+            <text class="evaluation-card__comment-count">共 {{item.commentCount}} 条评论</text>
+            <text class="evaluation-card__latest-label">最近一次</text>
+            <text class="evaluation-card__latest-content">“{{item.latestComment.content}}”</text>
+            <text wx:if="{{item.latestComment.statusLabel}}" class="evaluation-card__status">{{item.latestComment.statusLabel}}</text>
+            <text wx:if="{{item.latestComment.status === 'approved' && item.latestComment.readCount !== undefined}}" class="evaluation-comment__meta">被阅读 {{item.latestComment.readCount}} 次</text>
+          </view>
+
+          <view wx:else class="evaluation-card__no-comment">
+            <text>尚未写评论</text>
+          </view>
+
+          <view class="evaluation-card__actions">
+            <view
+              wx:if="{{item.rating}}"
+              class="evaluation-card__action"
+              data-dish-id="{{item.dishId}}"
+              data-is-dish-missing="{{item.isDishMissing}}"
+              catchtap="onOpenRating"
+            >修改评分</view>
+            <view
+              wx:else
+              class="evaluation-card__action"
+              data-dish-id="{{item.dishId}}"
+              data-is-dish-missing="{{item.isDishMissing}}"
+              catchtap="onOpenRating"
+            >去评分</view>
+            <view
+              class="evaluation-card__action"
+              data-dish-id="{{item.dishId}}"
+              data-is-dish-missing="{{item.isDishMissing}}"
+              catchtap="onOpenComment"
+            >{{item.commentCount ? '追加评论' : '写评论'}}</view>
+            <view
+              wx:if="{{item.commentCount}}"
+              class="evaluation-card__action evaluation-card__action--last"
+              data-dish-id="{{item.dishId}}"
+              catchtap="onToggleComments"
+            >{{item.isExpanded ? '收起评论' : ('查看全部 ' + item.commentCount + ' 条') }}</view>
+          </view>
+
+          <view wx:if="{{item.isExpanded}}" class="evaluation-card__comments">
+            <view wx:for="{{item.comments}}" wx:key="id" class="evaluation-comment">
+              <view class="evaluation-comment__head">
+                <text class="evaluation-comment__stars">{{item.ratingStars}}</text>
+                <text class="evaluation-comment__time">{{item.timeLabel}}</text>
+                <text wx:if="{{item.statusLabel}}" class="evaluation-comment__status">{{item.statusLabel}}</text>
+              </view>
+              <text class="evaluation-comment__content" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}" catchtap="onTextInteraction">{{item.content}}</text>
+              <view class="evaluation-comment__footer">
+                <text class="evaluation-comment__meta">{{item.status === 'approved' && item.readCount !== undefined ? ('被阅读 ' + item.readCount + ' 次') : ''}}{{item.images.length ? (' · 附 ' + item.images.length + ' 张图片') : ''}}</text>
+                <comment-actions class="comment-actions-entry" content="{{item.content}}" can-delete="{{true}}" data-comment-id="{{item.id}}" bind:remove="onDeleteComment" />
+              </view>
+              <comment-replies wx:if="{{item.status === 'approved'}}" comment-id="{{item.id}}" count="{{item.replyCount || 0}}" previews="{{item.replyPreview || []}}" like-count="{{item.likeCount || 0}}" liked-by-me="{{item.likedByMe}}" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-state my-evaluations__filtered-empty">
+      <view class="empty-state__inner">
+        <text class="empty-state__title">这里还没有记录</text>
+        <text class="empty-state__hint">换个分类看看吧</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<comment-action-sheet id="comment-action-sheet" />
+<discussion-panel id="discussion-panel" />

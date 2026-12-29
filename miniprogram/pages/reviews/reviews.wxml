@@ -1,0 +1,52 @@
+<view class="page reviews-page">
+
+  <multi-filter class="multi-filter-entry" value="{{multiFilter}}" summary="{{filterSummary}}" mode="reviews" bind:change="onApplyMultiFilter" />
+
+  <view wx:if="{{status === 'loading'}}" class="reviews-state">
+    <view class="reviews-skeleton reviews-skeleton--filter"></view>
+    <view class="reviews-skeleton reviews-skeleton--card"></view>
+    <view class="reviews-skeleton reviews-skeleton--card"></view>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="reviews-state reviews-state--feedback">
+    <view class="reviews-state__mark">评</view>
+    <text class="reviews-state__title">评价暂时没加载出来</text>
+    <text class="reviews-state__hint">{{errorMessage}}</text>
+    <view class="text-button reviews-state__retry" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="reviews-state reviews-state--feedback">
+    <view class="reviews-state__mark">评</view>
+    <text class="reviews-state__title">这里还没有公开评价</text>
+    <text class="reviews-state__hint">同学们审核通过的评价会出现在这里</text>
+    <multi-filter value="{{multiFilter}}" mode="reviews" layout="recovery" bind:change="onApplyMultiFilter" />
+  </view>
+
+  <view
+    wx:else
+    class="reviews-feed {{activeReviewId ? 'reviews-feed--gesture-active' : ''}}"
+    aria-label="最新公开评价"
+  >
+    <view
+      wx:for="{{comments}}"
+      wx:key="id"
+      class="review-card {{activeReviewId === item.id ? 'review-card--gesture-active' : ''}} {{isReviewGestureSettling ? 'review-card--settling' : ''}}"
+      style="{{reviewGestureOffsets[index] ? 'transform: translate3d(0, ' + reviewGestureOffsets[index] + 'px, 0);' : ''}}"
+      data-comment-id="{{item.id}}"
+      data-comment-index="{{index}}"
+      data-dish-id="{{item.dishId}}"
+      bindtouchstart="onReviewTouchStart"
+      bindtouchmove="onReviewTouchMove"
+      bindtouchend="onReviewTouchEnd"
+      bindtouchcancel="onReviewTouchCancel"
+      hover-stay-time="80"
+      aria-label="{{item.authorLabel}}的评价"
+    >
+      <comment-content active="{{active}}" comment="{{item}}" show-dish="true" can-report="{{!item.isMine}}" data-dish-id="{{item.dishId}}" data-comment-id="{{item.id}}" bind:dish="onTapComment" bind:report="onReportComment" />
+      <comment-replies class="comment-replies-entry" comment-id="{{item.id}}" count="{{item.replyCount || 0}}" previews="{{item.replyPreview || []}}" like-count="{{item.likeCount || 0}}" liked-by-me="{{item.likedByMe}}" />
+    </view>
+
+    <view wx:if="{{isLoadingMore}}" class="reviews-feed__footer">正在加载更多</view>
+    <view wx:elif="{{!hasMore && comments.length}}" class="reviews-feed__footer">已经看到全部评价了</view>
+  </view>
+</view>

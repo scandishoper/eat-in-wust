@@ -1,0 +1,5 @@
+.discussion-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8rpx; }
+.discussion-actions .discussion-action { display: flex; flex: 0 0 auto; width: 112rpx; box-sizing: border-box; align-items: center; justify-content: center; gap: 8rpx; min-width: 88rpx; min-height: 80rpx; margin: 0; padding: 0 8rpx; border-radius: 0; color: var(--color-text-secondary); background: transparent; font-size: 24rpx; font-weight: 400; line-height: 1.4; }
+.discussion-action::after { border: none; }
+.discussion-actions .discussion-action--liked { color: var(--color-primary-green); }
+.discussion-action__icon { flex-shrink: 0; width: 32rpx; height: 32rpx; }

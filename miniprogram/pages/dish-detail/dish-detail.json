@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "菜品详情",
+  "usingComponents": {
+    "comment-replies": "/components/comment-replies/index",
+    "cached-image": "/components/cached-image/index",
+    "half-rating": "/components/half-rating/index",
+    "comment-actions": "/components/comment-actions/index",
+    "comment-action-sheet": "/components/comment-action-sheet/index",
+    "discussion-panel": "/components/discussion-panel/index",
+    "comment-content": "/components/comment-content/index"
+  }
+}

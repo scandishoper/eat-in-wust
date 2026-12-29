@@ -1,0 +1,2 @@
+<image wx:if="{{localPath}}" class="photo" src="{{localPath}}" mode="{{mode}}" />
+<view wx:else class="placeholder" catchtap="loadImage"><text wx:if="{{failed}}">重试</text></view>

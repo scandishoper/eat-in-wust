@@ -1,0 +1,441 @@
+.reputation-page {
+  min-height: 100vh;
+  padding-top: var(--space-8);
+  padding-bottom: 160rpx;
+  background: var(--color-page);
+  box-sizing: border-box;
+}
+
+.reputation-periods {display:flex;align-items:center;justify-content:space-between;gap:16rpx;margin:8rpx 0 24rpx;}
+.reputation-periods__switch {display:flex;padding:6rpx;border-radius:20rpx;background:var(--color-light-green);}
+.reputation-period {display:flex;align-items:center;justify-content:center;min-width:136rpx;min-height:76rpx;padding:0 16rpx;box-sizing:border-box;border-radius:15rpx;color:var(--color-text-secondary);font-size:28rpx;}
+.reputation-period--active {background:var(--color-deep-green);color:var(--color-on-primary);font-weight:700;}
+.reputation-periods__rules {display:flex;align-items:center;min-height:88rpx;color:var(--color-text-secondary);font-size:24rpx;}
+.reputation-provisional {display:flex;align-items:baseline;justify-content:space-between;gap:16rpx;padding:32rpx 0 12rpx;color:var(--color-text-secondary);font-size:24rpx;border-top:1rpx solid var(--color-divider);}
+.reputation-provisional__title {font-size:28rpx;font-weight:700;color:var(--color-text);}
+
+.reputation-page__header {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-page__title {
+  color: var(--color-text);
+  font-size: var(--font-page-title);
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.18;
+}
+
+.reputation-page__subtitle {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.5;
+}
+
+.reputation-filter-group {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-16);
+}
+
+.reputation-filter-group--category {
+  margin-top: var(--space-8);
+}
+
+.reputation-filter-group__label {
+  width: 108rpx;
+  flex-shrink: 0;
+  color: var(--color-text);
+  font-size: var(--font-tag);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reputation-filter-group__scroll {
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.reputation-filter-group__row {
+  display: inline-flex;
+  gap: var(--space-8);
+  padding-right: var(--space-12);
+}
+
+.reputation-filter {
+  display: inline-flex;
+  min-width: 68rpx;
+  min-height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-8);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-tag);
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.reputation-filter--active {
+  border-color: var(--color-primary-green);
+  background: var(--color-primary-green);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.reputation-list__header {
+  margin-top: var(--space-16);
+  margin-bottom: var(--space-8);
+}
+
+.reputation-list__hint {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.45;
+}
+
+.reputation-list__count {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+}
+
+.reputation-list {
+  overflow: hidden;
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.reputation-row {
+  display: flex;
+  min-height: 144rpx;
+  align-items: center;
+  padding: var(--space-16) 0;
+  box-sizing: border-box;
+}
+
+.reputation-row + .reputation-row {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.reputation-row--pressed {
+  background: var(--color-light-green);
+}
+
+.reputation-row__rank-cell {
+  display: flex;
+  width: 40rpx;
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.reputation-row__rank {
+  display: flex;
+  width: 40rpx;
+  height: 40rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-weak);
+  font-size: var(--font-tag);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reputation-row__rank--first {
+  background: var(--color-warm-orange-soft);
+  color: var(--color-warm-orange);
+}
+
+.reputation-row__rank--second {
+  background: var(--color-page);
+  color: var(--color-text-secondary);
+}
+
+.reputation-row__rank--third {
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+}
+
+.reputation-row__media {
+  display: flex;
+  width: 104rpx;
+  height: 104rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-light-green);
+}
+
+.reputation-row__image {
+  width: 100%;
+  height: 100%;
+}
+
+.reputation-row__media-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.reputation-row__media-placeholder-dot {
+  width: 30rpx;
+  height: 30rpx;
+  border: 8rpx solid rgba(47, 138, 98, 0.24);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+}
+
+.reputation-row__body {
+  min-width: 0;
+  flex: 1;
+  margin-left: var(--space-12);
+}
+
+.reputation-row__title-line {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.reputation-row__name {
+  overflow: hidden;
+  flex: 1;
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-row__price {
+  flex-shrink: 0;
+  color: var(--color-warm-orange);
+  font-size: var(--font-secondary);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reputation-row__action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2rpx;
+}
+
+.reputation-row__chevron {
+  color: var(--color-text-weak);
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.reputation-row__meta-line {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+}
+
+.reputation-row__category {
+  display: block;
+  overflow: hidden;
+  max-width: 132rpx;
+  flex-shrink: 0;
+  padding: 4rpx var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-size: var(--font-tag);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-row__rating-wrap {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+}
+
+.reputation-row__star {
+  color: var(--color-rating);
+  font-size: var(--font-tag);
+  line-height: 1;
+}
+
+.reputation-row__rating {
+  margin-left: 4rpx;
+  color: var(--color-text);
+  font-size: var(--font-tag);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reputation-row__review-count {
+  overflow: hidden;
+  min-width: 0;
+  margin-left: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-row__location {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-row__location {
+  margin-top: 4rpx;
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.4;
+}
+
+.reputation-filter-empty {
+  display: flex;
+  min-height: 240rpx;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.reputation-filter-empty__title {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+}
+
+.reputation-filter-empty__hint {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+}
+
+.reputation-state {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-16);
+}
+
+.reputation-state--feedback {
+  min-height: 280rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-24);
+  text-align: center;
+}
+
+.reputation-state--empty {
+  min-height: 280rpx;
+  justify-content: center;
+  padding: 0 var(--space-24);
+  text-align: center;
+}
+
+.reputation-state__mark {
+  display: flex;
+  width: 72rpx;
+  height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-light-green);
+  color: var(--color-deep-green);
+  font-size: var(--font-body);
+  font-weight: 800;
+}
+
+.reputation-state__title {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.reputation-state__hint {
+  display: block;
+  margin-top: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.55;
+}
+
+.reputation-state__retry {
+  margin-top: var(--space-12);
+}
+
+.reputation-skeleton {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reputation-skeleton__line,
+.reputation-skeleton__chip,
+.reputation-skeleton__row {
+  background: var(--color-loading);
+}
+
+.reputation-skeleton--filters {
+  margin-top: var(--space-16);
+}
+
+.reputation-skeleton__line {
+  width: 104rpx;
+  height: 20rpx;
+  border-radius: var(--radius-xs);
+}
+
+.reputation-skeleton__chips {
+  display: flex;
+  gap: var(--space-8);
+  margin: var(--space-8) 0 var(--space-12);
+}
+
+.reputation-skeleton__chip {
+  width: 112rpx;
+  height: 56rpx;
+  border-radius: var(--radius-pill);
+}
+
+.reputation-skeleton--list {
+  overflow: hidden;
+  margin-top: var(--space-16);
+  border: 1rpx solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.reputation-skeleton__row {
+  height: 144rpx;
+}
+
+.reputation-skeleton__row + .reputation-skeleton__row {
+  margin-top: 1rpx;
+}
+.reputation-row__meta-line {flex-wrap:wrap;gap:var(--space-4);}
+.reputation-row__rating-wrap {flex-wrap:wrap;}
+.reputation-list__hint {display:flex;align-items:center;}

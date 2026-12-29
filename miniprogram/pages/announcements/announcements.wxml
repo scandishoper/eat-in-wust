@@ -1,0 +1,60 @@
+<view class="page announcements-page">
+  <view class="announcements-heading">
+    <text class="page-title">通知与公告</text>
+    <text class="announcements-heading__hint">了解项目动态与重要说明</text>
+  </view>
+
+  <view wx:if="{{status === 'loading'}}" class="state-card">
+    <view class="state-card__inner">
+      <text class="state-card__title">正在加载公告</text>
+      <text class="state-card__hint">稍等一下</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="state-card">
+    <view class="state-card__inner">
+      <text class="state-card__title">公告暂时没有加载出来</text>
+      <text class="state-card__hint">{{errorMessage}}</text>
+      <view class="text-button" bindtap="onRetry">重新加载</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="state-card">
+    <view class="state-card__inner">
+      <text class="state-card__title">暂时没有公告</text>
+      <text class="state-card__hint">有新动态时会在这里发布</text>
+    </view>
+  </view>
+
+  <view wx:else class="announcements-list">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="announcement-row"
+      data-announcement-id="{{item.id}}"
+      bindtap="onOpenAnnouncement"
+      hover-class="announcement-row--pressed"
+      hover-stay-time="80"
+    >
+      <image
+        wx:if="{{item.heroImageSrc}}"
+        class="announcement-row__image"
+        src="{{item.heroImageSrc}}"
+        mode="aspectFill"
+        lazy-load="true"
+        webp="{{true}}"
+        data-announcement-id="{{item.id}}"
+        binderror="onHeroImageError"
+      />
+      <view wx:else class="announcement-row__image announcement-row__image--empty">
+        <text>告</text>
+      </view>
+      <view class="announcement-row__body">
+        <text class="announcement-row__title">{{item.title}}</text>
+        <text class="announcement-row__summary">{{item.summary}}</text>
+        <text class="announcement-row__date">{{item.publishedDateText}}</text>
+      </view>
+      <view class="announcement-row__chevron" aria-hidden="true"></view>
+    </view>
+  </view>
+</view>

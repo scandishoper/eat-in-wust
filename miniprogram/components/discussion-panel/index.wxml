@@ -1,0 +1,41 @@
+<view wx:if="{{visible}}" class="discussion-layer {{standalone ? 'discussion-layer--page' : ''}}" catchtouchmove="onStopBubble">
+  <view wx:if="{{!standalone}}" class="discussion-mask" catchtap="close"></view>
+  <view class="discussion-panel" style="bottom: {{keyboardHeight}}px; height: calc({{standalone ? '100%' : '84%'}} - {{keyboardHeight}}px);">
+    <view class="discussion-header"><text>评论讨论<text wx:if="{{comment.replyCount}}" class="discussion-count">{{comment.replyCount}}</text></text><view wx:if="{{!standalone}}" class="discussion-close" catchtap="close" aria-label="关闭讨论" aria-role="button">关闭</view></view>
+    <scroll-view class="discussion-body" scroll-y enhanced="true" show-scrollbar="false" bindscrolltolower="loadMore" lower-threshold="120">
+      <view class="discussion-body-inner">
+        <view wx:if="{{status === 'loading'}}" class="thread-state">正在加载讨论</view>
+        <view wx:elif="{{status === 'error'}}" class="thread-state"><text>{{threadUnavailable ? '原评论已不可见' : '讨论加载失败'}}</text><button wx:if="{{!threadUnavailable}}" class="thread-more" bindtap="loadThread">重新加载</button></view>
+        <block wx:else>
+          <view class="thread-root"><comment-content comment="{{comment}}" compact="{{true}}" show-dish="{{true}}" actions="{{false}}" bind:dish="onOpenDish" /><discussion-actions id="discussion-root-actions" target-id="{{comment.id}}" like-count="{{comment.likeCount || 0}}" liked-by-me="{{comment.likedByMe}}" reply-count="{{comment.replyCount || 0}}" share="{{true}}" bind:reply="onReplyRoot" /></view>
+          <view class="thread-heading"><text>回复 {{comment.replyCount || 0}}</text><view class="thread-link" bindtap="onReplyRoot">回复作者</view></view>
+          <view wx:if="{{!replies.length && !ownReplies.length}}" class="thread-empty">还没有回复，聊聊这道菜吧</view>
+          <view wx:if="{{focusedReply}}" class="thread-focused"><text class="thread-muted">回复你的内容</text><text class="thread-author">{{focusedReply.authorLabel}}</text><text class="thread-content" selectable="true">{{focusedReply.content}}</text><view class="thread-link" data-id="{{focusedReply.id}}" bindtap="onReply">回复</view></view>
+          <view wx:for="{{groups}}" wx:for-item="group" wx:key="id" class="thread-group">
+            <discussion-reply wx:if="{{group.root}}" item="{{group.root}}" data-id="{{group.root.id}}" bind:reply="onReply" bind:remove="onRemove" bind:report="onReport" />
+            <text wx:else class="thread-tombstone">这条回复已不可见</text>
+            <view class="thread-group__children">
+              <discussion-reply wx:for="{{group.visibleItems}}" wx:key="id" item="{{item}}" data-id="{{item.id}}" bind:reply="onReply" bind:remove="onRemove" bind:report="onReport" />
+              <view class="thread-group__controls">
+                <view wx:if="{{group.nextCursor || (!group.expanded && group.items.length > 2)}}" class="thread-link" data-id="{{group.id}}" catchtap="onExpandGroup">{{group.loading ? '正在加载…' : group.error || (group.expanded ? '更多回复' : '展开其余 ' + (group.replyCount - group.visibleItems.length) + ' 条回复')}}</view>
+                <view wx:if="{{group.expanded}}" class="thread-link thread-link--muted" data-id="{{group.id}}" catchtap="onCollapseGroup">收起</view>
+              </view>
+            </view>
+          </view>
+          <block wx:if="{{!groups.length}}"><discussion-reply wx:for="{{replies}}" wx:key="id" item="{{item}}" data-id="{{item.id}}" bind:reply="onReply" bind:remove="onRemove" bind:report="onReport" /></block>
+          <view wx:for="{{ownReplies}}" wx:key="id" class="thread-reply thread-reply--private"><view class="thread-reply__body"><view class="thread-reply__head"><text class="thread-author">我的回复</text><text class="thread-status">{{item.statusLabel}}</text><comment-actions content="{{item.content}}" can-delete="true" data-id="{{item.id}}" bind:remove="onRemove" /></view><text class="thread-content" selectable="true">{{item.content}}</text><text class="thread-muted">{{item.timeLabel}}</text></view></view>
+          <button wx:if="{{nextCursor}}" class="thread-more" loading="{{loadingMore}}" bindtap="loadMore">加载更多回复</button>
+          <button wx:if="{{ownNextCursor}}" class="thread-more" loading="{{loadingOwn}}" bindtap="loadMoreOwn">更多待审核回复</button>
+        </block>
+      </view>
+    </scroll-view>
+    <view wx:if="{{status === 'normal'}}" class="thread-dock {{keyboardHeight ? 'thread-dock--keyboard' : ''}}">
+      <view wx:if="{{!composerOpen}}" class="thread-compose-entry" bindtap="onReplyRoot">{{draft ? '继续编辑回复…' : '写回复…'}}</view>
+      <block wx:else>
+        <view class="thread-composer-head"><text class="thread-muted">回复 {{replyToLabel}}</text><view class="thread-link" bindtap="onCloseComposer">收起</view></view>
+        <textarea class="thread-input" placeholder="写下你的回复" value="{{draft}}" focus="{{inputFocus}}" maxlength="1000" disabled="{{submitting}}" auto-height="true" adjust-position="false" show-confirm-bar="false" bindkeyboardheightchange="onKeyboard" bindinput="onInput" />
+        <view class="thread-submit-row"><text wx:if="{{submitError}}" class="thread-error">{{submitError}}</text><button size="mini" class="thread-button" loading="{{submitting}}" disabled="{{submitting || targetUnavailable || !draft}}" bindtap="onSubmit">发送</button></view>
+      </block>
+    </view>
+  </view>
+</view>

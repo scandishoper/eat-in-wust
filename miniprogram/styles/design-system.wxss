@@ -1,0 +1,3 @@
+/* Backward-compatible V2 style entry. */
+@import "./tokens.wxss";
+@import "./common.wxss";

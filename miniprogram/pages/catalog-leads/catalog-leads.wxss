@@ -1,0 +1,4 @@
+@import '../../styles/meal-records.wxss';
+.meal-page input {height:96rpx;min-height:96rpx;padding:0;border-bottom:1rpx solid var(--color-divider);font-size:var(--font-body);}
+.lead-consent {display:flex;align-items:flex-start;gap:12rpx;margin-top:24rpx;font-size:24rpx;color:var(--color-text-secondary);line-height:1.6;}
+.lead-item {padding:20rpx 0;border-bottom:1rpx solid var(--color-divider);}

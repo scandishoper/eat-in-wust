@@ -1,0 +1,20 @@
+<view wx:if="{{comment}}" class="evaluation {{compact ? 'evaluation--compact' : ''}}">
+  <view class="evaluation__head">
+    <view class="evaluation__avatar"><cached-image wx:if="{{comment.authorAvatarFileId}}" class="evaluation__avatar-image" image-class="evaluation__avatar-image" src="{{comment.authorAvatarFileId}}" mode="aspectFill" lazy-load="true" /><text wx:else>{{initial}}</text></view>
+    <view class="evaluation__identity"><view class="evaluation__names"><text class="evaluation__author">{{author}}</text><text wx:if="{{title}}" class="evaluation__title">{{title}}</text><text wx:if="{{comment.isMine || comment.isOwn}}" class="evaluation__mine">我</text></view><text class="evaluation__time">{{time}}</text></view>
+    <text wx:if="{{rating}}" class="evaluation__rating">★ {{rating}}</text>
+    <comment-actions wx:if="{{actions}}" content="{{comment.content}}" can-delete="{{canDelete}}" can-report="{{canReport}}" bind:remove="onRemove" bind:report="onReport" />
+  </view>
+  <text wx:if="{{comment.statusLabel}}" class="evaluation__status">{{comment.statusLabel}}</text>
+  <view class="evaluation__read-body">
+  <text wx:if="{{comment.content}}" class="evaluation__text {{longContent && !expanded ? 'evaluation__text--clamped' : ''}}" user-select="{{true}}" selectable="{{true}}" data-copy-selectable="{{true}}" catchtap="stop">{{comment.content}}</text>
+  <view wx:if="{{longContent}}" class="evaluation__expand" catchtap="toggleText">{{expanded ? '收起' : '展开全文'}}</view>
+  <view wx:if="{{comment.images.length}}" class="evaluation__photos evaluation__photos--{{comment.images.length}}">
+    <view wx:for="{{comment.images}}" wx:key="*this" class="evaluation__photo" data-index="{{index}}" catchtap="onPreview"><cached-image class="evaluation__image" image-class="evaluation__image" src="{{item}}" mode="aspectFill" lazy-load="true" /></view>
+  </view>
+  </view>
+  <view wx:if="{{showDish}}" class="evaluation__dish" catchtap="onDish" aria-role="button" aria-label="查看{{comment.dishName}}详情">
+    <view class="evaluation__dish-cover"><cached-image wx:if="{{comment.dishImage}}" class="evaluation__dish-image" image-class="evaluation__dish-image" src="{{comment.dishImage}}" mode="aspectFill" lazy-load="true" /><text wx:else>菜</text></view>
+    <view class="evaluation__dish-copy"><text class="evaluation__dish-name">{{comment.dishName}}</text><text class="evaluation__location">{{comment.canteenId ? comment.locationText : comment.stallName}}</text></view><text class="evaluation__arrow">›</text>
+  </view>
+</view>

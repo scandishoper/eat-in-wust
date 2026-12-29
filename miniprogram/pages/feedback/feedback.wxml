@@ -1,0 +1,13 @@
+<view class="page feedback-page">
+  <text class="page-title">反馈与交流</text>
+  <text class="feedback-intro">这里使用虚构的食堂和菜品。遇到程序问题时，请用示例数据重现，再把操作步骤发给项目维护者。</text>
+  <view class="feedback-section">
+    <text class="section-title">如何描述问题</text>
+    <text class="feedback-intro">写明在哪个页面做了什么、预期看到什么、实际出现了什么。附图前请遮住账号、头像和私人饭迹。</text>
+    <button class="feedback-action" bindtap="onCopyTemplate">复制问题反馈模板</button>
+  </view>
+  <navigator class="feedback-about" url="/pages/about/about" hover-class="feedback-about--pressed">
+    <text>关于吃在武科</text>
+    <text aria-hidden="true">›</text>
+  </navigator>
+</view>

@@ -1,0 +1,32 @@
+<view wx:if="{{layout === 'recovery'}}" class="filter-recovery">
+  <view wx:if="{{presentation.hasFloors}}" class="filter-recovery-action" data-section="floors" catchtap="onRemove" aria-role="button">不限楼层</view>
+  <view wx:if="{{mode === 'random' && presentation.budgetLabel !== '不限'}}" class="filter-recovery-action" data-section="budget" catchtap="onOpen" aria-role="button">修改预算</view>
+  <view wx:if="{{presentation.chips.length}}" class="filter-recovery-action" catchtap="onReset" aria-role="button">重置筛选</view>
+</view>
+<view wx:elif="{{mode === 'home'}}" class="filter-home">
+  <view class="filter-home-header">
+    <text class="filter-home-title">随便逛逛</text>
+    <view class="filter-home-entry" catchtap="onOpen" aria-role="button" aria-label="筛选窗口" hover-class="filter-entry--pressed">
+      <view wx:if="{{presentation.chips.length}}" class="filter-active-dot"></view><text>筛选</text><view class="filter-chevron"></view>
+    </view>
+  </view>
+  <view wx:if="{{presentation.chips.length}}" class="filter-summary">
+    <view wx:for="{{presentation.chips}}" wx:key="id" class="filter-summary-item">
+      <view class="filter-summary-label" data-section="{{item.id}}" catchtap="onOpen" aria-role="button" aria-label="修改{{item.label}}">{{item.label}}</view>
+      <view class="filter-summary-remove" data-section="{{item.id}}" catchtap="onRemove" aria-role="button" aria-label="清除{{item.label}}">×</view>
+    </view>
+  </view>
+</view>
+<view wx:elif="{{mode === 'random' || mode === 'reputation'}}" class="filter-bar filter-bar--unified">
+  <text wx:if="{{presentation.chips.length}}" class="filter-current" aria-label="当前筛选：{{presentation.summary}}">{{presentation.summary}}</text>
+  <view class="filter-unified-entry" catchtap="onOpen" aria-role="button" aria-label="筛选" hover-class="filter-entry--pressed">
+    <view wx:if="{{presentation.chips.length}}" class="filter-active-dot"></view><text>筛选</text><view class="filter-chevron"></view>
+  </view>
+</view>
+<view wx:else class="filter-bar">
+  <view class="filter-entry {{value.canteenIds.length ? 'filter-entry--active' : ''}}" data-section="scope" catchtap="onOpen" aria-role="button" aria-label="选择食堂范围" hover-class="filter-entry--pressed">
+    <text wx:if="{{mode === 'search'}}" class="filter-entry-prefix">范围</text>
+    <text class="filter-entry-label">{{presentation.scopeLabel}}</text><view class="filter-chevron"></view>
+  </view>
+  <view wx:if="{{presentation.chips.length}}" class="filter-bar-reset" catchtap="onReset" aria-role="button" aria-label="清除筛选">×</view>
+</view>

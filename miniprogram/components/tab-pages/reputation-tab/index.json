@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "cached-image": "/components/cached-image/index",
+    "multi-filter": "/components/multi-filter/index"
+  }
+}

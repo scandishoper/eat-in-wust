@@ -1,0 +1,12 @@
+{
+  "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
+  "rules": [
+    {"action":"disallow","page":"pages/meal-records/meal-records"},
+    {"action":"disallow","page":"pages/meal-record-edit/meal-record-edit"},
+    {"action":"disallow","page":"pages/meal-record-detail/meal-record-detail"},
+    {"action":"disallow","page":"pages/meal-review/meal-review"},
+    {
+    "action": "allow",
+    "page": "*"
+  }]
+}

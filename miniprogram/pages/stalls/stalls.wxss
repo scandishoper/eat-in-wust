@@ -1,0 +1,119 @@
+.canteen-menu-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.canteen-menu-heading__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.canteen-menu-heading__description,
+.canteen-menu-section-header__hint,
+.canteen-menu-food-card__reason,
+.canteen-menu-food-card__description,
+.canteen-menu-food-card__location,
+.canteen-menu-empty-filter__title,
+.canteen-menu-empty-filter__hint {
+  display: block;
+}
+
+.canteen-menu-heading__description {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.45;
+}
+
+.canteen-menu-heading__location {
+  max-width: 240rpx;
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.45;
+  text-align: right;
+}
+
+.canteen-menu-section-header {
+  margin-top: var(--space-20);
+}
+
+.canteen-menu-section-header__hint {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.4;
+}
+
+.canteen-menu-filter-switcher {
+  width: 100%;
+  margin-top: var(--space-12);
+  white-space: nowrap;
+}
+
+.canteen-menu-filter-switcher__inner {
+  display: inline-flex;
+  gap: var(--space-8);
+}
+
+.canteen-menu-filter {
+  flex-shrink: 0;
+}
+
+.canteen-menu-food-list {
+  margin-top: var(--space-8);
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.canteen-menu-food-card {
+  min-height: 0;
+}
+
+.canteen-menu-food-card__topline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.canteen-menu-food-card__reason {
+  margin-top: var(--space-8);
+  color: var(--color-brand);
+  font-size: var(--font-secondary);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.canteen-menu-food-card__description {
+  margin-top: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.45;
+}
+
+.canteen-menu-food-card__location {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-tag);
+  line-height: 1.45;
+}
+
+.canteen-menu-empty-filter {
+  padding: var(--space-24) 0;
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.canteen-menu-empty-filter__title {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.canteen-menu-empty-filter__hint {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-secondary);
+  line-height: 1.4;
+}

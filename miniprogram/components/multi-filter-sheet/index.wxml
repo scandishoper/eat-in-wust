@@ -1,0 +1,66 @@
+<view wx:if="{{visible}}" class="filter-layer">
+  <view class="filter-mask" catchtap="close" catchtouchmove="onStop"></view>
+  <view class="filter-panel">
+    <view class="filter-header" catchtouchmove="onStop">
+      <text class="filter-heading">{{mode === 'random' ? '这一顿的选择' : '筛选范围'}}</text>
+      <view class="filter-cancel" catchtap="close" aria-role="button" aria-label="取消筛选">取消</view>
+    </view>
+    <view wx:if="{{status === 'loading'}}" class="filter-state">正在加载…</view>
+    <view wx:elif="{{status === 'error'}}" class="filter-state" catchtap="retry" aria-role="button">加载失败，点此重试</view>
+    <scroll-view wx:else scroll-y="{{true}}" class="filter-body" style="{{contentHeight ? 'height:' + contentHeight + 'px;' : ''}}" scroll-into-view="{{scrollTarget}}">
+      <view class="filter-content">
+        <view id="filter-scope" class="filter-section">
+          <view class="filter-section-header">
+            <text class="filter-title">去哪吃</text>
+            <view wx:if="{{!fixedCanteenId}}" class="filter-clear {{!draft.canteenIds.length ? 'filter-clear--active' : ''}}" data-kind="canteen" data-id="" catchtap="toggle" aria-role="button">全部食堂</view>
+          </view>
+          <view wx:for="{{places}}" wx:key="id" wx:for-item="place" class="filter-place">
+            <view class="filter-place-row">
+              <view class="filter-place-choice" data-kind="canteen" data-id="{{place.id}}" catchtap="toggle" aria-role="checkbox" aria-checked="{{place.selected}}" aria-label="{{place.label}}" hover-class="filter-pressed">
+                <view class="filter-check {{place.selected ? 'filter-check--selected' : ''}}"><view wx:if="{{place.selected}}" class="filter-tick"></view></view>
+                <text class="filter-place-name {{place.selected ? 'filter-place-name--selected' : ''}}">{{place.label}}</text>
+              </view>
+              <view wx:if="{{place.showFloors}}" class="filter-floor-toggle" data-id="{{place.id}}" catchtap="onExpandFloors" aria-role="button" aria-label="{{place.label}}楼层，{{place.floorLabel}}">
+                <text class="filter-floor-label">{{place.floorLabel}}</text><view class="filter-chevron {{place.expanded ? 'filter-chevron--up' : ''}}"></view>
+              </view>
+            </view>
+            <view wx:if="{{place.showFloors && place.expanded}}" class="filter-floors">
+              <text wx:if="{{place.floorState === 'loading'}}" class="filter-floor-state">加载楼层…</text>
+              <view wx:elif="{{place.floorState === 'error'}}" class="filter-floor-state" data-id="{{place.id}}" catchtap="onRetryFloors">加载失败，点此重试</view>
+              <view wx:else class="filter-options filter-options--floors">
+                <view class="filter-option {{place.allFloors ? 'filter-option--selected' : ''}}" data-kind="floor" data-canteen-id="{{place.id}}" data-id="" catchtap="toggle" aria-role="button">不限</view>
+                <view wx:for="{{place.options}}" wx:key="id" class="filter-option {{item.selected ? 'filter-option--selected' : ''}}" data-kind="floor" data-canteen-id="{{place.id}}" data-id="{{item.id}}" catchtap="toggle" aria-role="checkbox" aria-checked="{{item.selected}}">
+                  <view wx:if="{{item.selected}}" class="filter-tick filter-tick--inline"></view><text>{{item.label}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view wx:if="{{!places.length}}" class="filter-floor-state">暂无可选食堂</view>
+        </view>
+        <view wx:if="{{categories.length}}" id="filter-category" class="filter-section">
+          <view class="filter-section-header">
+            <text class="filter-title">{{mode === 'home' ? '窗口主营' : '吃什么'}}</text>
+            <view class="filter-clear {{!draft.categoryIds.length ? 'filter-clear--active' : ''}}" data-kind="category" data-id="" catchtap="toggle" aria-role="button">不限</view>
+          </view>
+          <view class="filter-options">
+            <view wx:for="{{categories}}" wx:key="id" class="filter-option filter-option--category {{item.selected ? 'filter-option--selected' : ''}}" data-kind="category" data-id="{{item.id}}" catchtap="toggle" aria-role="checkbox" aria-checked="{{item.selected}}" hover-class="filter-pressed">
+              <text>{{item.label}}</text><view class="filter-option-check"><view wx:if="{{item.selected}}" class="filter-tick filter-tick--inline"></view></view>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{mode === 'random'}}" id="filter-budget" class="filter-section">
+          <view class="filter-section-header"><text class="filter-title">多少钱</text></view>
+          <view class="filter-budget-options">
+            <view wx:for="{{budgets}}" wx:key="id" class="filter-budget {{draft.budgetId === item.id ? 'filter-budget--selected' : ''}}" data-kind="budget" data-id="{{item.id}}" catchtap="toggle" aria-role="radio" aria-checked="{{draft.budgetId === item.id}}" hover-class="filter-pressed">
+              <text>{{item.label}}</text><view class="filter-budget-mark"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="filter-footer" catchtouchmove="onStop">
+      <view class="filter-reset" catchtap="reset" aria-role="button">重置</view>
+      <view class="filter-apply {{!canApply ? 'filter-apply--disabled' : ''}}" catchtap="apply" aria-role="button" aria-disabled="{{!canApply}}">查看结果</view>
+    </view>
+  </view>
+</view>

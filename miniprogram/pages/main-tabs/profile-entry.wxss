@@ -1,0 +1,1 @@
+/* 仅作为原生 TabBar 路由入口；业务界面由 Main Tab Shell 渲染。 */

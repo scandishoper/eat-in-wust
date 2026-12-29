@@ -1,0 +1,17 @@
+<view wx:if="{{!discussionOpen}}" class="main-tab-bar" role="tablist" aria-label="主导航">
+  <view class="main-tab-bar__safe">
+    <view
+      wx:for="{{items}}"
+      wx:key="*this"
+      class="main-tab-bar__item {{selected === index ? 'main-tab-bar__item--selected' : ''}}"
+      data-index="{{index}}"
+      bindtap="onSelect"
+      hover-class="main-tab-bar__item--pressed"
+      hover-stay-time="70"
+      role="tab"
+      aria-selected="{{selected === index}}"
+    >
+      <text>{{item}}</text>
+    </view>
+  </view>
+</view>

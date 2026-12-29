@@ -1,0 +1,26 @@
+<view class="page personal-list-page">
+  <view class="personal-list-heading personal-list-heading--with-action">
+    <view>
+      <text class="page-title">最近浏览</text>
+      <text class="personal-list-heading__hint">看过的菜，方便再找回来</text>
+    </view>
+    <view wx:if="{{recentDishes.length}}" class="personal-list-clear" bindtap="onClearRecentDishes" hover-class="personal-list-clear--pressed" hover-stay-time="80">清空</view>
+  </view>
+
+  <view wx:if="{{recentDishes.length}}" class="dish-card-grid">
+    <dish-card
+      wx:for="{{recentDishes}}"
+      wx:key="dishId"
+      dish="{{item}}"
+      bind:tap="onOpenDish"
+      bind:favorite="onToggleFavorite"
+    />
+  </view>
+
+  <view wx:else class="empty-state personal-list-empty">
+    <view class="empty-state__inner">
+      <text class="empty-state__title">还没有浏览记录</text>
+      <text class="empty-state__hint">打开一份菜品详情后，它会自动出现在这里。</text>
+    </view>
+  </view>
+</view>

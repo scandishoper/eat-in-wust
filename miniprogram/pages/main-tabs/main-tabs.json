@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "吃在武科",
+  "usingComponents": {
+    "home-tab": "/components/tab-pages/home-tab/index",
+    "reputation-tab": "/components/tab-pages/reputation-tab/index",
+    "reviews-tab": "/components/tab-pages/reviews-tab/index",
+    "meal-tab": "/components/tab-pages/meal-tab/index",
+    "profile-tab": "/components/tab-pages/profile-tab/index",
+    "announcement-popup": "/components/announcement-popup/index",
+    "comment-action-sheet": "/components/comment-action-sheet/index",
+    "multi-filter-sheet": "/components/multi-filter-sheet/index",
+    "discussion-panel": "/components/discussion-panel/index"
+  }
+}
