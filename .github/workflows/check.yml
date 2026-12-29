@@ -1,0 +1,44 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-tests:
+    name: Client, Go and PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Check whitespace
+        run: |
+          if git rev-parse --verify --quiet HEAD^ >/dev/null; then
+            git diff --check HEAD^ HEAD
+          else
+            git show --check --oneline HEAD
+          fi
+      - name: Install locked dependencies and local tools
+        run: |
+          npm run setup
+          npm run setup:local
+      - name: Test with a disposable local database
+        run: npm run check:full
+      - name: Check for generated changes to tracked files
+        run: git diff --exit-code HEAD
