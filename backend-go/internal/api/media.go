@@ -233,6 +233,10 @@ func (a *App) mediaUpload(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	variants, err := a.processMediaImage(input)
+	if errors.Is(err, errTestImageTooLarge) {
+		writeError(w, r, 400, "INVALID_IMAGE", fmt.Sprintf("测试环境限 %d 像素，请缩小图片后重试", a.Config.TestMediaMaxPixels))
+		return
+	}
 	if err != nil {
 		writeError(w, r, 400, "INVALID_IMAGE", "图片无法安全处理，请重新选择图片")
 		return

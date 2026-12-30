@@ -55,6 +55,30 @@ func TestExplicitDeploymentOnly(t *testing.T) {
 	}
 }
 
+func TestImageLimitCanOnlyLowerTheTestBudget(t *testing.T) {
+	settings := map[string]string{
+		"NODE_ENV": "test", "TEST_DATABASE_URL": "postgres://db.example.org/sandbox",
+		"TEST_SESSION_SECRET": strings.Repeat("t", 32), "MEDIA_MAX_PIXELS": "999",
+	}
+	env, err := serviceEnvironment(func(k string) string { return settings[k] })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c, err := config.Load(env); err != nil || c.TestMediaMaxPixels != 0 {
+		t.Fatal("unexpected pixel budget")
+	}
+	for _, bad := range []string{"0", "-1", "25000001", "large"} {
+		settings["TEST_MEDIA_MAX_PIXELS"] = bad
+		if _, err := config.Load(env); err == nil {
+			t.Fatal("invalid pixel limit")
+		}
+	}
+	settings["TEST_MEDIA_MAX_PIXELS"] = "4000000"
+	if c, err := config.Load(env); err != nil || c.TestMediaMaxPixels != 4000000 {
+		t.Fatal("expected an isolated pixel limit")
+	}
+}
+
 func TestRejectSharedResourcesBeforeConnecting(t *testing.T) {
 	for name, pair := range map[string][2]string{
 		"DATABASE_URL":       {"postgresql://one@db.example.org/app", "postgres://two@DB.example.org:5432/app?sslmode=require"},

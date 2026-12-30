@@ -37,6 +37,26 @@ func mediaTestPNG(t *testing.T, w, h int) []byte {
 	return b.Bytes()
 }
 
+func TestPixelBudgetOnlyRestrictsConfiguredTestService(t *testing.T) {
+	input := mediaTestPNG(t, 10, 20)
+	a := &App{Config: config.Config{TestMediaMaxPixels: 199}}
+	for _, mode := range []string{"development", "production"} {
+		a.Config.Environment = mode
+		if _, err := a.processMediaImage(input); err != nil {
+			t.Fatal("test setting changed another service")
+		}
+	}
+	a.Config.Environment = "test"
+	// A PNG header without pixel data must be rejected by dimensions alone.
+	if _, err := a.processMediaImage(input[:33]); err != errTestImageTooLarge {
+		t.Fatal("pixel budget was not enforced before decoding")
+	}
+	a.Config.TestMediaMaxPixels = 200
+	if _, err := a.processMediaImage(input); err != nil {
+		t.Fatal("image at budget rejected")
+	}
+}
+
 func TestMediaVariantsBoundDimensionsAndStripMetadata(t *testing.T) {
 	v, err := mediaProcess(mediaTestPNG(t, 2400, 1200))
 	if err != nil {

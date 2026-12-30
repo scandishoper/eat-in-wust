@@ -23,6 +23,7 @@ type Config struct {
 	MediaStorageRoot, PublicRoot                                         string
 	MediaImageBackend                                                    string
 	MediaStorageMaxBytes, MediaStorageMinFreeBytes                       int64
+	TestMediaMaxPixels                                                   int64
 	DatabaseMaxConnections                                               int32
 }
 
@@ -108,6 +109,11 @@ func Load(getenv func(string) string) (Config, error) {
 	}
 	if c.MediaStorageMinFreeBytes, err = integer("MEDIA_STORAGE_MIN_FREE_BYTES", 5<<30, 0, 1<<62); err != nil {
 		return c, err
+	}
+	if c.Environment == "test" && value("MEDIA_MAX_PIXELS", "") != "" {
+		if c.TestMediaMaxPixels, err = integer("MEDIA_MAX_PIXELS", 0, 1, 25_000_000); err != nil {
+			return c, err
+		}
 	}
 	n, err := integer("DATABASE_MAX_CONNECTIONS", 10, 1, 100)
 	c.DatabaseMaxConnections = int32(n)
