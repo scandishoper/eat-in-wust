@@ -52,4 +52,4 @@ npm run dev:local
 | 空库结构、可复现样例 | [有序迁移清单](db/migrations.sha256) · [虚构菜单](db/demo.sql) |
 | 参与维护 | [贡献流程与首个任务](CONTRIBUTING.md) · [开发说明](docs/DEVELOPMENT.md) · [安全报告](SECURITY.md) |
 
-本仓只提供本地开发和验证流程。合并代码、部署后端和发布微信小程序分别由维护者安排。
+日常开发请始终导入游客工程。维护者可以从干净的 Git 提交[离线生成和核验独立微信工程](docs/DEVELOPMENT.md#微信工程与环境隔离)。合并代码、部署后端和发布微信小程序分别由维护者安排。

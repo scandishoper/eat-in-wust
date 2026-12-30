@@ -25,7 +25,7 @@
 ## 从页面追到数据
 
 1. 从 [app.json](../miniprogram/app.json) 确认入口。主导航由 [main-tabs](../miniprogram/pages/main-tabs/) 组织，核心页面可从 [首页](../miniprogram/pages/home/)、[搜索](../miniprogram/pages/search/) 和 [菜品详情](../miniprogram/pages/dish-detail/) 开始。
-2. 先在 [models.ts](../miniprogram/data/models.ts) 看数据形状。页面复用 [food-data-service.ts](../miniprogram/services/food-data-service.ts)，由 [api-client.ts](../miniprogram/services/api-client.ts) 统一处理请求和会话。收藏使用本机快照。客户端只接受本机 API 和本地资源。
+2. 先在 [models.ts](../miniprogram/data/models.ts) 看数据形状。页面复用 [food-data-service.ts](../miniprogram/services/food-data-service.ts)，由 [api-client.ts](../miniprogram/services/api-client.ts) 统一处理请求和会话。收藏使用本机快照。游客工程只接受本机 API 和本地资源。
 3. [app.go](../backend-go/internal/api/app.go) 注册路由。[catalog.go](../backend-go/internal/api/catalog.go) 处理目录，[home_feed.go](../backend-go/internal/api/home_feed.go) 处理首页，[meal_record_writes.go](../backend-go/internal/api/meal_record_writes.go) 处理私人饭迹。公共接口和受限接口的清单见[注册测试](../backend-go/internal/api/prod_0026_inventory_test.go)。
 4. 目录从食堂关联到楼层、窗口、菜品。客户端用接口返回的业务 ID，名称可以重复。筛选应在限量和分页前执行，食堂之间的楼层筛选相互独立。
 
@@ -37,6 +37,54 @@
 - 本机共享同一演示身份。游客读取、登录后写入和退出可用于交互验证。多人权限隔离由临时数据库中的 Go 用例验证。请勿上传真实头像、微信凭据、私人照片或笔记。
 - 私人饭迹和公开评价有独立的数据路径。照片通过受认证的私有接口读取。收藏和最近浏览等本机快照不等于数据库记录。
 - 如果本机出现待审核内容，它不会连接外部审核系统自动发布。[正式 API 入口](../backend-go/cmd/api/) 没有演示身份，也不负责初始化数据库。此仓没有生产部署流程。
+
+## 微信工程与环境隔离
+
+贡献者只需运行 `npm run dev:local` 并导入仓库根目录。无需个人配置、微信凭据或正式工程。修改缓存、页面参数或关闭域名校验都不能选择服务。
+
+| 入口 | 允许的连接 | 登录和数据 |
+| --- | --- | --- |
+| 仓库根目录，游客模拟器 | 本机 `127.0.0.1:8080` | 虚构身份、临时 PostgreSQL，不调用微信登录 |
+| 独立工程，开发版或体验版 | 仅限配置的测试 HTTPS 服务 | 真实微信登录，测试库。两个通道各自保存会话和缓存 |
+| 独立工程，正式版 | 仅限配置的正式 HTTPS 服务 | 匹配 AppID 且微信报告为正式版的受支持客户端。保留原有收藏、浏览记录，首次需要身份时重新登录 |
+| 独立工程缺少测试域名时的开发版和体验版、错误 AppID、未知版本 | 停止联网 | 不登录、不重试到其他环境 |
+
+运行环境由微信的 [wx.getAccountInfoSync](https://developers.weixin.qq.com/miniprogram/dev/api/open-api/account-info/wx.getAccountInfoSync.html) 提供。模拟器不能连接正式接口。正式版关于页使用微信返回的版本号。预览和审核阶段都要验证测试服务。通道判断用于避免误连，服务端仍须独立鉴权。
+
+### 维护者离线核验
+
+1. 使用已审查的干净提交，先运行 `npm run check:full`。请勿向贡献者的构建任务、PR 工作流或公开日志提供私有配置。
+2. 在仓库外建立专用目录，保存 `release.private.json`。替换下方占位符。域名限小写 HTTPS 源站，不含端口、路径、尾斜杠或查询参数。不要放入 AppSecret、数据库地址或用户信息。
+
+   ```json
+   {
+     "appId": "<微信分配的 AppID>",
+     "releaseOrigin": "https://api.example.org",
+     "testOrigin": "https://test.example.org"
+   }
+   ```
+
+3. 生成工具读取 Git 已提交的小程序文件，替换[本机适配器](../miniprogram/config/target.ts)，按[微信通道](../scripts/wechat/target.ts)生成独立工程。它会检查类型、开启合法域名校验、关闭源码映射上传。每次在配置旁新建目录，包含 `project/` 和 `receipt.json`。
+
+   ```sh
+   npm run build:wechat -- "<私有配置文件的绝对路径>"
+   npm run verify:wechat -- "<同一配置文件的绝对路径>" "<上一步输出的 project 绝对路径>"
+   ```
+
+4. 首次导入开发者工具**之前**核验。核验会按当前提交和配置重算文件内容，个人设置文件等额外内容也会触发失败。若工程已被工具改写，应重新生成。保留回执中的提交号与文件摘要，将后续实际上传版本、平台回执和发布时间记录在私有发布记录中。生成和核验命令均不上传、不提审、不部署。
+
+只有离线核验时可以省略 `testOrigin`，此时开发版和体验版不能联网，**请勿提审**。提审前先确认两个域名背后的数据库、媒体、服务凭据和访问权限确实分离，核对微信合法域名，并在测试环境验证登录、评价、私人饭迹与图片。两个不同的域名可能仍指向同一套服务。
+
+### Go 服务入口
+
+本机演示始终用 [cmd/local](../backend-go/cmd/local/)。[cmd/api](../backend-go/cmd/api/) 启动、健康检查和维护命令都要求显式指定运行环境。替换已有服务前须先核对其实际配置。
+
+| 选择 | 设置来源 | 默认监听 |
+| --- | --- | --- |
+| `NODE_ENV=test` | 仅读取带 `TEST_` 前缀的业务设置，如 `TEST_DATABASE_URL`、`TEST_SESSION_SECRET`、`TEST_API_PORT`，微信登录也须配置相应的测试服务端凭据 | `127.0.0.1:3001` |
+| `NODE_ENV=production` | 正式服务原有的无前缀设置 | `127.0.0.1:3000` |
+
+未选环境会在打开数据库前退出。测试模式会清除 PostgreSQL 客户端的环境覆盖项，并检查同一进程中明显重复的数据库地址、会话密钥及存储目录。实际部署应为两个服务分别提供最小权限账号和独立存储，禁止测试服务访问正式资源。不要把两套凭据装进同一进程。
 
 ## 数据库改动
 
