@@ -16,6 +16,35 @@ import (
 
 type authTestTransport func(*http.Request) (*http.Response, error)
 
+func TestExistingSessionsNeverEnableProviderLogin(t *testing.T) {
+	pool := integrationDB(t)
+	_, token, _ := coreFixture(t, pool)
+	app := &App{DB: pool}
+	app.Config.Environment = "test"
+	h := app.Handler()
+	me := func(value string) int { return coreRequest(h, "GET", "/api/v1/me", value, "").Code }
+	if me(token) != 503 {
+		t.Fatal("session verification should be off by default")
+	}
+	app.Config.AcceptExistingTestSessions = true
+	if me("") != 401 || me(randomHex(32)) != 401 || me(token) != 200 {
+		t.Fatal("test mode must still require an active database session")
+	}
+	if coreRequest(h, "POST", "/api/v1/auth/wechat", "", `{"code":"local-demo"}`).Code != 503 {
+		t.Fatal("session verification enabled WeChat login")
+	}
+	for _, env := range []string{"production", "development", ""} {
+		app.Config.Environment = env
+		if me(token) != 503 {
+			t.Fatal("test option leaked into another environment")
+		}
+	}
+	app.Config.Environment = "test"
+	if coreRequest(h, "POST", "/api/v1/auth/logout", token, "").Code != 200 || me(token) != 401 {
+		t.Fatal("revoked session accepted")
+	}
+}
+
 func (f authTestTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
 func TestWeChatRejectsIncompleteOversizedAndTrailingUpstreamJSON(t *testing.T) {

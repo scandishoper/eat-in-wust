@@ -9,12 +9,13 @@ import (
 
 func TestExplicitDeploymentOnly(t *testing.T) {
 	settings := map[string]string{
-		"DATABASE_URL":       "postgresql://production@db.example.org/catalog",
-		"SESSION_SECRET":     strings.Repeat("p", 32),
-		"WECHAT_APP_SECRET":  "production-only",
-		"MEDIA_STORAGE_ROOT": "/service/media",
-		"API_PORT":           "4300",
-		"TEST_API_PORT":      "4301",
+		"DATABASE_URL":             "postgresql://production@db.example.org/catalog",
+		"SESSION_SECRET":           strings.Repeat("p", 32),
+		"WECHAT_APP_SECRET":        "production-only",
+		"MEDIA_STORAGE_ROOT":       "/service/media",
+		"API_PORT":                 "4300",
+		"TEST_API_PORT":            "4301",
+		"ACCEPT_EXISTING_SESSIONS": "true",
 	}
 	get := func(key string) string { return settings[key] }
 	for _, mode := range []string{"", "development", "prod", "unknown"} {
@@ -29,7 +30,7 @@ func TestExplicitDeploymentOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 	c, err := config.Load(prod)
-	if err != nil || c.Address != "127.0.0.1:4300" || c.DatabaseURL != settings["DATABASE_URL"] {
+	if err != nil || c.Address != "127.0.0.1:4300" || c.DatabaseURL != settings["DATABASE_URL"] || c.AcceptExistingTestSessions {
 		t.Fatal("production settings not preserved")
 	}
 	settings["NODE_ENV"] = "test"
@@ -43,9 +44,14 @@ func TestExplicitDeploymentOnly(t *testing.T) {
 	settings["TEST_DATABASE_URL"] = "postgresql://test@db.example.org/sandbox"
 	settings["TEST_SESSION_SECRET"] = strings.Repeat("t", 32)
 	c, err = config.Load(test)
-	if err != nil || c.Address != "127.0.0.1:4301" || c.Environment != "test" || c.WeChatAppSecret != "" ||
+	if err != nil || c.Address != "127.0.0.1:4301" || c.Environment != "test" || c.WeChatAppSecret != "" || c.AcceptExistingTestSessions ||
 		c.DatabaseURL != settings["TEST_DATABASE_URL"] || c.MediaStorageRoot != ".local-data/test/media" || c.PublicRoot != ".local-data/test/public" {
 		t.Fatal("test deployment did not use isolated settings")
+	}
+	settings["TEST_ACCEPT_EXISTING_SESSIONS"] = "true"
+	c, err = config.Load(test)
+	if err != nil || !c.AcceptExistingTestSessions {
+		t.Fatal("explicit session verification requires test-only settings")
 	}
 }
 

@@ -44,7 +44,9 @@ func tokenDigest(token string) string {
 	return hex.EncodeToString(hash[:])
 }
 func (a *App) authConfigured() bool {
-	return a.weChatConfigured()
+	// The test service can validate short-lived database sessions even without
+	// provider credentials. The login endpoint still requires a real exchange.
+	return a.weChatConfigured() || (a.Config.Environment == "test" && a.Config.AcceptExistingTestSessions)
 }
 
 func (a *App) weChatConfigured() bool {

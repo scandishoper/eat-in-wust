@@ -14,6 +14,7 @@ type Config struct {
 	Address, DatabaseURL, SessionSecret, Environment, LogLevel           string
 	MetricsAddress                                                       string
 	WeChatAppID, WeChatAppSecret                                         string
+	AcceptExistingTestSessions                                           bool
 	MealOpenWritesEnabled                                                bool
 	RequiredSchemaLayout                                                 string
 	DirectusInternalURL, DirectusBackofficeSharedSecret, AIModerationURL string
@@ -39,6 +40,8 @@ func Load(getenv func(string) string) (Config, error) {
 		WeChatAppID: value("WECHAT_APP_ID", ""), WeChatAppSecret: value("WECHAT_APP_SECRET", ""),
 		DirectusInternalURL: value("DIRECTUS_INTERNAL_URL", ""), DirectusBackofficeSharedSecret: value("DIRECTUS_BACKOFFICE_SHARED_SECRET", ""),
 		AIModerationURL: value("AI_MODERATION_URL", ""), MediaStorageRoot: value("MEDIA_STORAGE_ROOT", ".local-data/media"), PublicRoot: value("PUBLIC_ROOT", "public")}
+	// Only the test deployment may verify existing sessions without a login provider.
+	c.AcceptExistingTestSessions = c.Environment == "test" && getenv("ACCEPT_EXISTING_SESSIONS") == "true"
 	switch c.RequiredSchemaLayout {
 	case "", "0019", "0026":
 	default:
