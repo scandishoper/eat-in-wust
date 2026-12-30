@@ -23,5 +23,5 @@
     </view>
   </view>
 
-  <text class="about-version">本地演示版 · 仅含虚构数据</text>
+  <text class="about-version">{{versionLabel}}</text>
 </view>

@@ -1,5 +1,5 @@
 
-import { logDevtoolsApiBaseUrl } from "./config/food-data";
+import { checkAppEnvironment } from "./config/food-data";
 
 interface AppGlobalData {
   currentCanteenId: string;
@@ -9,7 +9,7 @@ interface AppGlobalData {
 
 App({
   onLaunch() {
-    logDevtoolsApiBaseUrl();
+    checkAppEnvironment();
   },
 
   globalData: {

@@ -1,12 +1,17 @@
+import { feedbackHint, versionLabel } from "../../config/target";
+
 const template = [
+  versionLabel,
   "页面与操作步骤",
   "1. ",
   "预期结果",
   "实际结果",
-  "开发者工具和基础库版本",
+  "设备和微信版本",
 ].join("\n");
 
 Page({
+  data: { feedbackHint },
+
   onCopyTemplate() {
     wx.setClipboardData({
       data: template,

@@ -1,4 +1,5 @@
-import { isLocalImageUrl } from "../config/food-data";
+import { storagePrefix } from "../config/target";
+import { isAllowedImageUrl } from "../config/food-data";
 
 interface ImageCacheEntry {
   filePath: string;
@@ -6,7 +7,7 @@ interface ImageCacheEntry {
   lastAccessAt: number;
 }
 
-const IMAGE_CACHE_INDEX_KEY = "eat-in-wust-image-cache-index-v1";
+const IMAGE_CACHE_INDEX_KEY = storagePrefix + "eat-in-wust-image-cache-index-v1";
 const IMAGE_CACHE_MAX_ENTRIES = 1000;
 const IMAGE_CACHE_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 interface PendingDownload {
@@ -56,7 +57,7 @@ function fileExists(filePath: string): boolean {
 }
 
 export function getCachedImagePath(url: string): string | undefined {
-  if (!isLocalImageUrl(url)) return undefined;
+  if (!isAllowedImageUrl(url)) return undefined;
   if (!isRemoteImageUrl(url)) return url || undefined;
 
   const index = readIndex();
@@ -120,7 +121,7 @@ function evictOldImages(index: Record<string, ImageCacheEntry>): void {
 
 /** 下载并保存一张公开媒体图；失败时返回原 URL，不影响页面展示。 */
 export function cacheImage(url: string, onTempFileReady?: TempFileReadyListener): Promise<string> {
-  if (!isLocalImageUrl(url)) return Promise.resolve("");
+  if (!isAllowedImageUrl(url)) return Promise.resolve("");
   if (!isRemoteImageUrl(url)) return Promise.resolve(url);
 
   const cached = getCachedImagePath(url);

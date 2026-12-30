@@ -1,3 +1,4 @@
+import { storagePrefix } from "../config/target";
 interface LocalDataCacheIndexEntry {
   filePath: string;
   savedAt: number;
@@ -11,7 +12,7 @@ interface LocalDataCacheEnvelope<T> {
 }
 
 const CACHE_VERSION = 1;
-const CACHE_INDEX_KEY = "eat-in-wust-local-data-cache-index-v1";
+const CACHE_INDEX_KEY = storagePrefix + "eat-in-wust-local-data-cache-index-v1";
 const MAX_CACHE_JSON_LENGTH = 8 * 1024 * 1024;
 const MAX_STALE_CACHE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -62,7 +63,7 @@ function getCacheFilePath(key: string, index: Record<string, LocalDataCacheIndex
   const existing = index[key]?.filePath;
   if (existing) return existing;
   const userDataPath = getUserDataPath();
-  return userDataPath ? `${userDataPath}/eat-in-wust-data-${hashKey(key)}.json` : "";
+  return userDataPath ? `${userDataPath}/eat-in-wust-data-${hashKey(storagePrefix + key)}.json` : "";
 }
 
 function readCachedEnvelope<T>(key: string): LocalDataCacheEnvelope<T> | undefined {

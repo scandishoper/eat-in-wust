@@ -1,3 +1,4 @@
+import { storagePrefix } from "../config/target";
 import { MultiFilter, filterQuery, randomCategoryQuery } from './multi-filter';
 import type { HomeFeed } from '../data/models';
 import { createHomeFeedCache, legacyHomeFeedVersion } from './home-feed-cache';
@@ -64,8 +65,8 @@ export { REPUTATION_CACHE_TTL_MS, RECENT_REPUTATION_UNAVAILABLE } from "./reputa
 const reputationBoardCache = createReputationBoardCache((options) => getReputationFeed(options));
 const homeFeedCache = createHomeFeedCache({
   environment: getEffectiveApiBaseUrl,
-  read: key => wx.getStorageSync(key),
-  write: (key, value) => wx.setStorageSync(key, value),
+  read: key => wx.getStorageSync(storagePrefix + key),
+  write: (key, value) => wx.setStorageSync(storagePrefix + key, value),
   request: async (scope, version) => {
     try {
       return await apiGet<HomeFeed | { schemaVersion: 1; version: string; unchanged: true }>('/home/feed', { canteenId: scope === 'all' ? undefined : scope, version });
@@ -96,11 +97,11 @@ export function getReputationBoard(period: ReputationPeriod, refresh = false) {
 }
 
 /** 评分提交成功后通知首页刷新窗口口碑卡片的轻量标记。 */
-export const STALL_REPUTATION_REFRESH_STORAGE_KEY = "stall-reputation-refresh-token";
+export const STALL_REPUTATION_REFRESH_STORAGE_KEY = storagePrefix + "stall-reputation-refresh-token";
 /** 评分或评论改变后，通知“我的评价”页面按需刷新本地快照。 */
-export const PERSONAL_EVALUATIONS_REFRESH_STORAGE_KEY = "personal-evaluations-refresh-token";
+export const PERSONAL_EVALUATIONS_REFRESH_STORAGE_KEY = storagePrefix + "personal-evaluations-refresh-token";
 /** 用户资料修改后，让“我的”页在下次显示时刷新。 */
-export const USER_PROFILE_REFRESH_STORAGE_KEY = "user-profile-refresh-token";
+export const USER_PROFILE_REFRESH_STORAGE_KEY = storagePrefix + "user-profile-refresh-token";
 let discussionRefreshToken = 0;
 export function getDiscussionRefreshToken(): number { return discussionRefreshToken; }
 

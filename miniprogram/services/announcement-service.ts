@@ -1,8 +1,9 @@
+import { storagePrefix } from "../config/target";
 import { Announcement } from "../data/models";
 import { resolveApiUrl } from "../config/food-data";
 import { apiGet } from "./api-client";
 
-const ANNOUNCEMENT_DISMISSALS_STORAGE_KEY = "eat-in-wust-announcement-dismissals-v1";
+const ANNOUNCEMENT_DISMISSALS_STORAGE_KEY = storagePrefix + "eat-in-wust-announcement-dismissals-v1";
 const MAX_STORED_DISMISSALS = 50;
 export const DEFAULT_ANNOUNCEMENT_HERO_IMAGE =
   "/images/demo-meal.png";
