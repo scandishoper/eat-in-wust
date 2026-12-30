@@ -96,7 +96,7 @@ function checkTypes(path, files) {
   }
 }
 
-export function prepare(file, source = fileURLToPath(new URL('../../', import.meta.url))) {
+export function expectedProject(file, source = fileURLToPath(new URL('../../', import.meta.url))) {
   const root = realpathSync(source)
   const { parent, profile } = readProfile(root, file)
   if (git(root, 'status', '--porcelain', '--untracked-files=normal').trim()) throw Error('请先保存并提交改动，正式工程只从干净提交生成')
@@ -114,7 +114,16 @@ export function prepare(file, source = fileURLToPath(new URL('../../', import.me
     },
   }))
 
-  const output = mkdtempSync(join(parent, 'wechat-' + commit.slice(0, 10) + '-'))
+  const receipt = {
+    sourceCommit: commit, testChannelEnabled: !!profile.testOrigin,
+    files: Object.fromEntries([...files].map(([name, data]) => [name, hash(data)])),
+  }
+  return { parent, files, receipt }
+}
+
+export function prepare(file, source) {
+  const { parent, files, receipt } = expectedProject(file, source)
+  const output = mkdtempSync(join(parent, 'wechat-' + receipt.sourceCommit.slice(0, 10) + '-'))
   const project = join(output, 'project')
   try {
     for (const [name, data] of files) {
@@ -123,15 +132,12 @@ export function prepare(file, source = fileURLToPath(new URL('../../', import.me
       writeFileSync(dest, data, { flag: 'wx', mode: 0o600 })
     }
     checkTypes(project, files)
-    writeFileSync(join(output, 'receipt.json'), pretty({
-      sourceCommit: commit, testChannelEnabled: !!profile.testOrigin,
-      files: Object.fromEntries([...files].map(([name, data]) => [name, hash(data)])),
-    }), { flag: 'wx', mode: 0o600 })
+    writeFileSync(join(output, 'receipt.json'), pretty(receipt), { flag: 'wx', mode: 0o600 })
   } catch (error) {
     if (dirname(output) === parent && realpathSync(output) === output) rmSync(output, { recursive: true })
     throw error
   }
-  return { project, testChannelEnabled: !!profile.testOrigin }
+  return { project, testChannelEnabled: receipt.testChannelEnabled }
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
