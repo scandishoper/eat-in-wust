@@ -25,8 +25,16 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Usage: api [healthcheck | refresh-stall-cover-candidates | media-gc [--apply]]")
 		os.Exit(2)
 	}
+	env, err := serviceEnvironment(os.Getenv)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
+	if env("NODE_ENV") == "test" {
+		clearPostgresOverrides()
+	}
 	if command == "healthcheck" {
-		port := os.Getenv("API_PORT")
+		port := env("API_PORT")
 		if port == "" {
 			port = "3000"
 		}
@@ -41,7 +49,7 @@ func main() {
 		}
 		return
 	}
-	if err := run(command, apply); err != nil {
+	if err := run(command, apply, env); err != nil {
 		slog.Error("API stopped", "reason", err.Error())
 		os.Exit(1)
 	}
@@ -63,8 +71,8 @@ func parseCommand(args []string) (command string, apply, ok bool) {
 	return "", false, false
 }
 
-func run(command string, apply bool) error {
-	c, err := config.Load(os.Getenv)
+func run(command string, apply bool, env func(string) string) error {
+	c, err := config.Load(env)
 	if err != nil {
 		return err
 	}

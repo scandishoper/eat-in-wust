@@ -1,0 +1,65 @@
+package main
+
+import (
+	"strings"
+	"testing"
+
+	"eatinwust/backend-go/internal/config"
+)
+
+func TestExplicitDeploymentOnly(t *testing.T) {
+	settings := map[string]string{
+		"DATABASE_URL":       "postgresql://production@db.example.org/catalog",
+		"SESSION_SECRET":     strings.Repeat("p", 32),
+		"WECHAT_APP_SECRET":  "production-only",
+		"MEDIA_STORAGE_ROOT": "/service/media",
+		"API_PORT":           "4300",
+		"TEST_API_PORT":      "4301",
+	}
+	get := func(key string) string { return settings[key] }
+	for _, mode := range []string{"", "development", "prod", "unknown"} {
+		settings["NODE_ENV"] = mode
+		if _, err := serviceEnvironment(get); err == nil {
+			t.Fatalf("implicit deployment %q accepted", mode)
+		}
+	}
+	settings["NODE_ENV"] = "production"
+	prod, err := serviceEnvironment(get)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := config.Load(prod)
+	if err != nil || c.Address != "127.0.0.1:4300" || c.DatabaseURL != settings["DATABASE_URL"] {
+		t.Fatal("production settings not preserved")
+	}
+	settings["NODE_ENV"] = "test"
+	test, err := serviceEnvironment(get)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = config.Load(test); err == nil {
+		t.Fatal("test service inherited production settings")
+	}
+	settings["TEST_DATABASE_URL"] = "postgresql://test@db.example.org/sandbox"
+	settings["TEST_SESSION_SECRET"] = strings.Repeat("t", 32)
+	c, err = config.Load(test)
+	if err != nil || c.Address != "127.0.0.1:4301" || c.Environment != "test" || c.WeChatAppSecret != "" ||
+		c.DatabaseURL != settings["TEST_DATABASE_URL"] || c.MediaStorageRoot != ".local-data/test/media" || c.PublicRoot != ".local-data/test/public" {
+		t.Fatal("test deployment did not use isolated settings")
+	}
+}
+
+func TestRejectSharedResourcesBeforeConnecting(t *testing.T) {
+	for name, pair := range map[string][2]string{
+		"DATABASE_URL":       {"postgresql://one@db.example.org/app", "postgres://two@DB.example.org:5432/app?sslmode=require"},
+		"SESSION_SECRET":     {"shared-fixture", "shared-fixture"},
+		"MEDIA_STORAGE_ROOT": {"/shared-media", "/shared-media"},
+		"PUBLIC_ROOT":        {"/shared-public", "/shared-public"},
+	} {
+		settings := map[string]string{"NODE_ENV": "test", name: pair[0], "TEST_" + name: pair[1]}
+		_, err := serviceEnvironment(func(key string) string { return settings[key] })
+		if err == nil || strings.Contains(err.Error(), pair[0]) || strings.Contains(err.Error(), pair[1]) {
+			t.Fatalf("missing or unsafe diagnostic for %s", name)
+		}
+	}
+}

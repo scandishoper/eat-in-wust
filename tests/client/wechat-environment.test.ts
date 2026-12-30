@@ -3,11 +3,22 @@ import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { expect, it, vi } from 'vitest'
 import { validateProfile } from '../../scripts/wechat/prepare.mjs'
+import { localEnvironment } from '../../scripts/host.mjs'
 
 const appId = 'wx' + 'a'.repeat(16)
 const releaseOrigin = 'https://app.example.org'
 const testOrigin = 'https://preview.example.org'
 const hosts = { appId, releaseOrigin, testOrigin }
+
+it('本地启动器保留工具路径，移除正式和远端测试的配置', () => {
+  const tools = { Path: 'bin', HOME: '/tmp', PG_BIN: '/pg', GOPROXY: 'https://proxy.example.org' }
+  expect(localEnvironment({
+    ...tools, NODE_ENV: 'production', DATABASE_URL: 'production', TEST_DATABASE_URL: 'test',
+    SESSION_SECRET: 'secret', WECHAT_APP_ID: 'app', WECHAT_APP_SECRET: 'secret',
+    MEDIA_STORAGE_ROOT: '/remote', PGHOST: 'remote', PGPORT: '5000', API_PORT: '99',
+    DIRECTUS_INTERNAL_URL: 'remote', DEMO_TEST_PGDATA: 'stale', NODE_OPTIONS: '--require=unknown',
+  })).toEqual(tools)
+})
 
 // Load the same adapter used in the export. No WeChat or HTTP calls leave this VM.
 function compile(path: string) {
