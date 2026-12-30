@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"path"
 	"strconv"
 	"strings"
 )
@@ -14,6 +15,7 @@ type Config struct {
 	Address, DatabaseURL, SessionSecret, Environment, LogLevel           string
 	MetricsAddress                                                       string
 	WeChatAppID, WeChatAppSecret                                         string
+	TestExchangeSocket                                                   string
 	AcceptExistingTestSessions                                           bool
 	MealOpenWritesEnabled                                                bool
 	RequiredSchemaLayout                                                 string
@@ -42,6 +44,20 @@ func Load(getenv func(string) string) (Config, error) {
 		AIModerationURL: value("AI_MODERATION_URL", ""), MediaStorageRoot: value("MEDIA_STORAGE_ROOT", ".local-data/media"), PublicRoot: value("PUBLIC_ROOT", "public")}
 	// Only the test deployment may verify existing sessions without a login provider.
 	c.AcceptExistingTestSessions = c.Environment == "test" && getenv("ACCEPT_EXISTING_SESSIONS") == "true"
+	if c.Environment == "test" {
+		c.TestExchangeSocket = value("WECHAT_EXCHANGE_SOCKET", "")
+		if socket := c.TestExchangeSocket; socket != "" {
+			if !path.IsAbs(socket) || path.Clean(socket) != socket || socket == "/" ||
+				len(socket) > 107 || strings.ContainsRune(socket, 0) {
+				return c, fmt.Errorf("invalid WECHAT_EXCHANGE_SOCKET")
+			}
+			if c.WeChatAppID != "" || c.WeChatAppSecret != "" {
+				return c, fmt.Errorf("do not provide WeChat credentials with an exchange socket")
+			}
+			// A dedicated provider namespace, never a real mini-program identifier.
+			c.WeChatAppID = "test-exchange-v1"
+		}
+	}
 	switch c.RequiredSchemaLayout {
 	case "", "0019", "0026":
 	default:

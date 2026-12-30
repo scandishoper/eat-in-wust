@@ -69,3 +69,45 @@ func TestRejectSharedResourcesBeforeConnecting(t *testing.T) {
 		}
 	}
 }
+
+func TestExchangeSocketOnlyForIsolatedTestService(t *testing.T) {
+	settings := map[string]string{
+		"NODE_ENV": "test", "TEST_DATABASE_URL": "postgres://db.example.org/sandbox",
+		"TEST_SESSION_SECRET": strings.Repeat("t", 32), "WECHAT_APP_SECRET": "production-only",
+		"WECHAT_EXCHANGE_SOCKET": "/wrong.sock",
+	}
+	get := func(key string) string { return settings[key] }
+	env, err := serviceEnvironment(get)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, socket := range []string{"https://example.org", "relative.sock", "/run/../other.sock", "/", "@socket", "/" + strings.Repeat("a", 110)} {
+		settings["TEST_WECHAT_EXCHANGE_SOCKET"] = socket
+		if _, err := config.Load(env); err == nil {
+			t.Fatal("invalid socket accepted")
+		}
+	}
+	settings["TEST_WECHAT_EXCHANGE_SOCKET"] = "/run/exchange.sock"
+	c, err := config.Load(env)
+	if err != nil || c.TestExchangeSocket != "/run/exchange.sock" || c.WeChatAppSecret != "" || c.WeChatAppID != "test-exchange-v1" {
+		t.Fatal("isolated test broker configuration rejected")
+	}
+	for _, key := range []string{"TEST_WECHAT_APP_ID", "TEST_WECHAT_APP_SECRET"} {
+		settings[key] = "direct-provider"
+		if _, err := config.Load(env); err == nil {
+			t.Fatal("ambiguous credentials accepted")
+		}
+		delete(settings, key)
+	}
+	settings["NODE_ENV"] = "production"
+	settings["SESSION_SECRET"] = strings.Repeat("p", 32)
+	settings["DATABASE_URL"] = "postgres://db.example.org/live"
+	env, err = serviceEnvironment(get)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err = config.Load(env)
+	if err != nil || c.TestExchangeSocket != "" || c.WeChatAppSecret != "production-only" {
+		t.Fatal("test exchange settings leaked into production")
+	}
+}

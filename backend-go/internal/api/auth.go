@@ -50,7 +50,7 @@ func (a *App) authConfigured() bool {
 }
 
 func (a *App) weChatConfigured() bool {
-	return a.ExchangeCode != nil || (a.Config.WeChatAppID != "" && a.Config.WeChatAppSecret != "")
+	return a.ExchangeCode != nil || a.useTestExchange() || (a.Config.WeChatAppID != "" && a.Config.WeChatAppSecret != "")
 }
 
 func (a *App) sessionUser(r *http.Request) (*User, error) {
@@ -100,6 +100,9 @@ func publicUser(u *User) map[string]any {
 func (a *App) exchangeWeChat(ctx context.Context, code string) (Identity, error) {
 	if a.ExchangeCode != nil {
 		return a.ExchangeCode(ctx, code)
+	}
+	if a.useTestExchange() {
+		return exchangeTestCode(ctx, a.Config.TestExchangeSocket, code)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
@@ -197,6 +200,8 @@ func (a *App) registerAuth(mux *http.ServeMux) {
 		if err != nil {
 			if errors.Is(err, errWeChatInvalid) {
 				writeError(w, r, 401, "WECHAT_CODE_INVALID", "微信登录凭证无效或已过期")
+			} else if errors.Is(err, errTestExchangeBusy) {
+				writeError(w, r, 429, "WECHAT_LOGIN_BUSY", "测试登录过于频繁，请稍后重试")
 			} else {
 				writeError(w, r, 502, "WECHAT_SERVICE_UNAVAILABLE", "微信登录服务暂时不可用")
 			}
