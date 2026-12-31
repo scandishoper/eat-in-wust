@@ -21,6 +21,7 @@ const secrets = [
 
 function inspect(path, data) {
   if (forbidden.test(path)) warn(path, '不应公开的文件')
+  if (/\.private\.json$/i.test(path) || path === 'miniprogram/config/hosts.ts') warn(path, '微信工程配置必须保留在仓库外')
   if (path.endsWith('.sql') && !/^db\/(?:demo|migrations\/\d{4}_[a-z0-9_]+)\.sql$/.test(path)) warn(path, '未登记的数据库文件')
   if (path === 'miniprogram/images/demo-meal.png') {
     if (createHash('sha256').update(data).digest('hex') !== 'f14ff19e720c4443d355c79e9a300e246f90d2770ab93cc3da20e4914166fe6f') warn(path, '分享图片已更换，请复核来源、隐私和授权')

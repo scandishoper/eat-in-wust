@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"path"
 	"strconv"
 	"strings"
 )
@@ -14,12 +15,15 @@ type Config struct {
 	Address, DatabaseURL, SessionSecret, Environment, LogLevel           string
 	MetricsAddress                                                       string
 	WeChatAppID, WeChatAppSecret                                         string
+	TestExchangeSocket                                                   string
+	AcceptExistingTestSessions                                           bool
 	MealOpenWritesEnabled                                                bool
 	RequiredSchemaLayout                                                 string
 	DirectusInternalURL, DirectusBackofficeSharedSecret, AIModerationURL string
 	MediaStorageRoot, PublicRoot                                         string
 	MediaImageBackend                                                    string
 	MediaStorageMaxBytes, MediaStorageMinFreeBytes                       int64
+	TestMediaMaxPixels                                                   int64
 	DatabaseMaxConnections                                               int32
 }
 
@@ -39,6 +43,22 @@ func Load(getenv func(string) string) (Config, error) {
 		WeChatAppID: value("WECHAT_APP_ID", ""), WeChatAppSecret: value("WECHAT_APP_SECRET", ""),
 		DirectusInternalURL: value("DIRECTUS_INTERNAL_URL", ""), DirectusBackofficeSharedSecret: value("DIRECTUS_BACKOFFICE_SHARED_SECRET", ""),
 		AIModerationURL: value("AI_MODERATION_URL", ""), MediaStorageRoot: value("MEDIA_STORAGE_ROOT", ".local-data/media"), PublicRoot: value("PUBLIC_ROOT", "public")}
+	// Only the test deployment may verify existing sessions without a login provider.
+	c.AcceptExistingTestSessions = c.Environment == "test" && getenv("ACCEPT_EXISTING_SESSIONS") == "true"
+	if c.Environment == "test" {
+		c.TestExchangeSocket = value("WECHAT_EXCHANGE_SOCKET", "")
+		if socket := c.TestExchangeSocket; socket != "" {
+			if !path.IsAbs(socket) || path.Clean(socket) != socket || socket == "/" ||
+				len(socket) > 107 || strings.ContainsRune(socket, 0) {
+				return c, fmt.Errorf("invalid WECHAT_EXCHANGE_SOCKET")
+			}
+			if c.WeChatAppID != "" || c.WeChatAppSecret != "" {
+				return c, fmt.Errorf("do not provide WeChat credentials with an exchange socket")
+			}
+			// A dedicated provider namespace, never a real mini-program identifier.
+			c.WeChatAppID = "test-exchange-v1"
+		}
+	}
 	switch c.RequiredSchemaLayout {
 	case "", "0019", "0026":
 	default:
@@ -89,6 +109,11 @@ func Load(getenv func(string) string) (Config, error) {
 	}
 	if c.MediaStorageMinFreeBytes, err = integer("MEDIA_STORAGE_MIN_FREE_BYTES", 5<<30, 0, 1<<62); err != nil {
 		return c, err
+	}
+	if c.Environment == "test" && value("MEDIA_MAX_PIXELS", "") != "" {
+		if c.TestMediaMaxPixels, err = integer("MEDIA_MAX_PIXELS", 0, 1, 25_000_000); err != nil {
+			return c, err
+		}
 	}
 	n, err := integer("DATABASE_MAX_CONNECTIONS", 10, 1, 100)
 	c.DatabaseMaxConnections = int32(n)

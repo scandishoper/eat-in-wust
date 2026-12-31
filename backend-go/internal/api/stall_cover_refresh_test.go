@@ -51,9 +51,9 @@ func TestProductionStallCoverRefresh(t *testing.T) {
 		t.Helper()
 		cmd := exec.Command(binary, "refresh-stall-cover-candidates")
 		cmd.Env = append(os.Environ(),
-			"DATABASE_URL="+pool.Config().ConnString(),
-			"SESSION_SECRET="+strings.Repeat("s", 32),
-			"MEDIA_IMAGE_BACKEND=vips",
+			"TEST_DATABASE_URL="+pool.Config().ConnString(),
+			"TEST_SESSION_SECRET="+strings.Repeat("s", 32),
+			"TEST_MEDIA_IMAGE_BACKEND=vips",
 			"NODE_ENV=test",
 		)
 		var errors bytes.Buffer

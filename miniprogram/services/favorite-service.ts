@@ -1,10 +1,11 @@
+import { storagePrefix } from "../config/target";
 import { DishRecordSnapshot } from "../data/personal-records";
 
 export interface FavoriteDish extends DishRecordSnapshot {
   savedAt: number;
 }
 
-const FAVORITES_STORAGE_KEY = "eat-in-wust:favorites:v1";
+const FAVORITES_STORAGE_KEY = storagePrefix + "eat-in-wust:favorites:v1";
 
 function asText(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;

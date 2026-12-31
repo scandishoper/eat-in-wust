@@ -1,4 +1,4 @@
-import { isLocalImageUrl } from "../../config/food-data";
+import { isAllowedImageUrl } from "../../config/food-data";
 import { cacheImage, clearCachedImage, getCachedImagePath } from "../../services/media-cache";
 
 declare const Component: (options: Record<string, unknown>) => void;
@@ -71,7 +71,7 @@ Component({
     prepareImage(this: CachedImageInstance) {
       const source = this.data.src;
       const token = this._sourceToken || 0;
-      if (!source || !isLocalImageUrl(source)) {
+      if (!source || !isAllowedImageUrl(source)) {
         this.setData({ displaySrc: "" });
         return;
       }
@@ -100,7 +100,7 @@ Component({
 
     onImageError(this: CachedImageInstance) {
       const source = this.data.src;
-      if (!source || !isLocalImageUrl(source) || this.data.displaySrc === source) return;
+      if (!source || !isAllowedImageUrl(source) || this.data.displaySrc === source) return;
       clearCachedImage(source);
       this.setData({ displaySrc: source });
     },

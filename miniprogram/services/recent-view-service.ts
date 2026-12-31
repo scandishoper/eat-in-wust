@@ -1,10 +1,11 @@
+import { storagePrefix } from "../config/target";
 import { DishRecordSnapshot } from "../data/personal-records";
 
 export interface RecentDish extends DishRecordSnapshot {
   viewedAt: number;
 }
 
-const RECENT_DISHES_STORAGE_KEY = "eat-in-wust:recent-dishes:v1";
+const RECENT_DISHES_STORAGE_KEY = storagePrefix + "eat-in-wust:recent-dishes:v1";
 const RECENT_DISHES_LIMIT = 20;
 
 function asText(value: unknown): string | undefined {

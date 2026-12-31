@@ -1,3 +1,4 @@
+import { channelLabel } from "../../config/target";
 import { favoriteService } from "../../services/favorite-service";
 import { openMainTab } from '../../utils/main-navigation';
 import { getMealOverview } from '../../services/food-data-service';
@@ -34,6 +35,7 @@ function toExperienceView(experience: number) {
 /** 我的页面逻辑由 Main Tab Shell 中的 profile-tab 组件承载。 */
 export const profileTabBehavior = Behavior({
   data: {
+    channelLabel,
     avatarText: "我",
     avatarFileId: "",
     displayName: "微信用户",

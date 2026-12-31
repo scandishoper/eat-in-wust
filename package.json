@@ -10,6 +10,8 @@
     "setup:local": "node scripts/setup-local.mjs",
     "typecheck": "tsc --noEmit",
     "check:wechat": "node scripts/check-wechat.mjs",
+    "build:wechat": "node scripts/wechat/prepare.mjs",
+    "verify:wechat": "node scripts/wechat/verify.mjs",
     "check:app": "node scripts/check-miniprogram.mjs",
     "check:public": "node scripts/check-public.mjs",
     "test": "vitest run tests/client --maxWorkers=4 --minWorkers=1",

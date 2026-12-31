@@ -1,6 +1,6 @@
 <view class="page profile-page">
   <view class="profile-heading">
-    <text class="profile-heading__title">我的 · 本地演示</text>
+    <text class="profile-heading__title">我的<text wx:if="{{channelLabel}}"> · {{channelLabel}}</text></text>
     <view class="profile-heading__settings" bindtap="onOpenSettings" hover-class="profile-heading__settings--pressed" hover-stay-time="80">设置</view>
   </view>
 

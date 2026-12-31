@@ -1,12 +1,18 @@
 // Local structural checks only. No WeChat login, network calls or compilation.
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, posix, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import postcss from 'postcss'
 
 const project = JSON.parse(readFileSync(new URL('../project.config.json', import.meta.url), 'utf8'))
-if (project.compileType !== 'miniprogram' || project.appid !== 'touristappid' || project.miniprogramRoot !== 'miniprogram/') {
-  throw new Error('请检查 project.config.json 的 compileType、appid 和 miniprogramRoot')
+const localFile = new URL('../project.private.config.json', import.meta.url)
+const localSettings = existsSync(localFile) ? JSON.parse(readFileSync(localFile, 'utf8')) : {}
+for (const config of [project, { ...project, ...localSettings, setting: { ...project.setting, ...localSettings.setting } }]) {
+  if (config.compileType !== 'miniprogram' || config.appid !== 'touristappid' || config.miniprogramRoot !== 'miniprogram/' ||
+      (config.srcMiniprogramRoot && config.srcMiniprogramRoot !== 'miniprogram/') ||
+      config.setting?.urlCheck !== false || config.setting?.uploadWithSourceMap !== false) {
+    throw new Error('开发工程必须使用游客 AppID、miniprogram/、本机 HTTP 和关闭源码映射上传，请检查项目及个人配置')
+  }
 }
 const root = fileURLToPath(new URL('../' + project.miniprogramRoot, import.meta.url))
 const read = path => readFileSync(join(root, path), 'utf8')

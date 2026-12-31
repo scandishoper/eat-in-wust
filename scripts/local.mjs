@@ -2,7 +2,7 @@ import { once } from 'node:events'
 import { setTimeout as delay } from 'node:timers/promises'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
-import { runLinux } from './host.mjs'
+import { localEnvironment, runLinux } from './host.mjs'
 
 // A Linux listener can be ready before Windows has forwarded its port.
 async function waitForLocalDemo(port) {
@@ -44,7 +44,7 @@ for await (const line of createInterface({ input: runner.stdout })) {
     console.log('请在微信开发者工具中导入当前仓库。所有人共用虚构身份，仅使用测试内容。按 Ctrl+C 清除临时数据。')
   } else {
     const test = spawn(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', 'tests/integration'], {
-      env: { ...process.env, DEMO_API_PORT: match[1] }, stdio: 'inherit',
+      env: { ...localEnvironment(process.env), DEMO_API_PORT: match[1] }, stdio: 'inherit',
     })
     tests = once(test, 'close').finally(stop)
   }

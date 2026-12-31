@@ -6,6 +6,8 @@ import { favoriteService } from '../../miniprogram/services/favorite-service'
 import { getMealRecord, createMealRecord, deleteMealRecord } from '../../miniprogram/services/meal-record-service'
 import { apiGet, logoutApiSession } from '../../miniprogram/services/api-client'
 
+vi.hoisted(() => vi.stubGlobal('wx', { getDeviceInfo: () => ({ platform: 'devtools' }) }))
+
 const port = Number(process.env.DEMO_API_PORT)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('请使用 npm run check:full')
 const storage = new Map()

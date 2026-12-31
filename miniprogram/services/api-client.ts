@@ -1,4 +1,5 @@
 import { foodDataConfig } from "../config/food-data";
+import { getLoginCode, sessionKey as SESSION_STORAGE_KEY } from "../config/target";
 import { clearPrivateMealSession, privateMealEpoch, retainPrivateFile, trackPrivateTask, discardPrivateFile, cachedPrivatePhoto } from './private-meal-session';
 
 interface ApiEnvelope<T> {
@@ -12,7 +13,6 @@ interface WeChatSessionPayload {
   user: { nickname: string; avatarMediaId: string | null };
 }
 
-const SESSION_STORAGE_KEY = "eat-in-wust-local-demo-session-v1";
 let sessionTokenMemory: string | undefined;
 let loginPromise: Promise<WeChatSessionPayload> | undefined;
 let authGeneration = 0;
@@ -72,7 +72,7 @@ function requestOnce<T>(
           return;
         }
         reject(new ApiClientError(
-          body.error?.message || "本地菜品服务暂时不可用",
+          body.error?.message || "菜品服务暂时不可用",
           response.statusCode,
           body.error?.code || "HTTP_ERROR",
           body.error?.requestId,
@@ -157,13 +157,15 @@ function saveSessionToken(token: string): void {
   wx.setStorageSync(SESSION_STORAGE_KEY, token);
 }
 
-/** 本地演示不调用微信登录。仅本地启动器识别此测试值，正式 API 未设置此映射。 */
+/** 登录凭证来自构建时选定的环境，仅在当前请求中使用。 */
 export async function loginWithWechat(): Promise<WeChatSessionPayload> {
   if (loginPromise) return loginPromise;
 
   const generation = authGeneration;
   const request = (async () => {
-    const session = await apiPost<WeChatSessionPayload>("/auth/wechat", { code: "local-demo" });
+    const code = await getLoginCode();
+    if (generation !== authGeneration) throw new ApiClientError('登录状态已改变');
+    const session = await apiPost<WeChatSessionPayload>("/auth/wechat", { code });
     if (generation !== authGeneration) throw new ApiClientError('登录状态已改变');
     saveSessionToken(session.token);
     return session;

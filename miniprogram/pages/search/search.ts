@@ -1,3 +1,4 @@
+import { storagePrefix } from "../../config/target";
 import { emptyFilter, MultiFilter, normalizeFilter } from '../../services/multi-filter';
 import {
   Canteen,
@@ -47,7 +48,7 @@ const SEARCH_FILTERS: SearchResultFilter[] = [
 ];
 
 const SEARCH_DEBOUNCE_MS = 500;
-const SEARCH_HISTORY_STORAGE_KEY = "eat-in-wust-search-history-v1";
+const SEARCH_HISTORY_STORAGE_KEY = storagePrefix + "eat-in-wust-search-history-v1";
 const SEARCH_HISTORY_LIMIT = 8;
 let activeSearchRequest = 0;
 let searchDebounceTimer: ReturnType<typeof setTimeout> | undefined;
