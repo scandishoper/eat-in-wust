@@ -14,7 +14,7 @@
     "verify:wechat": "node scripts/wechat/verify.mjs",
     "check:app": "node scripts/check-miniprogram.mjs",
     "check:public": "node scripts/check-public.mjs",
-    "test": "vitest run tests/client --maxWorkers=4 --minWorkers=1",
+    "test": "vitest run tests/client --maxWorkers=4",
     "check": "npm run typecheck && npm run check:app && npm test && npm run check:public",
     "check:full": "npm run check && node scripts/local.mjs check",
     "dev:local": "node scripts/local.mjs serve"
@@ -22,6 +22,6 @@
   "devDependencies": {
     "postcss": "8.5.35",
     "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "vitest": "4.1.12"
   }
 }
